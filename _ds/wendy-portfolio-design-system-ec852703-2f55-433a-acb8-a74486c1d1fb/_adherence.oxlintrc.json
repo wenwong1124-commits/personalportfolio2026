@@ -1,0 +1,182 @@
+{
+  "plugins": [
+    "react",
+    "import"
+  ],
+  "rules": {
+    "react/forbid-elements": [
+      "warn",
+      {
+        "forbid": []
+      }
+    ],
+    "no-restricted-imports": [
+      "warn",
+      {
+        "patterns": []
+      }
+    ],
+    "no-restricted-syntax": [
+      "warn",
+      {
+        "selector": "Literal[value=/#[0-9a-fA-F]{3,8}\\b/]",
+        "message": "Raw hex color — use a design-system color token via var()."
+      },
+      {
+        "selector": "Literal[value=/\\b\\d+px\\b/]",
+        "message": "Raw px value — use a design-system spacing token via var()."
+      },
+      {
+        "selector": "Literal[value=/font-family\\s*:\\s*(?!['\\\"]?(?:Figtree|Caveat))/i]",
+        "message": "Font not provided by the design system. Available: Figtree, Caveat."
+      }
+    ]
+  },
+  "overrides": [
+    {
+      "files": [
+        "**/index.js"
+      ],
+      "rules": {
+        "no-restricted-imports": "off"
+      }
+    }
+  ],
+  "x-omelette": {
+    "components": {},
+    "tokens": [
+      "--accent",
+      "--accent-vivid",
+      "--accent-wash",
+      "--container",
+      "--dur-confirm",
+      "--dur-enter",
+      "--dur-reveal",
+      "--ease",
+      "--edge-l",
+      "--edge-r",
+      "--fam-1",
+      "--fam-2",
+      "--fam-3",
+      "--grid-line",
+      "--grid-size",
+      "--gutter",
+      "--hand",
+      "--ink",
+      "--ink-2",
+      "--ink-3",
+      "--ink-hover",
+      "--margin",
+      "--mk-arrow",
+      "--mk-ring",
+      "--mk-star",
+      "--mk-under",
+      "--mx",
+      "--my",
+      "--paper",
+      "--paper-sunk",
+      "--pict-bearing",
+      "--pict-h",
+      "--press",
+      "--prose",
+      "--radius",
+      "--radius-card",
+      "--radius-pill",
+      "--rule",
+      "--rule-strong",
+      "--s-1",
+      "--s-10",
+      "--s-2",
+      "--s-3",
+      "--s-4",
+      "--s-5",
+      "--s-6",
+      "--s-7",
+      "--s-8",
+      "--s-9",
+      "--sans",
+      "--select",
+      "--spark",
+      "--sticker-blue",
+      "--sticker-lime",
+      "--tile-h",
+      "--tile-w",
+      "--tilt",
+      "--tint-1",
+      "--tint-2",
+      "--tint-3",
+      "--tint-4",
+      "--tint-5",
+      "--u"
+    ],
+    "tokenKinds": {
+      "--paper": "color",
+      "--paper-sunk": "color",
+      "--grid-line": "color",
+      "--grid-size": "spacing",
+      "--ink": "color",
+      "--ink-2": "color",
+      "--ink-3": "color",
+      "--ink-hover": "color",
+      "--select": "color",
+      "--accent": "color",
+      "--accent-vivid": "color",
+      "--accent-wash": "color",
+      "--tint-1": "color",
+      "--tint-2": "color",
+      "--tint-3": "color",
+      "--tint-4": "color",
+      "--tint-5": "color",
+      "--sticker-blue": "color",
+      "--sticker-lime": "color",
+      "--radius-card": "radius",
+      "--radius-pill": "radius",
+      "--fam-1": "color",
+      "--fam-2": "color",
+      "--fam-3": "color",
+      "--rule": "color",
+      "--rule-strong": "color",
+      "--sans": "font",
+      "--hand": "font",
+      "--u": "spacing",
+      "--s-1": "spacing",
+      "--s-2": "spacing",
+      "--s-3": "spacing",
+      "--s-4": "spacing",
+      "--s-5": "spacing",
+      "--s-6": "spacing",
+      "--s-7": "spacing",
+      "--s-8": "spacing",
+      "--s-9": "spacing",
+      "--s-10": "spacing",
+      "--container": "spacing",
+      "--gutter": "spacing",
+      "--margin": "spacing",
+      "--prose": "spacing",
+      "--radius": "radius",
+      "--tilt": "other",
+      "--press": "other",
+      "--mx": "spacing",
+      "--my": "spacing",
+      "--dur-confirm": "other",
+      "--dur-reveal": "other",
+      "--dur-enter": "other",
+      "--ease": "other",
+      "--pict-h": "spacing",
+      "--pict-bearing": "spacing",
+      "--spark": "other",
+      "--mk-under": "other",
+      "--mk-ring": "other",
+      "--mk-arrow": "other",
+      "--mk-star": "other",
+      "--tile-w": "spacing",
+      "--tile-h": "spacing",
+      "--edge-l": "other",
+      "--edge-r": "other"
+    },
+    "fontFamilies": [
+      "Caveat",
+      "Figtree"
+    ]
+  }
+}

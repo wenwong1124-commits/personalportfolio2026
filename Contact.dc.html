@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>main .t-body,main .t-small,main .t-h1,main .t-h2,main .t-h3,main .t-display,main .t-hero,main p,main li{max-width:none}</style>
+<link rel="stylesheet" href="_ds/wendy-portfolio-design-system-ec852703-2f55-433a-acb8-a74486c1d1fb/styles.css">
+<style>
+  /* scroll progress on the top bar */
+  .scrollprog{ position:absolute; left:0; bottom:-1px; height:2px; width:100%;
+    transform:scaleX(var(--scrollprog,0)); transform-origin:left center;
+    background:var(--accent-vivid); pointer-events:none;
+    transition:transform 90ms linear }
+  @media (prefers-reduced-motion:reduce){ .scrollprog{ transition:none } }
+
+  /* section labels read larger than the system default */
+  main .t-micro, .t-micro{ font-size:.9rem }
+  main .sec-head .kicker, .sec-head .kicker{ font-size:1.0625rem }
+
+  html, body { margin: 0; background: var(--paper); }
+  section.wrap.band{ padding-inline:var(--margin) }
+
+  .photo-flick{ transform-origin:88% 0%;
+    transform:rotate(-78deg) scale(.55); opacity:0; pointer-events:none;
+    filter:drop-shadow(0 8px 14px rgba(23,24,26,.18));
+    transition:transform 460ms cubic-bezier(.18,1.5,.4,1), opacity 160ms var(--ease) }
+  .brand-hook:hover .photo-flick, .brand-hook:focus-within .photo-flick{
+    transform:rotate(-6deg) scale(1); opacity:1 }
+
+  .sec-head .kicker::before{ content:"– " }
+
+  /* --- the card, flipping --- */
+  .cardwrap{ perspective:1400px; position:relative }
+
+  /* stickers pop out from behind the card, then fall off the page */
+  .popcorn{ position:absolute; inset:-4px; pointer-events:none; z-index:0 }
+  .flipcard{ z-index:2 }
+  .popcorn img{ position:absolute; width:var(--pop-w); opacity:0;
+    filter:drop-shadow(0 6px 12px rgba(23,24,26,.18)) }
+  .cardwrap:hover .popcorn img, .cardwrap:focus-within .popcorn img{
+    animation:pop-fall 2200ms var(--pop-d) cubic-bezier(.3,.05,.6,1) forwards }
+  @keyframes pop-fall{
+    0%   { opacity:0; transform:translate(0,0) scale(.35) rotate(0deg) }
+    14%  { opacity:1; transform:translate(calc(var(--pop-x) * .55), calc(var(--pop-y) * 1.15)) scale(1.06) rotate(calc(var(--pop-r) * .5)) }
+    26%  { opacity:1; transform:translate(var(--pop-x), var(--pop-y)) scale(1) rotate(var(--pop-r)) }
+    100% { opacity:0; transform:translate(calc(var(--pop-x) * 1.5), 78vh) scale(.9) rotate(calc(var(--pop-r) + var(--pop-spin))) }
+  }
+  .flipcard{ position:relative; width:100%; aspect-ratio:1.5/1;
+    transform-style:preserve-3d; transform:rotateY(0deg) rotate(-1.2deg);
+    transition:transform 620ms cubic-bezier(.2,.8,.25,1) }
+  .cardwrap:hover .flipcard, .cardwrap:focus-within .flipcard,
+  .flipcard[data-flipped="1"]{ transform:rotateY(180deg) rotate(0deg) }
+  .flipcard[data-flipped="1"]:hover{ transform:rotateY(0deg) rotate(-1.2deg) }
+  .face{ position:absolute; inset:0; backface-visibility:hidden; -webkit-backface-visibility:hidden;
+    border:1px solid var(--rule-strong); border-radius:var(--radius-card);
+    background:var(--paper); overflow:hidden;
+    box-shadow:0 10px 24px rgba(23,24,26,.10) }
+  .face--back{ transform:rotateY(180deg); background:var(--paper-sunk) }
+  .flip-hint{ transition:opacity var(--dur-reveal) var(--ease) }
+  .cardwrap:hover .flip-hint{ opacity:0 }
+
+  /* --- form --- */
+  .fld{ width:100%; box-sizing:border-box; font-family:var(--sans); font-size:1rem;
+    color:var(--ink); background:var(--paper); border:1px solid var(--rule-strong);
+    border-radius:var(--radius); padding:11px 12px; outline:none;
+    transition:border-color var(--dur-confirm) var(--ease), background var(--dur-confirm) var(--ease) }
+  .fld:hover{ border-color:var(--ink-3) }
+  .fld:focus{ border-color:var(--accent-vivid); background:var(--paper) }
+  .fld::placeholder{ color:var(--ink-3) }
+  textarea.fld{ resize:vertical; min-height:132px; line-height:1.55 }
+  .lbl{ display:block; margin-bottom:6px }
+  .radio-row{ display:flex; flex-wrap:wrap; gap:8px }
+  .radio-row label{ cursor:pointer }
+  .radio-row input{ position:absolute; opacity:0; pointer-events:none }
+  .radio-row span{ display:inline-block; padding:7px 13px; border:1px solid var(--rule-strong);
+    border-radius:var(--radius-pill); font-size:.8125rem; color:var(--ink-2);
+    transition:border-color var(--dur-confirm) var(--ease), color var(--dur-confirm) var(--ease), background var(--dur-confirm) var(--ease) }
+  .radio-row label:hover span{ border-color:var(--ink-3); color:var(--ink) }
+  .radio-row input:checked + span{ border-color:var(--accent-vivid); color:var(--ink); background:var(--tint-1) }
+  .radio-row input:focus-visible + span{ outline:2px solid var(--accent-vivid); outline-offset:2px }
+
+  .log .logrow{ position:relative;
+    transition:transform var(--dur-reveal) var(--ease), color var(--dur-reveal) var(--ease) }
+  .log .logrow .decision{ display:inline-block;
+    transition:transform var(--dur-reveal) var(--ease), color var(--dur-reveal) var(--ease) }
+  .log .logrow:hover{ transform:rotate(-.6deg) }
+  .log .logrow:hover .decision{ color:var(--accent-vivid); transform:scale(1.06) }
+  .log .logrow:hover .date{ color:var(--accent) }
+
+  /* synchronised type sizes across every page: no body copy under 16px */
+  main .t-body, main p.t-body, main .ovcard p.t-body{ font-size:1.0625rem; line-height:1.65 }
+  main .t-small, main li.t-small, #log .t-small, #survey .t-small,
+  #approaches figcaption{ font-size:1rem; line-height:1.6 }
+  main .t-micro, main .fig, main .uirow i{ font-size:1rem }
+  main .uirow b{ font-size:1.0625rem }
+  main .sec-head .kicker{ font-size:1.0625rem }
+  main .metrics .metric .t-micro{ font-size:.9375rem; letter-spacing:.06em }
+  main .chip, main .tag{ font-size:.9375rem }
+</style>
+<script src="assets/boot-about.js"></script>
+<script src="assets/qr.js"></script>
+<script src="assets/cursor.js"></script>
+<script>
+(function(){
+  var raf=0;
+  function set(){
+    raf=0;
+    var d=document.documentElement;
+    var max=(d.scrollHeight-window.innerHeight)||1;
+    var p=Math.min(1,Math.max(0,window.scrollY/max));
+    d.style.setProperty('--scrollprog',p.toFixed(4));
+  }
+  function onScroll(){ if(!raf) raf=requestAnimationFrame(set); }
+  addEventListener('scroll',onScroll,{passive:true});
+  addEventListener('resize',onScroll);
+  set();
+})();
+</script>
+</helmet>
+<div style="min-height:100vh;font-family:var(--sans);color:var(--ink);background-color:var(--paper);background-image:linear-gradient(var(--grid-line) 1px, transparent 1px),linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);background-size:var(--grid-size) var(--grid-size)">
+<a class="sr-only" href="#say-hi">Skip to the form</a>
+
+<header class="topbar" id="topbar" data-stuck="0">
+  <span class="scrollprog" aria-hidden="true"></span>
+  <div class="topbar-inner">
+    <span class="brand-hook" style="position:relative;display:inline-block">
+      <a class="brand wordmark" href="Landing.dc.html" style="font-size:22px;line-height:1;letter-spacing:.01em">wendy · wong</a>
+      <span class="photo-flick" aria-hidden="true" style="position:absolute;top:calc(100% + 4px);left:2px;width:185px">
+        <img src="assets/photo-frame.svg" alt="" style="display:block;width:100%;height:auto">
+        <img src="assets/wendy-photo.png" alt="" style="position:absolute;left:18.6%;top:18.9%;width:65.7%;height:63.5%;object-fit:cover">
+      </span>
+    </span>
+    <nav class="nav" aria-label="Primary">
+      <ul>
+        <li><a href="Landing.dc.html#work"><span class="n">/01</span> work</a></li>
+        <li><a href="About.dc.html"><span class="n">/02</span> about</a></li>
+        <li><a href="assets/Wendy_Wong_CV_2026.pdf" target="_blank" rel="noopener"><span class="n">/03</span> resume</a></li>
+        <li><a href="Contact.dc.html" aria-current="page"><span class="n">/04</span> contact</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="say-hi">
+
+<section class="wrap band" style="padding-top:var(--s-7)" aria-labelledby="contact-h">
+  <div class="grid">
+    <div class="col-7 reveal">
+      <span class="kicker t-micro" style="color:var(--ink-3);letter-spacing:.1em">/05 contact</span>
+      <h1 class="t-display" id="contact-h" style="margin:var(--s-3) 0 0;">
+        Tell me what's <span class="mk-under">not working</span> yet
+      </h1>
+      <p class="t-body" style="margin:var(--s-4) 0 0;color:var(--ink-2)">
+        Roles, research collaborations, a product that tests well and still confuses people:
+        all good reasons to write. I read everything and reply within two working days,
+        usually from Hong Kong time.
+      </p>
+
+      <form onSubmit="{{ send }}" style="margin-top:var(--s-6);display:grid;gap:var(--s-4);max-width:640px">
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:var(--s-4)">
+          <div>
+            <label class="lbl t-micro ink3" for="c-name">Your name</label>
+            <input class="fld" id="c-name" name="name" type="text" autoComplete="name" placeholder="Who's writing?" required="true">
+          </div>
+          <div>
+            <label class="lbl t-micro ink3" for="c-email">Your email</label>
+            <input class="fld" id="c-email" name="email" type="email" autoComplete="email" placeholder="so I can reply" required="true">
+          </div>
+        </div>
+
+        <div>
+          <span class="lbl t-micro ink3">What's this about?</span>
+          <div class="radio-row" role="radiogroup" aria-label="What's this about">
+            <label><input type="radio" name="topic" value="A role" defaultChecked="{{ true }}"><span>A role</span></label>
+            <label><input type="radio" name="topic" value="A project"><span>A project</span></label>
+            <label><input type="radio" name="topic" value="Research collaboration"><span>Research collaboration</span></label>
+            <label><input type="radio" name="topic" value="Just saying hi"><span>Just saying hi</span></label>
+          </div>
+        </div>
+
+        <div>
+          <label class="lbl t-micro ink3" for="c-msg">The message</label>
+          <textarea class="fld" id="c-msg" name="message" placeholder="The problem, who it's for, and where it's stuck. Detail is welcome." required="true"></textarea>
+        </div>
+
+        <div style="display:flex;align-items:center;gap:var(--s-4);flex-wrap:wrap">
+          <button class="btn" type="submit">Send it <span aria-hidden="true">→</span></button>
+          
+        </div>
+      </form>
+    </div>
+
+    <div class="col-5 reveal" style="display:flex;flex-direction:column;gap:var(--s-3)">
+      <p class="t-micro flip-hint" style="margin: 0; color: var(--accent-vivid); letter-spacing: .08em; text-align: center">hover the card to flip it ↻</p>
+
+      <div class="cardwrap">
+        <span class="popcorn" aria-hidden="true">
+          <img src="assets/sticker-products.png" alt="" style="left:-6%;top:0;--pop-w:74px;--pop-x:-90px;--pop-y:-70px;--pop-r:-14deg;--pop-spin:150deg;--pop-d:0ms">
+          <img src="assets/sticker-journeys.png" alt="" style="left:32%;top:0;--pop-w:68px;--pop-x:-10px;--pop-y:-96px;--pop-r:11deg;--pop-spin:-190deg;--pop-d:90ms">
+          <img src="assets/sticker-prototype.png" alt="" style="right:-4%;top:6%;--pop-w:64px;--pop-x:78px;--pop-y:-84px;--pop-r:16deg;--pop-spin:210deg;--pop-d:180ms">
+          <img src="assets/sticker-evaluate.png" alt="" style="left:-8%;bottom:22%;--pop-w:62px;--pop-x:-104px;--pop-y:-46px;--pop-r:-19deg;--pop-spin:-160deg;--pop-d:270ms">
+          <img src="assets/sticker-ship.png" alt="" style="right:-7%;bottom:14%;--pop-w:66px;--pop-x:96px;--pop-y:-38px;--pop-r:9deg;--pop-spin:180deg;--pop-d:360ms">
+          <img src="assets/sticker-heartbrain.png" alt="" style="left:44%;bottom:-4%;--pop-w:60px;--pop-x:16px;--pop-y:34px;--pop-r:-8deg;--pop-spin:-140deg;--pop-d:450ms">
+        </span>
+        <div class="flipcard" id="flipcard" tabindex="0" role="button" aria-label="Business card. Flip for the QR code and contact download." onClick="{{ toggleFlip }}" onKeyDown="{{ flipKey }}">
+
+          <div class="face face--front" style="padding:var(--s-4);display:grid;grid-template-rows:auto 1fr auto;gap:var(--s-2)">
+            <div style="display:flex;gap:var(--s-3);align-items:center">
+              <img src="assets/wendy-photo.png" alt="Wendy Wong" style="width:62px;height:62px;border-radius:50%;object-fit:cover;object-position:50% 30%;border:1px solid var(--rule-strong);flex:none">
+              <div style="min-width:0">
+                <p class="t-h3" style="margin:0">Wendy Wong</p>
+                <p class="t-small" style="margin:4px 0 0;color:var(--accent)">Product &amp; UX/UI designer, health AI</p>
+                <p class="t-micro ink3" style="margin:4px 0 0">CPII · Hong Kong</p>
+              </div>
+            </div>
+
+            <p class="t-small" style="margin:0;color:var(--ink-2);align-self:center">
+              I take clinical AI out of the research room and make it something a person can finish alone.
+            </p>
+
+            <div style="display:flex;flex-direction:column;gap:var(--s-2)">
+              <div style="display:flex;flex-wrap:wrap;gap:6px">
+                <span class="tag">health AI</span>
+                <span class="tag">explainable AI</span>
+                <span class="tag">service design</span>
+                <span class="tag">MSc HCI, UCL</span>
+              </div>
+              <div style="display:flex;justify-content:space-between;align-items:baseline;gap:var(--s-3);border-top:1px solid var(--rule);padding-top:10px">
+                <a class="t-micro" href="https://www.linkedin.com/in/wendy-wong-512918174/" target="_blank" rel="noopener me" style="color:var(--ink-2)">linkedin.com/in/wendy-wong</a>
+                <span class="wordmark" aria-hidden="true" style="font-size:19px;color:var(--accent);line-height:1">wendy · wong</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="face face--back" style="padding:var(--s-4);display:grid;grid-template-columns:auto minmax(0,1fr);gap:var(--s-4);align-items:center">
+            <div style="width:132px;height:132px;background:var(--paper);border:1px solid var(--rule-strong);border-radius:var(--radius);padding:8px;box-sizing:border-box">
+              <div id="qrbox" style="width:100%;height:100%"></div>
+            </div>
+            <div style="display:flex;flex-direction:column;gap:10px;min-width:0">
+              <p class="t-micro" style="margin:0;color:var(--accent)">SCAN TO SAVE MY CONTACT</p>
+              <p class="t-small" style="margin:0;color:var(--ink-2)">
+                Point a phone camera at the code, or take the file.
+              </p>
+              <a class="btn btn--outline" id="vcf" href="#" download="Wendy_Wong.vcf" style="align-self:start">Download the card (.vcf)</a>
+              <div style="display:flex;align-items:center;gap:8px">
+                <a href="https://www.linkedin.com/in/wendy-wong-512918174/" target="_blank" rel="noopener me" aria-label="Wendy Wong on LinkedIn" style="display:flex;align-items:center;justify-content:center;width:26px;height:26px;flex:none;border:1px solid var(--rule-strong);border-radius:var(--radius);color:var(--ink-2)">
+                  <svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor" aria-hidden="true"><path d="M4.98 3.5A2.5 2.5 0 1 1 2.5 6 2.5 2.5 0 0 1 4.98 3.5zM3 8.98h4v12H3zM9.5 8.98h3.83v1.64h.05a4.2 4.2 0 0 1 3.78-2.08c4.04 0 4.79 2.66 4.79 6.12v6.32h-4v-5.6c0-1.34-.02-3.06-1.86-3.06-1.87 0-2.15 1.46-2.15 2.96v5.7h-4z"></path></svg>
+                </a>
+                <a class="t-micro" href="https://www.linkedin.com/in/wendy-wong-512918174/" target="_blank" rel="noopener me" style="color:var(--ink-2)">in/wendy-wong</a>
+              </div>
+              <p class="t-micro ink3" style="margin:0;word-break:break-word">wenwong1124@gmail.com</p>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <p class="t-micro ink3" style="margin: 0; text-align: center">Tap to keep it flipped.</p>
+    </div>
+  </div>
+</section>
+
+<div><hr class="bleed-rule"></div>
+
+
+
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-inner">
+    <div>
+      <p class="wordmark">wendy · wong</p>
+      <p class="lastship" style="margin-top:var(--s-2)">last shipped: 2026·07·28</p>
+    </div>
+    <div class="socials">
+      <a href="https://www.linkedin.com/in/wendy-wong-512918174/" rel="me noopener" target="_blank">linkedin</a>
+      <a href="https://github.com/wenwong1124-commits" rel="me noopener" target="_blank">github</a>
+      <a href="mailto:wenwong1124@gmail.com">email</a>
+    </div>
+  </div>
+</footer>
+</div>
+
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{}">
+class Component extends DCLogic {
+  vcard() {
+    return [
+      'BEGIN:VCARD',
+      'VERSION:3.0',
+      'N:Wong;Wendy',
+      'FN:Wendy Wong',
+      'TITLE:Product & UX designer',
+      'ORG:CPII',
+      'EMAIL:wenwong1124@gmail.com',
+      'URL:https://www.linkedin.com/in/wendy-wong-512918174/',
+      'END:VCARD',
+    ].join('\n') + '\n';
+  }
+
+  componentDidMount() { this.wireCard(); }
+
+  componentWillUnmount() { if (this.vcfUrl) URL.revokeObjectURL(this.vcfUrl); }
+
+  wireCard(tries) {
+    tries = tries || 0;
+    const box = document.getElementById('qrbox');
+    const link = document.getElementById('vcf');
+    if (!box || !link) { if (tries < 200) setTimeout(() => this.wireCard(tries + 1), 80); return; }
+    const text = this.vcard();
+    if (window.makeQRSvg) {
+      try {
+        box.innerHTML = window.makeQRSvg(text, { dark: 'var(--ink)' });
+      } catch (e) {
+        box.innerHTML = '<p class="t-micro" style="margin:0;color:var(--ink-3)">QR unavailable — use the file</p>';
+      }
+    } else if (tries < 200) { setTimeout(() => this.wireCard(tries + 1), 80); return; }
+    this.vcfUrl = URL.createObjectURL(new Blob([text], { type: 'text/vcard;charset=utf-8' }));
+    link.href = this.vcfUrl;
+  }
+
+  renderVals() {
+    return {
+      send: (e) => {
+        e.preventDefault();
+        const f = e.currentTarget;
+        const get = (n) => (f.elements[n] && f.elements[n].value) || '';
+        const topic = get('topic') || 'Hello';
+        const name = get('name');
+        const body =
+          get('message') +
+          '\n\n—\n' + name + (get('email') ? ' · ' + get('email') : '') +
+          '\nSent from the contact form on wendywong.design';
+        const url =
+          'mailto:wenwong1124@gmail.com?subject=' +
+          encodeURIComponent(topic + (name ? ' — ' + name : '')) +
+          '&body=' + encodeURIComponent(body);
+        window.location.href = url;
+      },
+      toggleFlip: (e) => {
+        const el = e.currentTarget;
+        el.dataset.flipped = el.dataset.flipped === '1' ? '0' : '1';
+      },
+      flipKey: (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          const el = e.currentTarget;
+          el.dataset.flipped = el.dataset.flipped === '1' ? '0' : '1';
+        }
+      },
+    };
+  }
+}
+
+</script>
+</body>
+</html>

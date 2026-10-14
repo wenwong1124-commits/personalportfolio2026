@@ -1,0 +1,1718 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>main .t-body,main .t-small,main .t-h1,main .t-h2,main .t-h3,main .t-display,main .t-hero,main p,main li{max-width:none}</style>
+<link rel="stylesheet" href="_ds/wendy-portfolio-design-system-ec852703-2f55-433a-acb8-a74486c1d1fb/styles.css">
+<style>
+  @keyframes simIn{ from{ opacity:0; transform:translateY(12px) } to{ opacity:1; transform:none } }
+  /* scroll progress on the top bar */
+  .scrollprog{ position:absolute; left:0; bottom:-1px; height:2px; width:100%;
+    transform:scaleX(var(--scrollprog,0)); transform-origin:left center;
+    background:var(--accent-vivid); pointer-events:none;
+    transition:transform 90ms linear }
+  @media (prefers-reduced-motion:reduce){ .scrollprog{ transition:none } }
+
+  html, body { margin:0; background-color:var(--paper);
+    background-image:linear-gradient(var(--grid-line) 1px, transparent 1px),linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
+    background-size:var(--grid-size) var(--grid-size) }
+  section.wrap.band{ padding-block:var(--s-7); padding-inline:var(--margin); position:relative }
+  .grid > [class*="col-"]{ min-width:0 }
+  section p{ text-wrap:pretty }
+  p.t-body{ line-height:1.65 }
+  .sec-head .kicker::before{ content:"– " }
+  .fig{ display:block; margin-top:var(--s-3); font-family:var(--hand);
+    font-size:1.0625rem; color:var(--ink-3) }
+  .photo-flick{ transform-origin:88% 0%; transform:rotate(-78deg) scale(.55); opacity:0;
+    pointer-events:none; filter:drop-shadow(0 8px 14px rgba(23,24,26,.18));
+    transition:transform 460ms cubic-bezier(.18,1.5,.4,1), opacity 160ms var(--ease) }
+  .brand-hook:hover .photo-flick, .brand-hook:focus-within .photo-flick{
+    transform:rotate(-6deg) scale(1); opacity:1 }
+
+  .rail{ position:fixed; left:18px; top:50%; transform:translateY(-50%); z-index:40;
+    display:flex; flex-direction:column; gap:14px; padding:var(--s-3) 10px;
+    border-radius:var(--radius-pill); background:rgba(253,252,250,.82); backdrop-filter:blur(6px) }
+  .rail a{ position:relative; display:block; width:9px; height:9px; border-radius:50%;
+    background:var(--rule-strong); text-decoration:none;
+    transition:background-color var(--dur-confirm) var(--ease), transform var(--dur-confirm) var(--ease) }
+  .rail a:hover{ transform:scale(1.5); background:var(--accent) }
+  .rail a[data-on="1"]{ background:var(--ink); transform:scale(1.35) }
+  .rail a span{ position:absolute; left:20px; top:50%; transform:translateY(-50%);
+    white-space:nowrap; font-size:11.5px; letter-spacing:.06em; color:var(--ink);
+    background:var(--paper); border-radius:var(--radius-pill); padding:4px 10px;
+    opacity:0; pointer-events:none; transition:opacity var(--dur-confirm) var(--ease) }
+  .rail a:hover span, .rail a[data-on="1"] span{ opacity:1 }
+  @media (max-width:1180px){ .rail{ display:none } }
+
+  .bignum{ margin:0; font-size:clamp(28px,2.6vw,40px); line-height:1;
+    letter-spacing:-.02em; color:var(--ink); font-variant-numeric:tabular-nums }
+  .figrow{ display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:var(--s-5) }
+  @media (max-width:820px){ .figrow{ grid-template-columns:repeat(2,minmax(0,1fr)) } }
+
+  /* image evidence */
+  .slot{ display:block; width:100%; aspect-ratio:var(--ar,4/3); border-radius:var(--radius-card);
+    overflow:hidden; background:var(--paper-sunk) }
+  figure.ev{ margin:0; min-width:0 }
+  figure.ev figcaption{ margin-top:8px }
+  .evrow{ display:grid; grid-template-columns:repeat(var(--n,3),minmax(0,1fr));
+    gap:var(--s-5) var(--s-4) }
+  @media (max-width:820px){ .evrow{ grid-template-columns:repeat(2,minmax(0,1fr)) } }
+  @media (max-width:520px){ .evrow{ grid-template-columns:1fr } }
+  .tall{ display:flex; flex-direction:column; height:100%; width:100% }
+  .tall .slot{ aspect-ratio:auto; flex:1; min-height:420px }
+  @media (max-width:900px){ .tall .slot{ min-height:260px; aspect-ratio:16/10 } }
+
+  /* scroll arrivals */
+  [data-lift]{ transition:opacity var(--dur-enter) var(--ease),
+    transform var(--dur-enter) var(--ease); transition-delay:var(--lift-delay,0ms) }
+  [data-lift="0"]{ opacity:0; transform:translateY(18px) }
+  [data-lift="1"]{ opacity:1; transform:none }
+  main h2[data-in], main h3[data-in], .bignum[data-in], .statmult[data-in],
+  .carenum[data-in], .quote[data-in]{
+    transition:opacity 420ms var(--ease), transform 420ms var(--ease) }
+  main h2[data-in="0"], main h3[data-in="0"], .quote[data-in="0"]{ opacity:0; transform:translateY(12px) }
+  .bignum[data-in="0"], .statmult[data-in="0"], .carenum[data-in="0"]{ opacity:0; transform:translateY(8px) scale(.96) }
+  main h2[data-in="1"], main h3[data-in="1"], .bignum[data-in="1"],
+  .statmult[data-in="1"], .carenum[data-in="1"], .quote[data-in="1"]{ opacity:1; transform:none }
+
+  /* hover: images breathe, headings mark, numbers nudge */
+  .slot{ transition:transform var(--dur-enter) var(--ease), filter var(--dur-reveal) var(--ease) }
+  figure.ev:hover .slot, .tilecard:hover .slot, .logo:hover{ filter:saturate(1.08) }
+  main h2:hover, main h3:hover{ color:var(--ink) }
+  .bignum, .statmult, .carenum{ display:inline-block;
+    transition:transform var(--dur-confirm) var(--ease), color var(--dur-confirm) var(--ease) }
+  .figrow > div:hover .bignum, .stat:hover .statmult, .caretier:hover .carenum{
+    transform:translateY(-3px); color:var(--accent-vivid) }
+  .btn{ transition:transform var(--dur-confirm) var(--ease), box-shadow var(--dur-confirm) var(--ease) }
+  .btn:active{ transform:translateY(0) scale(.98) }
+  .quote{ transition:transform var(--dur-reveal) var(--ease) }
+  .quotebox:hover .quote:hover{ transform:translateX(6px) }
+  .course:hover .coursename{ color:var(--accent) }
+  .link:hover .linklab, .caretier:hover .caretag{ color:var(--accent-vivid) }
+  @media (prefers-reduced-motion:reduce){
+    [data-lift], [data-in]{ opacity:1 !important; transform:none !important; transition:none }
+    .figrow > div:hover .bignum, .stat:hover .statmult, .caretier:hover .carenum,
+    .quotebox:hover .quote:hover{ transform:none }
+  }
+
+  /* motion: one lift for panels, one pop for the spark, nothing ambient */
+  .need, .sysbox, .link, .pkgcard, .vscol{
+    position:relative; will-change:transform;
+    transition:transform var(--dur-enter) var(--ease), box-shadow var(--dur-enter) var(--ease) }
+  .need:hover, .sysbox:hover, .link:hover, .pkgcard:hover, .vscol:hover{
+    transform:translateY(-6px) rotate(-.5deg); z-index:4;
+    box-shadow:0 12px 28px rgba(23,24,26,.13) }
+
+  /* rows and steps answer with direction, not lift */
+  .step, .procstep, .node{ position:relative;
+    transition:transform var(--dur-reveal) var(--ease), border-top-color var(--dur-confirm) var(--ease) }
+  .step:hover, .procstep:hover, .node:hover{ transform:translateY(-4px); z-index:4 }
+    transition:transform var(--dur-reveal) var(--ease), filter var(--dur-confirm) var(--ease) }
+  .dnode{ transition:transform var(--dur-reveal) var(--ease), filter var(--dur-confirm) var(--ease) }
+  .dnode:hover{ transform:translateX(8px); filter:saturate(1.1) }
+  .ev{ position:relative; transition:transform var(--dur-enter) var(--ease) }
+  .ev:hover{ transform:translateY(-4px) }
+  .ev .slot, .pile .slot{ transition:filter var(--dur-reveal) var(--ease) }
+  .ev:hover .slot{ filter:saturate(1.06) }
+
+  /* the coral spark, on every panel that lifts */
+  .need::after, .sysbox::before, .link::after, .pkgcard::after, .step::after,
+  .node::after, .vscol::after, .procstep::after, .ev::after{
+    content:""; position:absolute; top:-18px; right:4px; width:28px; height:28px;
+    background:var(--spark) center/contain no-repeat; opacity:0; pointer-events:none; z-index:3;
+    transform:scale(.4) rotate(-40deg);
+    transition:opacity var(--dur-confirm) var(--ease),
+               transform var(--dur-enter) cubic-bezier(.34,1.56,.64,1) }
+  .need:hover::after, .sysbox:hover::before, .link:hover::after, .pkgcard:hover::after,
+  .step:hover::after, .node:hover::after, .vscol:hover::after,
+  .procstep:hover::after, .ev:hover::after{ opacity:1; transform:scale(1) rotate(0deg) }
+
+  /* controls confirm, and confirm fast */
+  .simtab{ position:relative }
+  .simtab::before{ content:""; position:absolute; left:0; right:0; top:-2px; height:2px;
+    background:var(--accent-vivid); transform:scaleX(0); transform-origin:left center;
+    transition:transform var(--dur-reveal) var(--ease) }
+  .simtab:hover::before{ transform:scaleX(1) }
+  .simtab:hover .simtabnum{ transform:translateY(-2px) }
+  .simtabnum{ display:inline-block; transition:transform var(--dur-confirm) var(--ease) }
+  .pick:active{ transform:translateY(0) scale(.97) }
+  .rail a{ transition:transform var(--dur-confirm) var(--ease), background-color var(--dur-confirm) var(--ease) }
+
+  @media (prefers-reduced-motion:reduce){
+    .need:hover, .sysbox:hover, .link:hover, .pkgcard:hover, .vscol:hover,
+    .step:hover, .procstep:hover, .node:hover, .dnode:hover, .ev:hover{
+      transform:none; box-shadow:none }
+    .simtab:hover::before, .simtab:hover .simtabnum{ transform:none }
+  }
+
+  /* section labels read 30% larger than the system default */
+  main .t-micro{ font-size:.9rem }
+  main .sec-head .kicker{ font-size:1.0625rem }
+
+  /* one prose size on this page: the larger body step */
+  .t-small{ font-size:1.0625rem; line-height:1.65; max-width:none }
+  main .t-body, main .t-h2, main .t-h3{ max-width:none }
+
+  /* need tiles */
+  .needs{ display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:var(--s-5);
+    padding:var(--s-6) var(--s-4) 0 var(--s-3) }
+  @media (max-width:820px){ .needs{ grid-template-columns:repeat(2,minmax(0,1fr)) } }
+  @media (max-width:520px){ .needs{ grid-template-columns:1fr } }
+  .need{ min-width:0; border-radius:var(--radius-card); background:var(--fill,var(--tint-2));
+    padding:var(--s-5) var(--s-4); display:flex; flex-direction:column; gap:6px;
+    transition:transform var(--dur-reveal) var(--ease) }
+  .need:hover{ transform:translateY(-3px) }
+  .need > *{ margin:0 }
+  .need .n{ font-family:var(--hand); font-size:1.0625rem; color:var(--ink); opacity:.7 }
+  .need b{ font-weight:500; font-size:18px; color:var(--ink) }
+  .need{ position:relative; overflow:visible }
+  .need img.needsticker{ position:absolute; right:-30px; bottom:-24px; width:92px; height:92px;
+    object-fit:contain; pointer-events:none; z-index:2;
+    transform:rotate(-10deg); transition:transform var(--dur-enter) var(--ease) }
+  .need:hover img.needsticker{ transform:rotate(2deg) scale(1.12) }
+  .need span{ font-size:17px; line-height:1.45; color:var(--ink) }
+
+  /* wait bar */
+  .waitbar{ display:flex; height:16px; border-radius:var(--radius-pill); overflow:hidden;
+    background:var(--paper-sunk) }
+  .waitbar > span{ width:var(--w); background:var(--c) }
+  .legend{ display:flex; flex-wrap:wrap; gap:6px var(--s-3); font-size:11.5px;
+    line-height:1.3; color:var(--ink-3) }
+  .legend i{ display:inline-block; width:10px; height:10px; border-radius:2px;
+    margin-right:6px; vertical-align:-1px }
+
+  /* the causal chain */
+  .chain{ display:grid; grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);
+    gap:var(--s-4) var(--s-3); align-items:stretch }
+  @media (max-width:820px){ .chain{ grid-template-columns:1fr } }
+  .link{ min-width:0; border-radius:var(--radius-card); background:var(--paper-sunk);
+    padding:var(--s-4); display:flex; flex-direction:column; gap:6px }
+  .link[data-hot="1"]{ background:var(--tint-5) }
+  .link > *{ margin:0 }
+  .linklab{ font-size:11px; letter-spacing:.14em; text-transform:uppercase; color:var(--accent) }
+  .link b{ font-weight:500; font-size:19px; line-height:1.25; color:var(--ink) }
+  .link p{ font-size:17px; line-height:1.6; color:var(--ink-2) }
+  .join{ display:flex; flex-direction:column; align-items:center; justify-content:center;
+    gap:8px; text-align:center; width:180px }
+  .join--mid{ grid-column:1 / -1; flex-direction:row; width:auto; gap:var(--s-3) }
+  .joinword{ font-family:var(--hand); font-size:1.5rem; line-height:1.15; color:var(--accent) }
+  .joinarw{ font-size:32px; line-height:1; color:var(--accent-vivid) }
+  @media (max-width:820px){
+    .join{ flex-direction:row; max-width:none; justify-content:flex-start }
+    .joinarw{ transform:rotate(90deg) }
+  }
+
+  /* a pile of photo cards, on the collage pattern */
+  .pile{ display:flex; justify-content:center; align-items:flex-end;
+    position:relative; left:50%; width:100vw; margin-left:-50vw;
+    margin-top:var(--s-6); padding-top:52px; overflow:visible }
+  .pile .tilecard{ position:relative; z-index:1; margin:0; flex:0 0 auto;
+    width:clamp(260px,36vw,460px); border-radius:var(--radius-card);
+    transition:transform var(--dur-reveal) var(--ease), opacity var(--dur-confirm) var(--ease) }
+  .pile .tilecard:not(:first-child){ margin-left:clamp(-190px,-16vw,-120px) }
+  .pile.pile--tight{ position:relative; left:0; width:100%; margin-left:0; overflow:visible }
+  .pile--tight .tilecard{ width:clamp(200px,24vw,310px) }
+  .pile--tight .tilecard:not(:first-child){ margin-left:clamp(-120px,-9vw,-70px) }
+  .pile .tilecard:nth-child(1){ transform:rotate(-8deg) translateY(10%) }
+  .pile .tilecard:nth-child(2){ transform:rotate(-3deg) translateY(4%) }
+  .pile .tilecard:nth-child(3){ transform:rotate(2deg) translateY(4%); z-index:2 }
+  .pile .tilecard:nth-child(4){ transform:rotate(7deg) translateY(10%) }
+  .pile:hover .tilecard{ opacity:.6 }
+  .pile .tilecard:hover{ opacity:1; z-index:6;
+    transform:rotate(0deg) translateY(-4%) scale(1.07);
+    box-shadow:0 10px 26px rgba(23,24,26,.16) }
+  .pile .slot{ aspect-ratio:3/4; background:var(--paper-sunk);
+    border-radius:var(--radius-card); overflow:hidden }
+  .pile .tilecap{ position:absolute; left:50%; bottom:calc(100% + 10px);
+    transform:translateX(-50%) translateY(6px);
+    font-size:13px; font-weight:500; white-space:nowrap;
+    background:var(--ink); color:var(--paper);
+    border-radius:var(--radius-pill); padding:6px 12px;
+    opacity:0; pointer-events:none;
+    transition:opacity var(--dur-confirm) var(--ease), transform var(--dur-reveal) var(--ease) }
+  .pile .tilecard:hover .tilecap{ opacity:1; transform:translateX(-50%) translateY(0) }
+  @media (hover:none), (max-width:760px){
+    .pile{ flex-wrap:wrap; gap:var(--s-3); padding-top:0 }
+    .pile{ left:auto; width:100%; margin-left:0 }
+    .pile .tilecard{ width:calc(50% - var(--s-3)); margin-left:0 !important; transform:none !important }
+    .pile .tilecap{ display:none }
+  }
+  @media (prefers-reduced-motion:reduce){ .pile .tilecard:hover{ transform:none } }
+
+  /* the four systems */
+  .sysmap{ display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:var(--s-4) }
+  @media (max-width:960px){ .sysmap{ grid-template-columns:repeat(2,minmax(0,1fr)) } }
+  @media (max-width:560px){ .sysmap{ grid-template-columns:1fr } }
+  .sysbox{ position:relative; min-width:0; border-radius:var(--radius-card);
+    background:var(--fill,var(--tint-2)); padding:var(--s-4);
+    display:flex; flex-direction:column; gap:10px;
+    transition:transform var(--dur-enter) var(--ease) }
+  .sysbox:hover{ transform:translateY(-5px) }
+  .sysbox > *{ margin:0 }
+  .sysbox .sysfeed{ margin-top:auto !important }
+  .sysnum{ font-size:11px; letter-spacing:.14em; text-transform:uppercase; opacity:.65 }
+  .sysname{ font-size:24px; line-height:1.1; letter-spacing:-.01em; color:var(--ink) }
+  .syswhat{ font-size:15px; line-height:1.55; color:var(--ink) }
+  .sysout{ margin-top:var(--s-2) !important; padding-top:0; font-size:20px;
+    line-height:1.15; letter-spacing:-.01em; color:var(--ink) }
+  .sysfeed{ font-family:var(--hand); font-size:1.0625rem; line-height:1.2;
+    color:var(--ink); opacity:.7 }
+  .sysbox::after{ content:"→"; position:absolute; right:-22px; top:50%;
+    transform:translateY(-50%); font-size:26px; line-height:1; color:var(--accent-vivid) }
+  .sysbox:last-child::after{ display:none }
+  @media (max-width:960px){ .sysbox:nth-child(2n)::after{ display:none } }
+  @media (max-width:560px){ .sysbox::after{ display:none } }
+
+  /* the simulation */
+  .simwrap{ position:relative; border-radius:var(--radius-card); background:var(--paper-sunk);
+    padding:var(--s-4); display:grid; gap:var(--s-4) }
+  .simrail{ display:grid; grid-template-columns:repeat(9,minmax(0,1fr)); gap:6px }
+  @media (max-width:900px){ .simrail{ grid-template-columns:repeat(5,minmax(0,1fr)) } }
+  @media (max-width:560px){ .simrail{ grid-template-columns:repeat(3,minmax(0,1fr)) } }
+  .simtab{ min-width:0; text-align:left; font-family:var(--sans); cursor:pointer;
+    background:transparent; border:0; border-top:2px solid var(--rule-strong);
+    padding:8px 6px 10px; display:flex; flex-direction:column; gap:3px;
+    transition:border-top-color var(--dur-confirm) var(--ease), background-color var(--dur-confirm) var(--ease) }
+  .simtab:hover{ border-top-color:var(--accent); background:var(--paper) }
+  .simtab[data-done="1"]{ border-top-color:var(--ink) }
+  .simtab[data-on="1"]{ border-top-color:var(--accent-vivid); background:var(--paper) }
+  .simtabnum{ font-family:var(--hand); font-size:1rem; color:var(--accent) }
+  .simtabname{ font-size:13px; line-height:1.3; color:var(--ink); overflow-wrap:anywhere }
+  .simstage{ display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);
+    gap:var(--s-5); background:var(--paper); border-radius:var(--radius-card);
+    padding:var(--s-5) var(--s-4) }
+  @media (max-width:820px){ .simstage{ grid-template-columns:1fr } }
+  .simleft, .simright{ min-width:0; display:flex; flex-direction:column; gap:var(--s-3) }
+  .simleft > *, .simright > *{ margin:0 }
+  .simkick{ font-size:14px; letter-spacing:.12em; text-transform:uppercase; color:var(--accent) }
+  .simtitle{ font-size:clamp(22px,2.1vw,28px); line-height:1.2; font-weight:500;
+    letter-spacing:-.01em; color:var(--ink); max-width:26ch }
+  .simdo{ font-size:17px; line-height:1.6; color:var(--ink) }
+  .simlist{ display:grid; gap:8px }
+  .simpoint{ margin:0; font-size:17px; line-height:1.6; color:var(--ink-2);
+    padding-left:16px; position:relative; overflow-wrap:anywhere }
+  .simpoint::before{ content:"·"; position:absolute; left:0; color:var(--accent) }
+  .simnav{ display:flex; flex-wrap:wrap; gap:var(--s-3); justify-content:center }
+  .simshots{ margin-bottom:var(--s-2) }
+  .simshot{ position:relative; border-radius:var(--radius-card); overflow:hidden;
+    transition:transform var(--dur-enter) var(--ease), box-shadow var(--dur-enter) var(--ease) }
+  .simshot .slot{ background:var(--paper-sunk);
+    transition:transform var(--dur-enter) var(--ease), filter var(--dur-reveal) var(--ease) }
+  .simshot:hover{ transform:translateY(-4px) rotate(-.5deg);
+    box-shadow:0 14px 30px rgba(23,24,26,.14) }
+  .simshot:hover .slot{ transform:scale(1.04); filter:saturate(1.08) }
+  .simshot::after{ content:""; position:absolute; top:10px; right:10px; width:26px; height:26px;
+    background:var(--spark) center/contain no-repeat; opacity:0; pointer-events:none;
+    transform:scale(.4) rotate(-40deg);
+    transition:opacity var(--dur-confirm) var(--ease),
+               transform var(--dur-enter) cubic-bezier(.34,1.56,.64,1) }
+  .simshot:hover::after{ opacity:1; transform:scale(1) rotate(0deg) }
+
+  /* the two text boxes react too */
+  .simleft, .simright{ transition:transform var(--dur-reveal) var(--ease) }
+  .simpoint{ transition:color var(--dur-reveal) var(--ease), transform var(--dur-reveal) var(--ease) }
+  .simlist:hover .simpoint{ color:var(--ink-3) }
+  .simlist .simpoint:hover{ color:var(--ink); transform:translateX(5px) }
+  .simlist .simpoint:hover::before{ color:var(--accent-vivid) }
+  .simtitle{ transition:color var(--dur-reveal) var(--ease) }
+  .simleft:hover .simtitle{ color:var(--accent-vivid) }
+  .simwhy{ transition:transform var(--dur-reveal) var(--ease), box-shadow var(--dur-reveal) var(--ease) }
+  .simwhy:hover{ transform:translateY(-3px) rotate(-.4deg);
+    box-shadow:0 10px 22px rgba(23,24,26,.10) }
+  @media (prefers-reduced-motion:reduce){
+    .simshot:hover, .simshot:hover .slot, .simwhy:hover,
+    .simlist .simpoint:hover{ transform:none; box-shadow:none }
+  }
+  .simleft{ justify-content:flex-start }
+  .simstage{ align-items:stretch }
+  .simleft, .simright{ animation:simIn var(--dur-enter) var(--ease) both }
+  .simright{ animation-delay:60ms }
+  .simlab{ font-size:13px; letter-spacing:.12em; text-transform:uppercase; color:var(--ink-3) }
+  .simwhy{ margin-top:var(--s-2) !important; font-size:17px; line-height:1.6; color:var(--ink);
+    background:var(--tint-5); border-radius:var(--radius-card);
+    padding:var(--s-4); border:0 }
+  .simwhy::before{ content:"why it matters"; display:block; margin-bottom:6px;
+    font-size:14px; letter-spacing:.12em; text-transform:uppercase; color:var(--accent) }
+
+  .quotebox{ display:grid; gap:var(--s-3) }
+  .quote{ margin:0; font-family:var(--hand); font-size:1.5rem; line-height:1.3; color:var(--ink) }
+  .quote:nth-child(2){ color:var(--ink-2) }
+  .quote:nth-child(3){ color:var(--ink-3) }
+
+  .pickbox{ display:grid; gap:var(--s-3) }
+  .pickask{ margin:0; font-size:17px; line-height:1.6; color:var(--ink-2) }
+  .picks{ display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:8px }
+  @media (max-width:560px){ .picks{ grid-template-columns:repeat(2,minmax(0,1fr)) } }
+  .pick{ min-width:0; cursor:pointer; font-family:var(--sans); text-align:left;
+    border:1px solid var(--rule-strong); background:var(--paper);
+    border-radius:var(--radius-pill); padding:9px 12px;
+    display:flex; align-items:center; justify-content:space-between; gap:8px;
+    transition:background-color var(--dur-confirm) var(--ease), border-color var(--dur-confirm) var(--ease), transform var(--dur-confirm) var(--ease) }
+  .pick:hover{ transform:translateY(-2px); border-color:var(--accent) }
+  .pick[data-state="picked"]{ background:var(--ink); border-color:var(--ink); color:var(--paper) }
+  .pick[data-state="hit"]{ background:var(--tint-3); border-color:var(--ink) }
+  .pick[data-state="miss"]{ background:var(--paper); border-color:var(--rule); color:var(--ink-3) }
+  .pick[data-state="missed"]{ background:var(--tint-5); border-color:var(--accent-vivid) }
+  .pickname{ font-size:15px }
+  .pickmark{ font-size:12px }
+  .pickresult{ margin:0; font-family:var(--hand); font-size:1.25rem; color:var(--accent-vivid) }
+
+  .dgram{ display:grid; gap:8px }
+  .dnode{ min-width:0; border-radius:var(--radius-card); padding:var(--s-3) var(--s-4);
+    display:flex; flex-wrap:wrap; align-items:baseline; justify-content:space-between;
+    gap:4px var(--s-3); transition:transform var(--dur-reveal) var(--ease) }
+  .dlab{ font-size:17px; line-height:1.4; color:var(--ink) }
+  .dval{ font-size:14px; color:var(--ink); opacity:.75 }
+
+  /* stepped care, as a staircase */
+  .care{ display:grid; gap:0 }
+  .caretier{ position:relative; min-width:0;
+    margin-left:calc(var(--in,0) * clamp(14px,3.2%,40px));
+    background:var(--fill,var(--tint-2)); border-radius:var(--radius-card);
+    padding:var(--s-4); display:grid; gap:6px;
+    transition:transform var(--dur-enter) var(--ease), box-shadow var(--dur-enter) var(--ease) }
+  .caretier:hover{ transform:translateY(-5px) rotate(-.4deg); z-index:4;
+    box-shadow:0 12px 28px rgba(23,24,26,.13) }
+  .caretier::after{ content:""; position:absolute; top:-18px; right:4px; width:28px; height:28px;
+    background:var(--spark) center/contain no-repeat; opacity:0; pointer-events:none;
+    transform:scale(.4) rotate(-40deg);
+    transition:opacity var(--dur-confirm) var(--ease),
+               transform var(--dur-enter) cubic-bezier(.34,1.56,.64,1) }
+  .caretier:hover::after{ opacity:1; transform:scale(1) rotate(0deg) }
+  .caretier > *{ margin:0 }
+  .carehead{ display:flex; flex-wrap:wrap; align-items:baseline; gap:4px var(--s-3) }
+  .carenum{ font-size:34px; line-height:1; letter-spacing:-.025em; color:var(--ink) }
+  .caretag{ font-size:11px; letter-spacing:.14em; text-transform:uppercase; color:var(--ink); opacity:.7 }
+  .caretier b{ font-weight:500; font-size:19px; line-height:1.25; color:var(--ink) }
+  .caretier p{ font-size:17px; line-height:1.55; color:var(--ink); max-width:56ch }
+  .carewho{ justify-self:start; margin-top:4px; font-size:13px; color:var(--ink);
+    background:rgba(255,255,255,.7); border-radius:var(--radius-pill); padding:6px 12px }
+  .caretier--out{ box-shadow:inset 0 0 0 2px var(--accent-vivid) }
+  .carearw{ margin:var(--s-2) 0 var(--s-2) clamp(14px,3.2%,40px);
+    font-family:var(--hand); font-size:1.25rem; line-height:1.1; color:var(--accent) }
+  @media (prefers-reduced-motion:reduce){ .caretier:hover{ transform:none; box-shadow:none } }
+
+  .path{ display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:var(--s-4) var(--s-3) }
+  @media (max-width:760px){ .path{ grid-template-columns:repeat(2,minmax(0,1fr)) } }
+  .step{ min-width:0; border-top:2px solid var(--ink); padding-top:10px;
+    display:flex; flex-direction:column; gap:4px;
+    transition:border-top-color var(--dur-reveal) var(--ease) }
+  .step:hover{ border-top-color:var(--accent-vivid) }
+  .step .num{ font-family:var(--hand); font-size:1.0625rem; color:var(--accent) }
+  .step b{ font-weight:500; font-size:17px; line-height:1.35; color:var(--ink) }
+  .step i{ font-style:normal; font-size:15px; line-height:1.45; color:var(--ink-3) }
+  .step{ cursor:default; outline:none }
+  .step[data-on="1"]{ border-top-color:var(--accent-vivid) }
+  .step[data-on="1"] .num{ color:var(--accent-vivid) }
+  .pathnote{ margin-top:var(--s-4); background:var(--paper-sunk);
+    border-radius:var(--radius-card); padding:var(--s-4); display:grid; gap:6px; min-height:118px }
+  .pathnotelab{ font-size:11px; letter-spacing:.14em; text-transform:uppercase; color:var(--accent) }
+  .pathnote p{ margin:0; font-size:17px; line-height:1.55; color:var(--ink) }
+
+  .wheel{ display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:var(--s-4) var(--s-5) }
+  @media (max-width:560px){ .wheel{ grid-template-columns:1fr } }
+  .node{ position:relative; min-width:0; border-radius:var(--radius-card);
+    background:var(--paper-sunk); padding:var(--s-4);
+    display:flex; flex-direction:column; gap:6px;
+    transition:transform var(--dur-reveal) var(--ease), background-color var(--dur-reveal) var(--ease) }
+  .node:hover{ transform:translateY(-3px); background:var(--tint-3) }
+  .node > *{ margin:0 }
+  .node .arw{ position:absolute; right:-19px; top:50%; transform:translateY(-50%);
+    color:var(--accent); font-size:13px }
+  .node:nth-child(2n) .arw, .node:last-child .arw{ display:none }
+
+  /* growth */
+  .gcard{ border-radius:var(--radius-card); background:var(--paper-sunk);
+    padding:var(--s-5) var(--s-4); min-width:0; display:flex; flex-direction:column; gap:var(--s-4) }
+  .gcard > *{ margin:0 }
+  .statrow{ display:grid; grid-template-columns:repeat(4,minmax(0,1fr));
+    gap:var(--s-4); margin-top:var(--s-5) }
+  @media (max-width:820px){ .statrow{ grid-template-columns:repeat(2,minmax(0,1fr)) } }
+  @media (max-width:480px){ .statrow{ grid-template-columns:1fr } }
+  .stat{ position:relative; min-width:0; border-radius:var(--radius-card);
+    background:var(--fill,var(--tint-2)); padding:var(--s-4);
+    display:flex; flex-direction:column; gap:4px;
+    transition:transform var(--dur-enter) var(--ease), box-shadow var(--dur-enter) var(--ease) }
+  .stat:hover{ transform:translateY(-6px) rotate(-.5deg); z-index:4;
+    box-shadow:0 12px 28px rgba(23,24,26,.13) }
+  .stat::after{ content:""; position:absolute; top:-18px; right:4px; width:28px; height:28px;
+    background:var(--spark) center/contain no-repeat; opacity:0; pointer-events:none;
+    transform:scale(.4) rotate(-40deg);
+    transition:opacity var(--dur-confirm) var(--ease),
+               transform var(--dur-enter) cubic-bezier(.34,1.56,.64,1) }
+  .stat:hover::after{ opacity:1; transform:scale(1) rotate(0deg) }
+  .stat > *{ margin:0 }
+  .statmult{ font-size:44px; line-height:1; letter-spacing:-.03em; color:var(--ink) }
+  .stat b{ font-weight:500; font-size:19px; color:var(--ink) }
+  .statnum{ font-size:17px; color:var(--ink) }
+  .stat{ position:relative; overflow:visible }
+  .statsticker{ position:absolute; right:-20px; top:-26px; width:72px; height:72px;
+    object-fit:contain; pointer-events:none; z-index:2;
+    transform:rotate(-9deg); transition:transform var(--dur-enter) var(--ease) }
+  .stat:hover .statsticker{ transform:rotate(2deg) scale(1.12) }
+  .statnote{ margin-top:auto !important; padding-top:var(--s-2);
+    font-family:var(--hand); font-size:1.0625rem; line-height:1.2; color:var(--ink); opacity:.7 }
+
+  .grow{ display:grid; gap:5px }
+  .growlab{ display:flex; flex-wrap:wrap; justify-content:space-between;
+    align-items:baseline; gap:2px var(--s-3) }
+  .track{ height:14px; border-radius:var(--radius-pill); background:var(--paper);
+    overflow:hidden }
+  .track > span{ display:block; height:100%; width:var(--w,0%); border-radius:var(--radius-pill);
+    background:var(--fill,var(--tint-2)); transition:width 720ms cubic-bezier(.2,.7,.2,1) }
+
+  /* esg */
+  .pkg{ display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:var(--s-4) }
+  @media (max-width:640px){ .pkg{ grid-template-columns:1fr } }
+  .pkgcard{ min-width:0; border-radius:var(--radius-card); background:var(--fill,var(--tint-2));
+    padding:var(--s-4); display:flex; flex-direction:column; gap:6px;
+    transition:transform var(--dur-reveal) var(--ease) }
+  .pkgcard:hover{ transform:translateY(-3px) }
+  .pkgcard > *{ margin:0 }
+  .pkgcard b{ font-weight:500; font-size:18px; color:var(--ink) }
+  .pkgcard p{ font-size:17px; line-height:1.55; color:var(--ink) }
+  .pkgcard .buy{ font-family:var(--hand); font-size:1.375rem; line-height:1.25; color:var(--ink); opacity:.8 }
+
+  /* reported vs witnessed */
+  .vs{ display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:var(--s-4) }
+  @media (max-width:760px){ .vs{ grid-template-columns:1fr } }
+  .vscol{ min-width:0; border-radius:var(--radius-card); padding:var(--s-5) var(--s-4);
+    display:flex; flex-direction:column; gap:var(--s-3) }
+  .vscol--rep{ background:var(--paper-sunk) }
+  .vscol--wit{ background:var(--tint-3) }
+  .vscol > *{ margin:0 }
+  .vshead{ font-size:11px; letter-spacing:.14em; text-transform:uppercase; color:var(--ink) }
+  .vslist{ list-style:none; margin:0; padding:0; display:grid; gap:var(--s-3) }
+  .vslist li{ font-size:17px; line-height:1.5; color:var(--ink) }
+  .vsnum{ display:block; font-size:28px; line-height:1; letter-spacing:-.02em; color:var(--ink) }
+  .vsnone{ display:block; font-family:var(--hand); font-size:1.4375rem; color:var(--accent-vivid) }
+
+  .proc{ display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:var(--s-5) var(--s-4) }
+  @media (max-width:820px){ .proc{ grid-template-columns:repeat(2,minmax(0,1fr)) } }
+  .procstep{ min-width:0; border-top:2px solid var(--ink); padding-top:var(--s-3);
+    display:flex; flex-direction:column; gap:6px;
+    transition:border-top-color var(--dur-reveal) var(--ease) }
+  .procstep:hover{ border-top-color:var(--accent-vivid) }
+  .procnum{ font-family:var(--hand); font-size:1.1875rem; color:var(--accent) }
+  .procstep b{ font-weight:500; font-size:16px; line-height:1.3; color:var(--ink) }
+  .procstep p{ margin:0; font-size:17px; line-height:1.55; color:var(--ink-2) }
+
+  .pkg--row{ display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:var(--s-4) }
+  @media (max-width:900px){ .pkg--row{ grid-template-columns:repeat(2,minmax(0,1fr)) } }
+  @media (max-width:520px){ .pkg--row{ grid-template-columns:1fr } }
+  .pkg--row .pkgcard{ height:100% }
+
+  .logos{ display:grid; grid-template-columns:repeat(6,minmax(0,1fr)); gap:var(--s-3) }
+  @media (max-width:900px){ .logos{ grid-template-columns:repeat(4,minmax(0,1fr)) } }
+  @media (max-width:560px){ .logos{ grid-template-columns:repeat(3,minmax(0,1fr)) } }
+  .logo{ aspect-ratio:3/2; background:var(--paper-sunk); border-radius:var(--radius-card);
+    transition:transform var(--dur-reveal) var(--ease) }
+  .logo:hover{ transform:translateY(-4px) }
+  @media (prefers-reduced-motion:reduce){ .logo:hover{ transform:none } }
+
+  .courses{ display:grid; grid-template-columns:repeat(5,minmax(0,1fr));
+    gap:var(--s-5) var(--s-4); padding-top:var(--s-4) }
+  @media (max-width:900px){ .courses{ grid-template-columns:repeat(3,minmax(0,1fr)) } }
+  @media (max-width:560px){ .courses{ grid-template-columns:repeat(2,minmax(0,1fr)) } }
+  .course{ position:relative; min-width:0; min-height:104px;
+    border-radius:var(--radius-card); background:var(--paper-sunk);
+    padding:var(--s-4); display:flex; align-items:flex-end;
+    transition:transform var(--dur-enter) var(--ease), box-shadow var(--dur-enter) var(--ease) }
+  .course:hover{ transform:translateY(-6px) rotate(-.5deg); z-index:4;
+    box-shadow:0 12px 28px rgba(23,24,26,.13) }
+  .course::after{ content:""; position:absolute; top:-18px; right:4px; width:28px; height:28px;
+    background:var(--spark) center/contain no-repeat; opacity:0; pointer-events:none;
+    transform:scale(.4) rotate(-40deg);
+    transition:opacity var(--dur-confirm) var(--ease),
+               transform var(--dur-enter) cubic-bezier(.34,1.56,.64,1) }
+  .course:hover::after{ opacity:1; transform:scale(1) rotate(0deg) }
+  .coursename{ font-size:17px; line-height:1.3; color:var(--ink) }
+  .coursesticker{ position:absolute; right:-18px; top:-24px; width:64px; height:64px;
+    object-fit:contain; pointer-events:none; z-index:2;
+    transform:rotate(-9deg); transition:transform var(--dur-enter) var(--ease) }
+  .course:hover .coursesticker{ transform:rotate(2deg) scale(1.12) }
+
+  .ladder{ display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:var(--s-4) }
+  @media (max-width:900px){ .ladder{ grid-template-columns:repeat(2,minmax(0,1fr)) } }
+  @media (max-width:520px){ .ladder{ grid-template-columns:1fr } }
+  .ladder .pkgcard{ height:100% }
+
+  .logrow{ display:grid; grid-template-columns:minmax(0,1.4fr) minmax(0,1fr) minmax(0,1fr);
+    gap:var(--s-2) var(--s-5); padding:var(--s-4) 0; border-top:1px solid var(--rule);
+    align-items:start; transition:background-color var(--dur-reveal) var(--ease) }
+  .logrow:hover{ background-color:var(--paper-sunk) }
+  .logrow p{ margin:0; font-size:17px; line-height:1.55; color:var(--ink-2); overflow-wrap:anywhere }
+  .logrow p:first-child{ color:var(--ink) }
+  .logrow p:last-child{ color:var(--ink-3) }
+  .logrow b{ font-weight:500 }
+  @media (max-width:820px){ .logrow{ grid-template-columns:1fr } }
+
+  .ripple{ display:flex; flex-wrap:wrap; align-items:center; gap:var(--s-3) }
+  .rdot{ width:var(--d,54px); height:var(--d,54px); border-radius:50%;
+    background:var(--fill,var(--tint-2)); display:grid; place-items:center;
+    font-size:11px; color:var(--ink); text-align:center }
+  .rarw{ color:var(--accent); font-size:14px }
+
+  #engine .grid > .col-5{ align-self:start }
+  #engine .grid > .col-7{ align-self:start }
+  .pkg, .care, .path, .wheel{ margin-top:0 }
+  .callout{ border-top:2px solid var(--accent-vivid); padding-top:var(--s-4);
+    display:flex; flex-direction:column; gap:var(--s-3) }
+  .callout > *{ margin:0 }
+  .chip{ transition:transform var(--dur-reveal) var(--ease), border-color var(--dur-reveal) var(--ease), color var(--dur-reveal) var(--ease) }
+  .chip:hover{ transform:translateY(-2px); border-color:var(--accent); color:var(--accent) }
+  .btn{ transition:transform var(--dur-reveal) var(--ease) }
+  .btn:hover{ transform:translateY(-2px) }
+  @media (prefers-reduced-motion: reduce){
+    .need, .sysbox, .node, .step, .pkgcard, .chip, .btn{ transition:none }
+    .track > span{ transition:none }
+  }
+
+  /* synchronised type sizes across every page: no body copy under 16px */
+  main .t-body, main p.t-body, main .ovcard p.t-body{ font-size:1.0625rem; line-height:1.65 }
+  main .t-small, main li.t-small, #log .t-small, #survey .t-small,
+  #approaches figcaption{ font-size:1rem; line-height:1.6 }
+  main .t-micro, main .fig, main .uirow i{ font-size:1rem }
+  main .uirow b{ font-size:1.0625rem }
+  main .sec-head .kicker{ font-size:1.0625rem }
+  main .metrics .metric .t-micro{ font-size:.9375rem; letter-spacing:.06em }
+  main .chip, main .tag{ font-size:.9375rem }
+</style>
+<script src="image-slot.js"></script>
+<script src="assets/boot-charts.js"></script>
+<script src="assets/boot-about.js"></script>
+<script src="assets/cursor.js"></script>
+<script>
+(function(){
+  var raf=0;
+  function set(){
+    raf=0;
+    var d=document.documentElement;
+    var max=(d.scrollHeight-window.innerHeight)||1;
+    var p=Math.min(1,Math.max(0,window.scrollY/max));
+    d.style.setProperty('--scrollprog',p.toFixed(4));
+  }
+  function onScroll(){ if(!raf) raf=requestAnimationFrame(set); }
+  addEventListener('scroll',onScroll,{passive:true});
+  addEventListener('resize',onScroll);
+  set();
+})();
+</script>
+</helmet>
+<div style="min-height:100vh;font-family:var(--sans);color:var(--ink);background:transparent">
+<a class="sr-only" href="#problem">Skip to the case study</a>
+
+<header class="topbar" id="topbar" data-stuck="0">
+  <span class="scrollprog" aria-hidden="true"></span>
+  <div class="topbar-inner">
+    <span class="brand-hook" style="position:relative;display:inline-block">
+      <a class="brand wordmark" href="Landing.dc.html" style="font-size:22px;line-height:1;letter-spacing:.01em">wendy · wong</a>
+      <span class="photo-flick" aria-hidden="true" style="position:absolute;top:calc(100% + 4px);left:2px;width:185px">
+        <img src="assets/photo-frame.svg" alt="" style="display:block;width:100%;height:auto">
+        <img src="assets/wendy-photo.png" alt="" style="position:absolute;left:18.6%;top:18.9%;width:65.7%;height:63.5%;object-fit:cover">
+      </span>
+    </span>
+    <nav class="nav" aria-label="Primary">
+      <ul>
+        <li><a href="Landing.dc.html#work" aria-current="page"><span class="n">/01</span> work</a></li>
+        <li><a href="About.dc.html"><span class="n">/02</span> about</a></li>
+        <li><a href="assets/Wendy_Wong_CV_2026.pdf" target="_blank" rel="noopener"><span class="n">/03</span> resume</a></li>
+        <li><a href="Contact.dc.html"><span class="n">/04</span> contact</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<nav class="rail" aria-label="Sections">
+  <a href="#top" data-rail="top" data-on="1"><span>overview</span></a>
+  <a href="#problem" data-rail="problem"><span>the unmet need</span></a>
+  <a href="#ecosystem" data-rail="ecosystem"><span>the ecosystem</span></a>
+  <a href="#route" data-rail="route"><span>designing the service journey</span></a>
+  <a href="#engine" data-rail="engine"><span>models and business</span></a>
+  <a href="#close" data-rail="close"><span>impact beyond the numbers</span></a>
+</nav>
+
+<main>
+
+<section class="wrap band" id="top" style="padding-top:var(--s-7)" aria-labelledby="hk-h" data-screen-label="Overview">
+  <div class="grid" style="align-items:stretch">
+    <div class="col-7 reveal">
+      <span class="kicker t-micro" style="display:block;color:var(--ink-3);letter-spacing:.1em">
+        HKFYG · 2021–2024 · youth wellness ecosystem · service design and delivery
+      </span>
+      <h1 class="t-display" id="hk-h" style="margin:var(--s-3) 0 0;font-size:56px">
+        Youth wellness that starts with <span class="mk-under">what they already feel</span>
+      </h1>
+      <p class="t-body" style="margin:var(--s-4) 0 0;color:var(--ink-2)">
+Young adults leave school and lose every wellness support they had. What replaces it is a hospital waiting list. I designed and ran the layer in between, on one principle: resonance. Name the struggle in their words first, and everything else, screening, care, training, funding, becomes something they will walk into.
+      </p>
+      <div style="display:flex;align-items:center;gap:var(--s-3);flex-wrap:wrap;margin-top:var(--s-5)">
+        <a class="btn" href="#route">Design a service with me <span aria-hidden="true">→</span></a>
+        <a class="btn btn--outline" href="#ecosystem">The four systems</a>
+      </div>
+    </div>
+    <div class="col-5 reveal" style="display:flex;min-width:0">
+      <figure class="ev tall">
+        <image-slot class="slot" id="hkfyg-hero" shape="rect" placeholder="drop the widest photo you have: a full room, a centre launch, a cohort"></image-slot>
+        <figcaption class="t-micro ink3">the service, on a day it ran</figcaption>
+      </figure>
+    </div>
+  </div>
+
+
+  <div class="figrow reveal-stagger" style="margin-top:var(--s-6)">
+    <div>
+      <p class="bignum" data-count="20000" data-suffix="+">20,000+</p>
+      <p class="t-small" style="margin:8px 0 0;color:var(--ink-2)">offline users reached, 2021 to 2024</p>
+    </div>
+    <div>
+      <p class="bignum" data-count="1500" data-suffix="+">1,500+</p>
+      <p class="t-small" style="margin:8px 0 0;color:var(--ink-2)">practitioners trained, many of them former participants</p>
+    </div>
+    <div>
+      <p class="bignum" data-count="400" data-suffix="+">400+</p>
+      <p class="t-small" style="margin:8px 0 0;color:var(--ink-2)">programmes run across six need areas</p>
+    </div>
+    <div>
+      <p class="bignum" data-count="2">2</p>
+      <p class="t-small" style="margin:8px 0 0;color:var(--ink-2)">centres opened from one written blueprint</p>
+    </div>
+  </div>
+
+  <div class="grid reveal" style="margin-top:var(--s-6);row-gap:var(--s-4);padding-top:var(--s-5);border-top:1px solid var(--rule);align-items:start">
+    <div class="col-3">
+      <p class="t-micro" style="margin:0;color:var(--accent);letter-spacing:.1em">My role</p>
+      <p class="t-h3" style="margin:var(--s-2) 0 0">Service designer and programme lead</p>
+    </div>
+    <div class="col-3">
+      <p class="t-micro ink3" style="margin:0;letter-spacing:.1em">Designed</p>
+      <p class="t-small" style="margin:var(--s-2) 0 0;color:var(--ink-2)">Stepped care, six-need screening, the social prescription pathway, the training pipeline.</p>
+    </div>
+    <div class="col-3">
+      <p class="t-micro ink3" style="margin:0;letter-spacing:.1em">Ran</p>
+      <p class="t-small" style="margin:var(--s-2) 0 0;color:var(--ink-2)">400+ programmes, two centre launches, practitioner cohorts, and the front desk on a Saturday.</p>
+    </div>
+    <div class="col-3">
+      <p class="t-micro ink3" style="margin:0;letter-spacing:.1em">Grew and funded</p>
+      <p class="t-small" style="margin:var(--s-2) 0 0;color:var(--ink-2)">Four digital channels as step one of care, and __ corporate partnerships paying for the rest.</p>
+    </div>
+  </div>
+</section>
+
+<div><hr class="bleed-rule"></div>
+
+<section class="wrap band" id="problem" aria-labelledby="prob-h" style="padding-top:var(--s-6)" data-screen-label="The unmet need">
+  <div class="sec-head reveal"><span class="kicker">01 · the problem</span></div>
+  <div class="grid reveal" style="margin-top:var(--s-2);row-gap:var(--s-3);align-items:start">
+    <h2 class="t-h2 col-12" id="prob-h" style="margin:0;">At 18, every support you had stops, and the only door left is a hospital</h2>
+    <p class="t-body col-12" style="margin:0;color:var(--ink-2)">
+Six needs, no single service covering them, and a clinical system that only answers a crisis. Nothing on offer sounded like what they were actually living.
+    </p>
+  </div>
+
+  <div class="reveal" style="margin-top:var(--s-5)">
+    <div class="grid" style="row-gap:var(--s-3);align-items:start">
+      <h3 class="t-h3 col-12" style="margin:0;">No service covered more than one of these six needs</h3>
+      <div class="col-12" style="display:grid;gap:var(--s-3)">
+        <p class="t-small" style="margin:0;color:var(--ink-2)">
+          Every existing service owned exactly one of these. Stress is the door people knock on; inside they ask
+          about sleep, money and whether their job is going anywhere.
+        </p>
+        <p class="t-body note" style="margin:0;color:var(--ink)">
+          So the service had to start with life, not with health.
+        </p>
+      </div>
+    </div>
+    <div>
+      <div class="needs">
+        <div class="need" style="--fill:var(--tint-1)"><span class="n">01</span><b>Emotional</b><span>Stress, anxiety, loneliness</span><img class="needsticker" src="assets/cut-a1.png" alt="" aria-hidden="true"></div>
+        <div class="need" style="--fill:var(--tint-2)"><span class="n">02</span><b>Physical</b><span>Sleep, sedentary days, nutrition</span><img class="needsticker" src="assets/cut-a2.png" alt="" aria-hidden="true"></div>
+        <div class="need" style="--fill:var(--tint-3)"><span class="n">03</span><b>Financial</b><span>Money anxiety, literacy, planning</span><img class="needsticker" src="assets/cut-a3.png" alt="" aria-hidden="true"></div>
+        <div class="need" style="--fill:var(--tint-4)"><span class="n">04</span><b>Social</b><span>Family, peers, romantic</span><img class="needsticker" src="assets/cut-a4.png" alt="" aria-hidden="true"></div>
+        <div class="need" style="--fill:var(--tint-5)"><span class="n">05</span><b>Digital</b><span>Cyberbullying, screen dependency</span></div>
+        <div class="need" style="--fill:var(--tint-2)"><span class="n">06</span><b>Career</b><span>Purpose, growth, feeling useful</span><img class="needsticker" src="assets/cut-a5.png" alt="" aria-hidden="true"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="grid reveal" style="margin-top:var(--s-6);row-gap:var(--s-4);padding-top:var(--s-5);border-top:1px solid var(--rule);align-items:start">
+    <div class="col-5">
+      <p class="t-micro" style="margin:0;color:var(--accent);letter-spacing:.1em">Why the clinical system did not catch them</p>
+      <h3 class="t-h3" style="margin:var(--s-2) 0 0">You get help in a crisis, or you get nothing</h3>
+      <p class="t-small" style="margin:var(--s-3) 0 0;color:var(--ink-2)">
+        Struggling but functioning fits neither. Three quarters of referrals were graded stable, then waited.
+      </p>
+    </div>
+    <div class="col-7">
+      <p class="bignum" style="font-size:clamp(34px,3.4vw,48px)">75%</p>
+      <p class="t-small" style="margin:8px 0 var(--s-3);color:var(--ink-2)">of psychiatric referrals graded stable</p>
+      <div class="waitbar" aria-hidden="true">
+        <span style="--w:25%;--c:var(--tint-3)"></span>
+        <span style="--w:75%;--c:var(--accent-vivid)"></span>
+      </div>
+      <div class="legend" style="margin-top:10px">
+        <span><i style="background:var(--tint-3)"></i>urgent, seen in weeks</span>
+        <span><i style="background:var(--accent-vivid)"></i>stable, waiting up to 65 weeks</span>
+      </div>
+      <p class="t-small" style="margin:var(--s-3) 0 0;color:var(--ink-2)">
+        Stable is a polite word for parked. Nothing existed between a leaflet and a diagnosis.
+      </p>
+    </div>
+  </div>
+
+  <div class="chain reveal" style="margin-top:var(--s-6)">
+    <div class="link">
+      <span class="linklab">fact</span>
+      <b>At school, someone is watching</b>
+      <p>A counsellor, teachers, a duty of care. Help has an address.</p>
+    </div>
+    <div class="join"><span class="joinword">then, at 18</span><span class="joinarw" aria-hidden="true">→</span></div>
+    <div class="link" data-hot="1">
+      <span class="linklab">consequence</span>
+      <b>All of it stops on graduation day</b>
+      <p>No address, no one watching, and no idea that what they are carrying counts as a reason to ask.</p>
+    </div>
+    <div class="link">
+      <span class="linklab">so we start here</span>
+      <b>We open with life, not health</b>
+      <p>Sleep, money, a job going nowhere, nobody to eat dinner with. Their words, not clinical ones.</p>
+    </div>
+    <div class="join"><span class="joinword">which earns the right to ask more</span><span class="joinarw" aria-hidden="true">→</span></div>
+    <div class="link" data-hot="1">
+      <span class="linklab">result</span>
+      <b>The life question becomes the intake</b>
+      <p>Screening, a plan and a practitioner, reached through a door they were willing to walk through.</p>
+    </div>
+  </div>
+</section>
+
+<div><hr class="bleed-rule"></div>
+
+<section class="wrap band" id="ecosystem" aria-labelledby="eco-h" style="padding-top:var(--s-6)" data-screen-label="The ecosystem">
+  <div class="sec-head reveal"><span class="kicker">02 · what I built</span></div>
+  <div class="grid reveal" style="margin-top:var(--s-2);row-gap:var(--s-3);align-items:start">
+    <h2 class="t-h2 col-12" id="eco-h" style="margin:0">I built four systems, wired to feed each other, to create a sustainable wellness ecosystem for youth</h2>
+    <p class="t-body col-12" style="margin:0;color:var(--ink-2)">
+Resonance earns attention. Screening turns it into care. Care turns into practitioners. Corporate wellness pays for the next round.
+    </p>
+  </div>
+
+  <div class="sysmap reveal-stagger" style="margin-top:var(--s-6)">
+    <div class="sysbox" style="--fill:var(--tint-1)">
+      <span class="sysnum">system 01</span>
+      <p class="sysname">Digital front door</p>
+      <p class="syswhat">Content and self-help campaigns, plus school screening and the E.A.T experiential tour, all designed as a first step.</p>
+      <p class="sysout">10K monthly reach</p>
+      <span class="sysfeed">feeds programmes</span>
+    </div>
+    <div class="sysbox" style="--fill:var(--tint-2)">
+      <span class="sysnum">system 02</span>
+      <p class="sysname">Stepped care</p>
+      <p class="syswhat">Screening, low-intensity groups, then social prescribing with a personal care plan.</p>
+      <p class="sysout">2,200 screened · 200 care plans</p>
+      <span class="sysfeed">feeds the flywheel</span>
+    </div>
+    <div class="sysbox" style="--fill:var(--tint-3)">
+      <span class="sysnum">system 03</span>
+      <p class="sysname">Train the youth</p>
+      <p class="syswhat">Wellness Manager, Health Check Practitioner and Wellness Coach courses, staffing the tiers above.</p>
+      <p class="sysout">1,500+ trained to date</p>
+      <span class="sysfeed">feeds capacity</span>
+    </div>
+    <div class="sysbox" style="--fill:var(--tint-4)">
+      <span class="sysnum">system 04</span>
+      <p class="sysname">ESG funding engine</p>
+      <p class="syswhat">Corporate experiential workshops and sponsorship, delivered by our own trained coaches.</p>
+      <p class="sysout">2 centres funded</p>
+      <span class="sysfeed">pays for all three</span>
+    </div>
+  </div>
+
+  <div class="pile reveal">
+    <figure class="tilecard">
+      <image-slot class="slot" id="hkfyg-sys-digital" shape="rect" placeholder="drop a campaign key visual or Instagram grid"></image-slot>
+      <figcaption class="tilecap">01 · the digital front door</figcaption>
+    </figure>
+    <figure class="tilecard">
+      <image-slot class="slot" id="hkfyg-sys-care" shape="rect" placeholder="drop a screening session or consultation room photo"></image-slot>
+      <figcaption class="tilecap">02 · stepped care</figcaption>
+    </figure>
+    <figure class="tilecard">
+      <image-slot class="slot" id="hkfyg-sys-train" shape="rect" placeholder="drop a practitioner cohort or graduation photo"></image-slot>
+      <figcaption class="tilecap">03 · training the youth</figcaption>
+    </figure>
+    <figure class="tilecard">
+      <image-slot class="slot" id="hkfyg-sys-esg" shape="rect" placeholder="drop a corporate partner event photo"></image-slot>
+      <figcaption class="tilecap">04 · the ESG funding engine</figcaption>
+    </figure>
+  </div>
+</section>
+
+<div><hr class="bleed-rule"></div>
+
+<section class="wrap band" id="route" aria-labelledby="route-h" style="padding-top:var(--s-6)" data-screen-label="Design it with me">
+  <div class="sec-head reveal"><span class="kicker">03 · how I design a service</span></div>
+  <div class="grid reveal" style="margin-top:var(--s-2);row-gap:var(--s-3);align-items:start">
+    <h2 class="t-h2 col-12" id="route-h" style="margin:0;">How I turn one overheard sentence into a service that runs</h2>
+    <p class="t-body col-12" style="margin:0;color:var(--ink-2)">
+      Nine steps, all of them built to find the sentence that resonates before designing anything. Click through it, and try step 02 yourself.
+    </p>
+  </div>
+
+  <div class="simwrap reveal" style="margin-top:var(--s-5)">
+    <div class="simrail" role="tablist" aria-label="Design steps">
+      <sc-for list="{{ steps }}" as="st" hint-placeholder-count="9">
+        <button class="simtab" type="button" role="tab" data-on="{{ st.on }}" data-done="{{ st.done }}"
+          aria-selected="{{ st.selected }}" onClick="{{ st.pick }}">
+          <span class="simtabnum">{{ st.num }}</span>
+          <span class="simtabname">{{ st.short }}</span>
+        </button>
+      </sc-for>
+    </div>
+
+    <div class="simstage">
+      <div class="simleft">
+        <span class="simkick">step {{ curNum }} of 09 · {{ curPhase }}</span>
+        <h3 class="simtitle">{{ curTitle }}</h3>
+        <p class="simdo">{{ curDo }}</p>
+        <div class="simlist">
+          <sc-for list="{{ curPoints }}" as="p" hint-placeholder-count="3">
+            <p class="simpoint">{{ p.text }}</p>
+          </sc-for>
+        </div>
+        <p class="simwhy">{{ curWhy }}</p>
+      </div>
+
+      <div class="simright">
+        <div class="simshots">
+          <sc-for list="{{ shots }}" as="s" hint-placeholder-count="1">
+            <div class="simshot" hidden="{{ s.hide }}">
+              <image-slot class="slot" style="--ar:16/10" id="hkfyg-step-{{ s.num }}" shape="rect" placeholder="drop a photo or sketch for this step"></image-slot>
+            </div>
+          </sc-for>
+        </div>
+        <span class="simlab">{{ curPanelLab }}</span>
+
+        <sc-if value="{{ isQuote }}" hint-placeholder-val="{{ true }}">
+          <div class="quotebox">
+            <sc-for list="{{ quotes }}" as="q" hint-placeholder-count="3">
+              <p class="quote">{{ q.text }}</p>
+            </sc-for>
+          </div>
+        </sc-if>
+
+        <sc-if value="{{ isPick }}">
+          <div class="pickbox">
+            <p class="pickask">{{ pickAsk }}</p>
+            <div class="picks">
+              <sc-for list="{{ needs }}" as="n" hint-placeholder-count="6">
+                <button class="pick" type="button" data-state="{{ n.state }}" onClick="{{ n.toggle }}">
+                  <span class="pickname">{{ n.name }}</span>
+                  <span class="pickmark">{{ n.mark }}</span>
+                </button>
+              </sc-for>
+            </div>
+            <div class="simnav" style="margin-top:0">
+              <button class="btn btn--outline" type="button" onClick="{{ reveal }}">{{ revealLabel }}</button>
+            </div>
+            <p class="pickresult">{{ pickResult }}</p>
+          </div>
+        </sc-if>
+
+        <sc-if value="{{ isDiagram }}">
+          <div class="dgram">
+            <sc-for list="{{ diagram }}" as="d" hint-placeholder-count="4">
+              <div class="dnode" style="{{ d.style }}">
+                <span class="dlab">{{ d.lab }}</span>
+                <span class="dval">{{ d.val }}</span>
+              </div>
+            </sc-for>
+          </div>
+        </sc-if>
+
+      </div>
+    </div>
+
+    <div class="simnav">
+      <button class="btn btn--outline" type="button" onClick="{{ prev }}">← back</button>
+      <button class="btn" type="button" onClick="{{ next }}">{{ nextLabel }}</button>
+    </div>
+  </div>
+
+  <div class="evrow reveal" style="--n:3;margin-top:var(--s-6)">
+    <figure class="ev">
+      <image-slot class="slot" style="--ar:4/3" id="hkfyg-sim-observe" shape="rect" placeholder="drop a photo: a session, or your notes from one"></image-slot>
+      <figcaption class="t-micro ink3">observation, where every model starts</figcaption>
+    </figure>
+    <figure class="ev">
+      <image-slot class="slot" style="--ar:4/3" id="hkfyg-sim-service" shape="rect" placeholder="drop a photo: the service running for real"></image-slot>
+      <figcaption class="t-micro ink3">the service, on trial</figcaption>
+    </figure>
+    <figure class="ev">
+      <image-slot class="slot" style="--ar:4/3" id="hkfyg-sim-iterate" shape="rect" placeholder="drop a photo or artefact: feedback, a debrief, the next version"></image-slot>
+      <figcaption class="t-micro ink3">feedback, and the next version</figcaption>
+    </figure>
+  </div>
+
+</section>
+
+<div><hr class="bleed-rule"></div>
+
+<section class="wrap band" id="engine" aria-labelledby="eng-h" style="padding-top:var(--s-6)" data-screen-label="Models and business">
+  <div class="sec-head reveal"><span class="kicker">04 · the five models</span></div>
+  <div class="grid reveal" style="margin-top:var(--s-2);row-gap:var(--s-3);align-items:start">
+    <h2 class="t-h2 col-12" id="eng-h" style="margin:0;">Five models: four deliver the care, the fifth pays for all of it</h2>
+    <p class="t-body col-12" style="margin:0;color:var(--ink-2)">
+Every model answers the same question: does this sound like the life they are living? A service on annual grants also has a countdown on it, so the funding model got the same design attention as the care model.
+    </p>
+  </div>
+
+  <div class="grid reveal" style="margin-top:var(--s-5);row-gap:var(--s-4);padding-top:var(--s-5);border-top:1px solid var(--rule);align-items:start">
+    <div class="col-5">
+      <p class="t-micro" style="margin:0;color:var(--accent);letter-spacing:.1em">Model 01 · the digital front door</p>
+      <h3 class="t-h3" style="margin:var(--s-2) 0 0">The digital front door: move someone one step closer to real help</h3>
+      <p class="t-body note" style="margin:var(--s-3) 0 0;color:var(--ink-2)">
+        Every channel had one job: move someone one step closer to a service they were not yet ready to ask for.
+      </p>
+      <p class="t-small" style="margin:var(--s-3) 0 0;color:var(--ink-3)">
+        Growth compounds because content is written from what young people said in the room, so the next post
+        costs nothing new to research.
+      </p>
+    </div>
+    <div class="col-7">
+      <figure class="ev" style="margin-bottom:var(--s-5)">
+        <image-slot class="slot" style="--ar:21/9" id="hkfyg-ev-channels" shape="rect" placeholder="drop the Instagram grid, campaign visuals or email template"></image-slot>
+        <figcaption class="t-micro ink3">the channels, as young people saw them</figcaption>
+      </figure>
+    </div>
+  </div>
+
+  <div class="statrow reveal">
+    <div class="stat" style="--fill:var(--tint-1)">
+      <span class="statmult">6.7×</span>
+      <b>Instagram</b>
+      <img class="statsticker" src="assets/cut-c1.png" alt="" aria-hidden="true">
+      <span class="statnum">1.8K → 12K</span>
+      <span class="statnote">followers, in two years</span>
+    </div>
+    <div class="stat" style="--fill:var(--tint-3)">
+      <span class="statmult">16×</span>
+      <b>Email</b>
+      <img class="statsticker" src="assets/cut-c2.png" alt="" aria-hidden="true">
+      <span class="statnum">60 → 1,000</span>
+      <span class="statnote">subscribers who asked to hear more</span>
+    </div>
+    <div class="stat" style="--fill:var(--tint-2)">
+      <span class="statmult">4.0×</span>
+      <b>Website</b>
+      <img class="statsticker" src="assets/cut-c3.png" alt="" aria-hidden="true">
+      <span class="statnum">2.5K → 10K</span>
+      <span class="statnote">visits a month</span>
+    </div>
+    <div class="stat" style="--fill:var(--tint-4)">
+      <span class="statmult">1.9×</span>
+      <b>Facebook</b>
+      <img class="statsticker" src="assets/cut-c4.png" alt="" aria-hidden="true">
+      <span class="statnum">9K → 17K</span>
+      <span class="statnote">followers, the slowest channel</span>
+    </div>
+  </div>
+
+  <div class="grid reveal" style="margin-top:var(--s-5);row-gap:var(--s-4);padding-top:var(--s-5);border-top:1px solid var(--rule);align-items:start">
+    <div class="col-5">
+      <p class="t-micro" style="margin:0;color:var(--accent);letter-spacing:.1em">Model 02 · stepped care</p>
+      <h3 class="t-h3" style="margin:var(--s-2) 0 0">Stepped care: one conversation sorts a person into four levels of support</h3>
+      <p class="t-body note" style="margin:var(--s-3) 0 0;color:var(--ink-2)">
+        A tier without a named owner is a diagram. A tier with one is a service.
+      </p>
+      <p class="t-small" style="margin:var(--s-3) 0 0;color:var(--ink-3)">
+        The cost: being told you are tier one can read as a rejection. That script took more rewriting than any screen.
+      </p>
+      <figure class="ev" style="margin-top:var(--s-4)">
+        <image-slot class="slot" style="--ar:16/10" id="hkfyg-ev-blueprint" shape="rect" placeholder="drop the blueprint, journey map or workshop wall"></image-slot>
+        <figcaption class="t-micro ink3">the blueprint the second centre was opened from</figcaption>
+      </figure>
+    </div>
+    <div class="col-7">
+      <div class="care">
+        <div class="caretier" style="--fill:var(--tint-2);--in:0">
+          <div class="carehead">
+            <span class="carenum">8,000</span>
+            <span class="caretag">tier 01 · primary</span>
+          </div>
+          <b>Health promotion</b>
+          <p>Open to anyone, no referral, no diagnosis. Community health checks, screening days and education.</p>
+          <span class="carewho">staffed by health check practitioners</span>
+        </div>
+        <div class="carearw" aria-hidden="true">↓ needs more than information</div>
+        <div class="caretier" style="--fill:var(--tint-3);--in:1">
+          <div class="carehead">
+            <span class="carenum">2,200</span>
+            <span class="caretag">tier 02 · secondary</span>
+          </div>
+          <b>Screening and low-intensity groups</b>
+          <p>One conversation covering all six needs, then a group that fits what it found.</p>
+          <span class="carewho">staffed by wellness coaches</span>
+        </div>
+        <div class="carearw" aria-hidden="true">↓ needs a plan of their own</div>
+        <div class="caretier" style="--fill:var(--tint-4);--in:2">
+          <div class="carehead">
+            <span class="carenum">200</span>
+            <span class="caretag">tier 03 · tertiary</span>
+          </div>
+          <b>Social prescribing and care plans</b>
+          <p>A personal plan, community activities matched to it, and a link worker holding the whole route.</p>
+          <span class="carewho">staffed by wellness managers</span>
+        </div>
+        <div class="carearw" aria-hidden="true">↓ needs clinical care</div>
+        <div class="caretier caretier--out" style="--fill:var(--tint-5);--in:3">
+          <div class="carehead">
+            <span class="carenum">50</span>
+            <span class="caretag">tier 04 · specialised</span>
+          </div>
+          <b>Referred out, with a named owner on both ends</b>
+          <p>The handoff is the service. A referral without an owner is where people disappear.</p>
+          <span class="carewho">GP · nurse · OT · PT · dietitian · psychologist</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="grid reveal" style="margin-top:var(--s-6);row-gap:var(--s-4);padding-top:var(--s-5);border-top:1px solid var(--rule);align-items:start">
+    <div class="col-5">
+      <p class="t-micro" style="margin:0;color:var(--accent);letter-spacing:.1em">Model 03 · social prescription</p>
+      <h3 class="t-h3" style="margin:var(--s-2) 0 0">Social prescription: connecting community health resources into one long-term plan, held by a dedicated link worker</h3>
+      <p class="t-small" style="margin:var(--s-3) 0 0;color:var(--ink-2)">
+        Instead of a prescription for medication, the link worker prescribes community activities, matches them
+        to what screening found, and stays with the person across the whole eight-step route.
+        Localised with UK social prescribing practitioners and local clinicians, timed to the District Health
+        Centre rollout. A first in Hong Kong's NGO sector, piloted on insomnia and weight management.
+      </p>
+      <p class="t-small" style="margin:var(--s-3) 0 0;color:var(--ink-3)">
+        Where it strained: group programme to specialist. Both ends designed, the middle still depended on
+        someone remembering to call.
+      </p>
+
+    </div>
+    <div class="col-7">
+      <div class="path" onMouseLeave="{{ clearStep }}">
+        <sc-for list="{{ pathSteps }}" as="ps" hint-placeholder-count="8">
+          <div class="step" data-on="{{ ps.on }}" onMouseEnter="{{ ps.hover }}" onFocus="{{ ps.hover }}" tabindex="0">
+            <span class="num">{{ ps.num }}</span><b>{{ ps.name }}</b><i>{{ ps.short }}</i>
+          </div>
+        </sc-for>
+      </div>
+      <div class="pathnote">
+        <span class="pathnotelab">{{ pathLab }}</span>
+        <p>{{ pathText }}</p>
+      </div>
+
+    </div>
+  </div>
+
+
+  <div class="evrow reveal" style="--n:2;margin-top:var(--s-5)">
+    <figure class="ev">
+      <image-slot class="slot" style="--ar:16/10" id="hkfyg-ev-prescription" shape="rect" placeholder="drop the social prescription pathway artefact"></image-slot>
+      <figcaption class="t-micro ink3">the pathway, as it was written</figcaption>
+    </figure>
+    <figure class="ev">
+      <image-slot class="slot" style="--ar:16/10" id="hkfyg-ev-matching" shape="rect" placeholder="drop a community matching session or link worker at work"></image-slot>
+      <figcaption class="t-micro ink3">the pathway, in use</figcaption>
+    </figure>
+  </div>
+
+  <div class="reveal" style="margin-top:var(--s-5)">
+    <p class="t-micro ink3" style="margin:0 0 var(--s-3);letter-spacing:.1em">Who holds each step</p>
+    <div class="ladder" style="grid-template-columns:repeat(3,minmax(0,1fr))">
+      <div class="pkgcard" style="--fill:var(--tint-2)">
+        <b>Link worker</b>
+        <p>Youth practitioner. Holds the relationship end to end, and is the only person who sees all eight steps.</p>
+        <span class="buy">steps 01 to 08</span>
+      </div>
+      <div class="pkgcard" style="--fill:var(--tint-3)">
+        <b>Social worker</b>
+        <p>Registered. Owns the screening conversation, the care plan and the family context.</p>
+        <span class="buy">steps 03 to 05</span>
+      </div>
+      <div class="pkgcard" style="--fill:var(--tint-4)">
+        <b>Clinical team</b>
+        <p>Psychologists, nurses, nutritionists. Complex cases only, and never as a first contact.</p>
+        <span class="buy">step 07</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="grid reveal" style="margin-top:var(--s-6);row-gap:var(--s-4);padding-top:var(--s-5);border-top:1px solid var(--rule);align-items:start">
+    <div class="col-5">
+      <p class="t-micro" style="margin:0;color:var(--accent);letter-spacing:.1em">Model 04 · the flywheel</p>
+      <h3 class="t-h3" style="margin:var(--s-2) 0 0">The training flywheel: the youth we helped became practitioners who help others</h3>
+      <p class="t-body note" style="margin:var(--s-3) 0 0;color:var(--ink-2)">
+        Three courses, one ladder. We do not employ them all. Many build their own wellness practice or slash career from the qualification, and come back to run sessions. Capacity stopped being a function of budget and became a function of how many people we had already helped.
+      </p>
+      <p class="t-small" style="margin:var(--s-3) 0 0;color:var(--ink-3)">
+        The guardrail: peers are not clinicians. Scope, supervision and escalation are written into the curriculum.
+      </p>
+    </div>
+    <div class="col-7">
+      <div class="wheel">
+        <div class="node">
+          <p class="t-micro ink3" style="margin:0;letter-spacing:.1em">01</p>
+          <p class="t-body" style="margin:0;color:var(--ink)">Reached</p>
+          <p class="t-small" style="margin:0;color:var(--ink-2)">A post answers a question she was too embarrassed to ask a person.</p>
+          <span class="arw" aria-hidden="true">→</span>
+        </div>
+        <div class="node">
+          <p class="t-micro ink3" style="margin:0;letter-spacing:.1em">02</p>
+          <p class="t-body" style="margin:0;color:var(--ink)">Supported</p>
+          <p class="t-small" style="margin:0;color:var(--ink-2)">Screening, a co-written plan, and one practitioner across the steps.</p>
+          <span class="arw" aria-hidden="true">→</span>
+        </div>
+        <div class="node">
+          <p class="t-micro ink3" style="margin:0;letter-spacing:.1em">03</p>
+          <p class="t-body" style="margin:0;color:var(--ink)">Trained</p>
+          <p class="t-small" style="margin:0;color:var(--ink-2)">The person who was helped qualifies as a practitioner in their own right.</p>
+          <span class="arw" aria-hidden="true">→</span>
+        </div>
+        <div class="node">
+          <p class="t-micro ink3" style="margin:0;letter-spacing:.1em">04</p>
+          <p class="t-body" style="margin:0;color:var(--ink)">Practising</p>
+          <p class="t-small" style="margin:0;color:var(--ink-2)">They run sessions for us, and build their own wellness practice on the same qualification.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+
+  <div class="pile pile--tight reveal">
+    <figure class="tilecard">
+      <image-slot class="slot" id="hkfyg-ev-certificate" shape="rect" placeholder="drop the certificate course material"></image-slot>
+      <figcaption class="tilecap">the certificate pipeline</figcaption>
+    </figure>
+    <figure class="tilecard">
+      <image-slot class="slot" id="hkfyg-train-cohort" shape="rect" placeholder="drop a training session in progress"></image-slot>
+      <figcaption class="tilecap">a cohort, mid-training</figcaption>
+    </figure>
+    <figure class="tilecard">
+      <image-slot class="slot" id="hkfyg-train-grad" shape="rect" placeholder="drop a graduation or certification photo"></image-slot>
+      <figcaption class="tilecap">the day they qualified</figcaption>
+    </figure>
+    <figure class="tilecard">
+      <image-slot class="slot" id="hkfyg-train-practice" shape="rect" placeholder="drop a trained practitioner running their own session"></image-slot>
+      <figcaption class="tilecap">running their own session</figcaption>
+    </figure>
+  </div>
+
+  <div class="reveal" style="margin-top:var(--s-7)">
+    <p class="t-micro ink3" style="margin:0 0 var(--s-3);letter-spacing:.1em">The courses I built</p>
+    <div class="courses">
+      <div class="course">
+        <span class="coursename">Wellness Manager</span>
+        <img class="coursesticker" src="assets/cut-a6.png" alt="" aria-hidden="true">
+      </div>
+      <div class="course">
+        <span class="coursename">Health Check Practitioner</span>
+        <img class="coursesticker" src="assets/cut-c5.png" alt="" aria-hidden="true">
+      </div>
+      <div class="course">
+        <span class="coursename">Counselling</span>
+        <img class="coursesticker" src="assets/cut-c6.png" alt="" aria-hidden="true">
+      </div>
+      <div class="course">
+        <span class="coursename">Singing Bowl</span>
+        <img class="coursesticker" src="assets/cut-b1.png" alt="" aria-hidden="true">
+      </div>
+      <div class="course">
+        <span class="coursename">Nature Therapy</span>
+        <img class="coursesticker" src="assets/cut-b3.png" alt="" aria-hidden="true">
+      </div>
+      <div class="course">
+        <span class="coursename">Sports Coaching</span>
+        <img class="coursesticker" src="assets/cut-b5.png" alt="" aria-hidden="true">
+      </div>
+      <div class="course">
+        <span class="coursename">Nutrition</span>
+        <img class="coursesticker" src="assets/cut-b2.png" alt="" aria-hidden="true">
+      </div>
+      <div class="course">
+        <span class="coursename">Home Organizing</span>
+        <img class="coursesticker" src="assets/cut-b4.png" alt="" aria-hidden="true">
+      </div>
+      <div class="course">
+        <span class="coursename">Aroma Therapy</span>
+        <img class="coursesticker" src="assets/cut-b6.png" alt="" aria-hidden="true">
+      </div>
+      <div class="course">
+        <span class="coursename">Mindfulness</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="reveal" style="margin-top:var(--s-6);padding-top:var(--s-5);border-top:1px solid var(--rule)">
+    <p class="t-micro" style="margin:0;color:var(--accent);letter-spacing:.1em">Model 05 · the funding engine</p>
+    <div class="grid" style="margin-top:var(--s-2);row-gap:var(--s-3);align-items:start">
+      <h3 class="t-h3 col-12" style="margin:0;">The ESG funding engine: companies buy staff wellness, and that becomes long-term funding for youth services</h3>
+      <p class="t-small col-12" style="margin:0;color:var(--ink-2)">
+        Companies need staff wellness delivered and an ESG story they can report. We sell them both, run the
+        sessions with our own trained practitioners, and put the income into youth services.
+      </p>
+    </div>
+
+    <div class="pkg pkg--row" style="margin-top:var(--s-5)">
+      <div class="pkgcard" style="--fill:var(--tint-1)">
+        <b>Staff wellness workshops</b>
+        <p>Their employees get real wellness sessions, run by the young practitioners we trained. The company gets the delivery, we get the income.</p>
+        <span class="buy">2,550 participants, delivered by trained youth</span>
+      </div>
+      <div class="pkgcard" style="--fill:var(--tint-2)">
+        <b>Programme sponsorship</b>
+        <p>Multi-year philanthropy for a named cohort, reported back each cycle. This is what replaced annual grants.</p>
+        <span class="buy">buys: long-term funding, not a one-off donation</span>
+      </div>
+      <div class="pkgcard" style="--fill:var(--tint-3)">
+        <b>Mentoring and volunteering</b>
+        <p>Their staff in our rooms, scoped and supervised, which keeps the relationship alive between renewals.</p>
+        <span class="buy">buys: participation, not just money</span>
+      </div>
+      <div class="pkgcard" style="--fill:var(--tint-4)">
+        <b>Centre partnership</b>
+        <p>Multi-year backing tied to a space and a catchment.</p>
+        <span class="buy">buys: a ribbon, and a five-year story</span>
+      </div>
+    </div>
+
+    <div class="callout" style="margin-top:var(--s-5)">
+      <p class="t-h3" style="">Every young person served made the next one cheaper to reach.</p>
+      <p class="t-h3" style="margin-top:var(--s-3)">That is the only version of this service that survives its funding.</p>
+    </div>
+  </div>
+
+  <figure class="ev reveal" style="margin:var(--s-6) 0 0">
+    <image-slot class="slot" style="--ar:21/9" id="hkfyg-ev-esgdeck" shape="rect" placeholder="drop a wide photo: a corporate partner day, or the ESG package deck"></image-slot>
+    <figcaption class="t-micro ink3">what the partner takes to their board</figcaption>
+  </figure>
+</section>
+
+<div><hr class="bleed-rule"></div>
+
+<section class="wrap band" id="close" aria-labelledby="close-h" style="padding-top:var(--s-6)" data-screen-label="Impact beyond the numbers">
+  <div class="sec-head reveal"><span class="kicker">05 · impact beyond the KPI numbers</span></div>
+  <div class="grid reveal" style="margin-top:var(--s-2);row-gap:var(--s-3);align-items:start">
+    <h2 class="t-h2 col-12" id="close-h" style="margin:0;">The impact that mattered most lived beyond the KPI numbers</h2>
+    <p class="t-body col-12" style="margin:0;color:var(--ink-2)">
+We reported attendances and satisfaction scores. The change we watched happen in the room, someone growing into confidence and then carrying it to others, sat outside every metric we had.
+    </p>
+  </div>
+
+  <div class="vs reveal" style="margin-top:var(--s-5)">
+    <div class="vscol vscol--rep">
+      <span class="vshead">what we reported</span>
+      <ul class="vslist">
+        <li><span class="vsnum">20,000+</span>attendances counted, so a returning young person looked like a new one</li>
+        <li><span class="vsnum">1 feedback form</span>per session, filled in before anything had actually changed</li>
+        <li><span class="vsnum">400+</span>programmes delivered, the unit a grant cycle understands</li>
+      </ul>
+    </div>
+    <div class="vscol vscol--wit">
+      <span class="vshead">what we witnessed</span>
+      <ul class="vslist">
+        <li><span class="vsnone">no field for this</span>The quiet one who started answering first by the third session</li>
+        <li><span class="vsnone">no field for this</span>Someone talking a friend through a night we never heard about</li>
+        <li><span class="vsnone">no field for this</span>A participant surviving a crisis, then coming back to run the room</li>
+      </ul>
+    </div>
+  </div>
+
+
+  <div class="grid reveal" style="margin-top:var(--s-6)">
+    <div class="col-7">
+      <h3 class="t-h3" style="margin:0">Next time I build one record per person, so the real impact is countable too</h3>
+      <p class="t-body" style="margin:var(--s-3) 0 0;color:var(--ink-2)">
+        Everything I could not prove about this work traces back to a data model built around events instead
+        of people.
+      </p>
+      <div style="display:flex;gap:var(--s-3);flex-wrap:wrap;margin-top:var(--s-5)">
+        <a class="btn btn--outline" href="Landing.dc.html#work">Back to the work</a>
+      </div>
+    </div>
+    <div class="col-5" style="display:flex;flex-direction:column;align-items:flex-end;gap:8px;justify-content:flex-end">
+      <span class="chip">service design</span>
+      <span class="chip">ecosystem design</span>
+      <span class="chip">programme management</span>
+      <span class="chip">digital marketing</span>
+      <span class="chip">social prescription</span>
+      <span class="chip">B2B and ESG partnerships</span>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-inner">
+    <div>
+      <p class="wordmark">wendy · wong</p>
+      <p class="lastship" style="margin-top:var(--s-2)">last shipped: 2026·08·15</p>
+    </div>
+    <div class="socials">
+      <a href="https://www.linkedin.com/in/wendy-wong-512918174/" rel="me noopener" target="_blank">linkedin</a>
+      <a href="https://github.com/wenwong1124-commits" rel="me noopener" target="_blank">github</a>
+      <a href="mailto:wenwong1124@gmail.com">email</a>
+    </div>
+  </div>
+</footer>
+</div>
+
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+class Component extends DCLogic {
+  state = { step: 0, picked: [], revealed: false, pathStep: 0 };
+
+  stepData() {
+    const T = (lab, val, fill) => ({ lab, val, style: 'background:' + fill });
+    return [
+      { num: '01', short: 'Observe', phase: 'observe',
+        title: 'Listen to what she actually said',
+        doIt: 'No survey. I sit in the sessions and write down the sentences people use when they are not being asked a question.',
+        points: [
+          'Recorded verbatim, in their words, never paraphrased into clinical language.',
+          'The useful lines arrive in the ten minutes after a session, not on the form.',
+          'Three of these from three different rooms is a pattern, not an anecdote.'
+        ],
+        panel: 'what she said', kind: 'quote',
+        why: 'Everything downstream is built from this. Get the language wrong here and the service is invisible to the person it is for.' },
+
+      { num: '02', short: 'Define needs', phase: 'define',
+        title: 'Guess which needs are really live',
+        doIt: 'She came asking about sleep. Pick the needs you think are actually in play, then reveal what screening found.',
+        points: [
+          'A stated need is a symptom, and usually the most socially acceptable one.',
+          'Six need areas, because young people do not arrive pre-sorted into services.',
+          'Guessing wrong here is the whole reason screening covers all six.'
+        ],
+        panel: 'your turn', kind: 'pick',
+        why: 'This is the step most services skip. They design for the need that was said out loud.' },
+
+      { num: '03', short: 'Engage', phase: 'engage',
+        title: 'Talk to her before designing anything',
+        doIt: 'A real conversation, unhurried, with no form between us. I am testing whether my read of the need survives contact.',
+        points: [
+          'Ten protected minutes at the end of every session, staffed on purpose.',
+          'Open questions about her week, not her symptoms.',
+          'One practitioner, so she is telling the story once rather than four times.'
+        ],
+        panel: 'what changes in the room', kind: 'diagram',
+        diagram: [
+          T('She says: "just tips for sleeping"', 'the safe ask', 'var(--tint-2)'),
+          T('She mentions: nobody to eat with', 'the real one', 'var(--tint-3)'),
+          T('She mentions: job going nowhere', 'and another', 'var(--tint-4)'),
+          T('I stop guessing and start grouping', 'next step', 'var(--tint-1)')
+        ],
+        why: 'Psychotherapy training earns its keep here: hearing what sits under the presenting complaint without diagnosing it.' },
+
+      { num: '04', short: 'Group', phase: 'group',
+        title: 'Find the other forty people saying the same thing',
+        doIt: 'One person is a story. I group similar accounts across programmes until the size of the segment justifies a service.',
+        points: [
+          'Cross-checked against digital engagement, since what people click and save shows whether the issue is common.',
+          'Grouped by underlying need, not by which door they came through.',
+          'Cross-checked against Youth Research Centre data and public health statistics.',
+          'A segment too small to staff becomes a referral, not a programme.'
+        ],
+        panel: 'the segment', kind: 'diagram',
+        diagram: [
+          T('Young working adults, living alone', 'largest cluster', 'var(--tint-3)'),
+          T('Sleep + isolation + career drift', 'shared pattern', 'var(--tint-2)'),
+          T('Will not enter anything labelled mental health', 'shared blocker', 'var(--tint-5)'),
+          T('Will turn up to something framed as an activity', 'the opening', 'var(--tint-1)')
+        ],
+        why: 'This is where a service designer differs from a counsellor. I am designing for a group, from evidence, not for the person in front of me.' },
+
+      { num: '05', short: 'Underlying issue', phase: 'define',
+        title: 'Name the struggle under the symptom',
+        doIt: 'Write the problem statement the service has to answer, in one line, in language she would recognise.',
+        points: [
+          'Not "poor sleep hygiene". Closer to "she lies awake replaying the workday because there is nobody to tell it to".',
+          'Structural: young adults leave school into a workplace with no peers their age and no low-stakes place to decompress.',
+          'Testable: give her somewhere to put the day down, and the sleep follows.'
+        ],
+        panel: 'the problem statement', kind: 'quote',
+        why: 'A vague problem statement produces a service that is pleasant and useless.' },
+
+      { num: '06', short: 'How to help', phase: 'design',
+        title: 'Choose the ingredients, then who holds them',
+        doIt: 'Wellness experience for the reason to come, therapeutic technique for the substance, professionals and community resources for the depth.',
+        points: [
+          'Psychotherapy skills: group facilitation, active listening, safe disclosure and escalation.',
+          'Wellness experience: something to do with your hands, a room worth being in, food.',
+          'Professionals and community: clinicians on call, and local partners for what we are not.'
+        ],
+        panel: 'the mix', kind: 'diagram',
+        diagram: [
+          T('Wellness experience', 'the reason she comes', 'var(--tint-1)'),
+          T('Therapeutic technique', 'the reason it works', 'var(--tint-3)'),
+          T('Professionals on call', 'the reason it is safe', 'var(--tint-4)'),
+          T('Community resources', 'the reason it lasts', 'var(--tint-2)')
+        ],
+        why: 'Any one of these alone fails: a nice event with no substance, or a clinical service nobody enters.' },
+
+      { num: '07', short: 'Design it', phase: 'design',
+        title: 'Design the service, and every join in it',
+        doIt: 'Sessions, run sheet, intake, and the pathway out. Every handoff gets a named owner and a review date before it launches.',
+        points: [
+          'Front stage: what she experiences, in order, minute by minute.',
+          'Back stage: who is holding each step, and what they do if it goes wrong.',
+          'I led the design, with community wellness services and youth wellness practitioners in the room shaping it.',
+          'Sourced community partners to run the forms we could not: wellness groups, lectures, and specialist sessions.',
+          'The exit: screening, a plan, or a route into training if she wants a role.'
+        ],
+        panel: 'front stage, back stage', kind: 'diagram',
+        diagram: [
+          T('She works with her hands while the group talks about their week', 'front stage', 'var(--tint-2)'),
+          T('Facilitator seats her beside two others living alone, and watches the room', 'back stage', 'var(--paper-sunk)'),
+          T('She stays back ten minutes and says the job thing out loud', 'front stage', 'var(--tint-3)'),
+          T('Disclosure of self-harm: same-day handover to the on-call clinician', 'back stage', 'var(--tint-5)')
+        ],
+        why: 'A service is not the sessions. It is the joins between them, which is where every failure I traced actually lived.' },
+
+      { num: '08', short: 'Trial', phase: 'test',
+        title: 'Run it small, with the people it is for',
+        doIt: 'One cohort, real conditions, me in the room. I am watching behaviour rather than reading the satisfaction form.',
+        points: [
+          'Did they come back, unprompted, is the only signal I trust early.',
+          'Where did the energy drop, and where did people linger.',
+          'What did the practitioners quietly work around, because that is a design fault.'
+        ],
+        panel: 'what I watch', kind: 'diagram',
+        diagram: [
+          T('Return rate, unprompted', 'trust this', 'var(--tint-3)'),
+          T('Who lingers after, and for how long', 'trust this', 'var(--tint-2)'),
+          T('What staff improvise around', 'a design fault', 'var(--tint-5)'),
+          T('Satisfaction score on the day', 'trust this least', 'var(--paper-sunk)')
+        ],
+        why: 'Pilots are cheap. Launching a fully staffed programme built on an untested assumption is not.' },
+
+      { num: '09', short: 'Iterate', phase: 'iterate',
+        title: 'Take the feedback, then write it down so it survives me',
+        doIt: 'Change the thing, run it again, and turn what worked into a blueprint another team can open a centre from.',
+        points: [
+          'Feedback from participants, practitioners and the partners who fund it.',
+          'Rewritten as a run sheet, an intake script and a training module.',
+          'That written version is how the second centre opened, and why it opened faster.'
+        ],
+        panel: 'what the loop produced', kind: 'diagram',
+        diagram: [
+          T('400+ programmes across six needs', '2021 to 2024', 'var(--tint-1)'),
+          T('1,500+ practitioners trained', '2021 to 2024', 'var(--tint-3)'),
+          T('20,000+ young people reached', '2021 to 2024', 'var(--tint-2)'),
+          T('15,000 service places planned', 'the 24-25 year alone', 'var(--tint-5)'),
+          T('2 centres from one blueprint', 'replicated', 'var(--tint-4)')
+        ],
+        why: 'If it only works when I am in the room, it is not a system yet. That test is why this loop ran nine times, not once.' }
+    ];
+  }
+
+  needDefs() {
+    return [
+      { name: 'emotional', live: true },
+      { name: 'physical', live: true },
+      { name: 'financial', live: false },
+      { name: 'social', live: true },
+      { name: 'digital', live: false },
+      { name: 'career', live: true }
+    ];
+  }
+
+  pathData() {
+    return [
+      ['01','Online discovery','content, campaigns, inbox',
+       'They find us through content written in their own words. No form, no label, nothing to admit to. The only job of this step is to make the next one feel possible.'],
+      ['02','Health screening','physical baseline',
+       'A practitioner takes the physical baseline: sleep, weight, blood pressure, activity. It is deliberately concrete, because a body measurement is easier to accept than a mental health question.'],
+      ['03','Wellness screening','the six needs',
+       'One conversation covering all six needs at once, so nobody is sorted by whichever door they walked through. This is where the real need usually surfaces.'],
+      ['04','Care plan','written with them',
+       'The plan is written with the person, not for them, in their language. They keep a copy, which is what turns it from our record into their plan.'],
+      ['05','Group programmes','the prescribed dose',
+       'The prescription itself: a group programme matched to what screening found. Wellness experience gets them in the room, therapeutic technique makes it work.'],
+      ['06','Community matching','somewhere to belong',
+       'The link worker connects them to community resources beyond us, from exercise groups to interest classes. This is what makes the change outlast the programme.'],
+      ['07','Specialist referral','when it is needed',
+       'When something clinical shows up, the link worker refers out and stays in contact. A named owner on both ends, because a referral without one is where people disappear.'],
+      ['08','Review','a date, not a hope',
+       'A review date set at the start, not left to goodwill. The plan gets revised, and whether it worked feeds back into how the next one is designed.']
+    ].map(([num, name, short, text]) => ({ num, name, short, text }));
+  }
+
+  renderVals() {
+    const steps = this.stepData();
+    const i = Math.max(0, Math.min(this.state.step, steps.length - 1));
+    const cur = steps[i];
+    const revealed = this.state.revealed;
+    const picked = this.state.picked;
+
+    const quotesFor = {
+      '01': [
+        '"I am fine, I just cannot sleep."',
+        '"I have not really spoken to anyone since Tuesday."',
+        '"Everyone at work is older than me."'
+      ],
+      '05': [
+        '"I get home, and there is nobody to tell the day to."',
+        'Young adults enter a workplace where everyone is older, so the workday goes unprocessed and follows them to bed.',
+        'Design somewhere to put the day down, and the sleep follows.'
+      ]
+    };
+
+    const needs = this.needDefs().map((n, idx) => {
+      const isPicked = picked.indexOf(idx) > -1;
+      let state = isPicked ? 'picked' : 'idle';
+      let mark = '';
+      if (revealed) {
+        if (isPicked && n.live) { state = 'hit'; mark = 'live'; }
+        else if (isPicked && !n.live) { state = 'miss'; mark = 'not this time'; }
+        else if (!isPicked && n.live) { state = 'missed'; mark = 'also live'; }
+        else { state = 'idle'; mark = ''; }
+      }
+      return {
+        name: n.name, state, mark,
+        toggle: () => this.setState(s => ({
+          picked: s.picked.indexOf(idx) > -1 ? s.picked.filter(x => x !== idx) : s.picked.concat([idx])
+        }))
+      };
+    });
+
+    const liveCount = this.needDefs().filter(n => n.live).length;
+    const hits = picked.filter(p => this.needDefs()[p].live).length;
+
+    return {
+      steps: steps.map((st, idx) => ({
+        num: st.num, short: st.short,
+        on: idx === i ? '1' : '0',
+        done: idx < i ? '1' : '0',
+        selected: idx === i ? 'true' : 'false',
+        pick: () => this.setState({ step: idx })
+      })),
+      curNum: cur.num, curPhase: cur.phase, curTitle: cur.title, curDo: cur.doIt,
+      curPoints: cur.points.slice(0, 2).map(text => ({ text })),
+      shots: steps.map((st, idx) => ({ num: st.num, hide: idx !== i })),
+      curPanelLab: cur.panel, curWhy: cur.why,
+      isQuote: cur.kind === 'quote',
+      isPick: cur.kind === 'pick',
+      isDiagram: cur.kind === 'diagram',
+      quotes: (quotesFor[cur.num] || []).map(text => ({ text })),
+      diagram: cur.diagram || [],
+      pickAsk: 'She asked about sleep. Which of the six needs do you think screening found?',
+      needs,
+      reveal: () => this.setState(s => ({ revealed: !s.revealed })),
+      revealLabel: revealed ? 'reset' : 'reveal what screening found',
+      pickResult: revealed
+        ? hits + ' of ' + liveCount + ' live needs spotted. Four were in play, and she named one.'
+        : '',
+      pathSteps: this.pathData().map((p, idx) => ({
+        num: p.num, name: p.name, short: p.short,
+        on: idx === (this.state.pathStep ?? 0) ? '1' : '0',
+        hover: () => this.setState({ pathStep: idx })
+      })),
+      clearStep: () => this.setState({ pathStep: 0 }),
+      pathLab: 'step ' + this.pathData()[this.state.pathStep ?? 0].num + ' · ' + this.pathData()[this.state.pathStep ?? 0].name,
+      pathText: this.pathData()[this.state.pathStep ?? 0].text,
+      prev: () => this.setState({ step: Math.max(0, i - 1) }),
+      next: () => this.setState({ step: (i + 1) % steps.length }),
+      nextLabel: i === steps.length - 1 ? 'start again →' : 'next step →'
+    };
+  }
+
+  componentDidMount() {
+    const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const fmt = n => n.toLocaleString('en-US');
+
+    document.querySelectorAll('[data-count]').forEach(el => {
+      const target = parseInt(el.getAttribute('data-count'), 10);
+      const suffix = el.getAttribute('data-suffix') || '';
+      if (reduce) { el.textContent = fmt(target) + suffix; return; }
+      el.textContent = '0';
+      const io = new IntersectionObserver(es => {
+        es.forEach(e => {
+          if (!e.isIntersecting) return;
+          io.disconnect();
+          const t0 = performance.now(), dur = 1100;
+          const tick = now => {
+            const p = Math.min(1, (now - t0) / dur);
+            const eased = 1 - Math.pow(1 - p, 3);
+            el.textContent = fmt(Math.round(target * eased)) + (p === 1 ? suffix : '');
+            if (p < 1) requestAnimationFrame(tick);
+          };
+          requestAnimationFrame(tick);
+        });
+      }, { threshold: 0.4 });
+      io.observe(el);
+    });
+
+    // scroll reveals: everything that should arrive rather than just exist
+    if (!reduce) {
+      const groups = [
+        ['.needs', '.need'], ['.chain', '.link'], ['.sysmap', '.sysbox'],
+        ['.statrow', '.stat'], ['.care', '.caretier'], ['.path', '.step'],
+        ['.wheel', '.node'], ['.courses', '.course'], ['.pkg', '.pkgcard'],
+        ['.logos', '.logo'], ['.vs', '.vscol'], ['.evrow', '.ev'], ['.pile', '.tilecard']
+      ];
+      const io = new IntersectionObserver(es => {
+        es.forEach(e => { if (e.isIntersecting) { e.target.setAttribute('data-lift', '1'); io.unobserve(e.target); } });
+      }, { threshold: 0.15, rootMargin: '0px 0px -8% 0px' });
+      groups.forEach(([wrap, item]) => {
+        document.querySelectorAll(wrap).forEach(w => {
+          [...w.querySelectorAll(item)].forEach((el, i) => {
+            el.style.setProperty('--lift-delay', (i * 70) + 'ms');
+            el.setAttribute('data-lift', '0');
+            io.observe(el);
+          });
+        });
+      });
+
+      // headings and the accent underline draw in on arrival
+      const hio = new IntersectionObserver(es => {
+        es.forEach(e => { if (e.isIntersecting) { e.target.setAttribute('data-in', '1'); hio.unobserve(e.target); } });
+      }, { threshold: 0.4 });
+      document.querySelectorAll('main h2, main h3, .bignum, .statmult, .carenum, .quote').forEach(el => {
+        el.setAttribute('data-in', '0'); hio.observe(el);
+      });
+
+      // the wait bar fills when it scrolls in
+      document.querySelectorAll('.waitbar').forEach(bar => {
+        const spans = [...bar.querySelectorAll('span')];
+        const w = spans.map(s => s.style.width || getComputedStyle(s).width);
+        spans.forEach(s => { s.style.transition = 'width 900ms cubic-bezier(.2,.7,.2,1)'; s.style.width = '0px'; });
+        const bio = new IntersectionObserver(es => {
+          es.forEach(e => {
+            if (!e.isIntersecting) return;
+            bio.disconnect();
+            spans.forEach((s, i) => setTimeout(() => { s.style.width = w[i]; }, i * 140));
+          });
+        }, { threshold: 0.4 });
+        bio.observe(bar);
+      });
+    }
+
+    const links = [...document.querySelectorAll('.rail a[data-rail]')];
+    const secs = links.map(a => document.getElementById(a.getAttribute('data-rail'))).filter(Boolean);
+    if (secs.length) {
+      const spy = new IntersectionObserver(es => {
+        es.forEach(e => {
+          if (!e.isIntersecting) return;
+          links.forEach(a => a.setAttribute('data-on', a.getAttribute('data-rail') === e.target.id ? '1' : '0'));
+        });
+      }, { rootMargin: '-45% 0px -50% 0px' });
+      secs.forEach(s => spy.observe(s));
+    }
+  }
+}
+</script>
+</body>
+</html>

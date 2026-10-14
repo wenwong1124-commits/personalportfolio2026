@@ -1,0 +1,660 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>main .t-body,main .t-small,main .t-h1,main .t-h2,main .t-h3,main .t-display,main .t-hero,main p,main li{max-width:none}</style>
+<link rel="stylesheet" href="_ds/wendy-portfolio-design-system-ec852703-2f55-433a-acb8-a74486c1d1fb/styles.css">
+<style>
+  .scrollprog{ position:absolute; left:0; bottom:-1px; height:2px; width:100%;
+    transform:scaleX(var(--scrollprog,0)); transform-origin:left center;
+    background:var(--accent-vivid); pointer-events:none;
+    transition:transform 90ms linear }
+  @media (prefers-reduced-motion:reduce){ .scrollprog{ transition:none } }
+
+  main .t-micro, .t-micro{ font-size:.9rem }
+  main .sec-head .kicker, .sec-head .kicker{ font-size:1.0625rem }
+
+  html, body { margin: 0; background-color: var(--paper);
+    background-image:linear-gradient(var(--grid-line) 1px, transparent 1px),linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
+    background-size: var(--grid-size) var(--grid-size); }
+  .photo-flick{ transform-origin:88% 0%;
+    transform:rotate(-78deg) scale(.55); opacity:0; pointer-events:none;
+    filter:drop-shadow(0 8px 14px rgba(23,24,26,.18));
+    transition:transform 460ms cubic-bezier(.18,1.5,.4,1), opacity 160ms var(--ease) }
+  .brand-hook:hover .photo-flick, .brand-hook:focus-within .photo-flick{
+    transform:rotate(-6deg) scale(1); opacity:1 }
+  .sec-head .kicker::before{ content:"– " }
+  .metrics{ transition:border-color var(--dur-reveal) var(--ease) }
+  .metrics:hover{ border-top-color:var(--accent-vivid) }
+  .metrics .metric{ position:relative;
+    transition:transform var(--dur-reveal) var(--ease), color var(--dur-reveal) var(--ease) }
+  .metrics .metric:hover{ transform:rotate(-1deg) translateY(-3px) }
+  .metrics .metric:hover .t-metric{ color:var(--accent-vivid) }
+  .metrics .metric::after{ content:""; position:absolute; top:2px; right:12%;
+    width:22px; height:22px; background:var(--spark) center/contain no-repeat;
+    opacity:0; transform:scale(.5) rotate(-25deg); pointer-events:none;
+    transition:opacity var(--dur-confirm) var(--ease), transform var(--dur-reveal) var(--ease) }
+  .metrics .metric:hover::after{ opacity:1; transform:scale(1) rotate(0deg) }
+
+  .plate{ position:relative; margin-top:var(--s-3); padding:var(--s-6) var(--s-5);
+    border-radius:var(--radius-card); background-color:var(--accent-vivid);
+    background-image:linear-gradient(rgba(255,255,255,.4) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,255,255,.4) 1px, transparent 1px);
+    background-size:132px 132px; background-position:center;
+    display:flex; align-items:center; justify-content:center; overflow:visible }
+  .plate::before, .plate::after{ content:""; position:absolute; width:26px; height:26px;
+    background:var(--spark) center/contain no-repeat; filter:brightness(0) invert(1); opacity:.9 }
+  .plate::before{ top:calc(50% - 79px); left:calc(50% - 145px) }
+  .plate::after{ bottom:calc(50% - 79px); right:calc(50% - 145px) }
+  .plate .shot{ width:auto; max-width:100%; border:0; background:#fff;
+    border-radius:var(--radius-card); filter:drop-shadow(0 22px 34px rgba(23,24,26,.45));
+    transform:rotate(-1.4deg) translateY(var(--drift, 0px)); position:relative; z-index:1 }
+  .plate .shot:hover{ transform:rotate(0deg) scale(1.14) translateY(calc(var(--drift, 0px) - 6px));
+    filter:drop-shadow(0 30px 46px rgba(23,24,26,.5)); z-index:4 }
+  .plate--quiet .shot{ border-radius:var(--radius-card); transform:translateY(var(--drift, 0px)) }
+  .plate--quiet .shot:hover{ transform:scale(1.06) translateY(calc(var(--drift, 0px) - 6px)) }
+  .plate--wide{ padding:var(--s-5) var(--s-4) }
+  .plate--wide::before{ top:calc(50% - 79px); left:var(--s-3) }
+  .plate--wide::after{ bottom:calc(50% - 79px); right:var(--s-3) }
+  .plate .trio{ display:grid; grid-template-columns:repeat(3,1fr); gap:var(--s-3); width:100% }
+  .plate .trio .shot{ width:100%; transform:translateY(var(--drift, 0px));
+    filter:drop-shadow(0 14px 22px rgba(23,24,26,.34)); border-radius:var(--radius-card) }
+
+  .shotslot{ position:relative; width:100%; aspect-ratio:var(--ar, 4/3);
+    border-radius:var(--radius-card); overflow:hidden; background:#fff; z-index:1 }
+
+  .chart{ display:grid; gap:10px }
+  .chartrow{ display:grid; grid-template-columns:1fr; gap:4px }
+  .chartrow .lab{ display:flex; justify-content:space-between; align-items:baseline; gap:var(--s-2) }
+  .track{ height:16px; border-radius:var(--radius-pill); background:var(--paper-sunk); overflow:hidden }
+  .track > span{ display:block; height:100%; border-radius:var(--radius-pill);
+    background:var(--fill, var(--tint-2)); width:var(--w, 0%);
+    transition:width 720ms cubic-bezier(.2,.7,.2,1) }
+  .cols{ display:grid; grid-template-columns:repeat(3,1fr); gap:var(--s-4); align-items:end }
+  .colgroup{ display:flex; gap:10px; align-items:flex-end; height:150px;
+    border-bottom:1px solid var(--rule-strong); padding-bottom:0 }
+  .colgroup .col{ flex:1; display:flex; flex-direction:column; justify-content:flex-end; height:100%; gap:6px }
+  .colgroup .col > b{ display:block; border-radius:2px 2px 0 0; background:var(--fill, var(--tint-2));
+    height:var(--h, 0%); transition:height 720ms cubic-bezier(.2,.7,.2,1) }
+  .colgroup .col > span{ text-align:center }
+  .legend{ display:flex; flex-wrap:wrap; gap:var(--s-3); align-items:center }
+  .legend i{ width:12px; height:12px; border-radius:2px; display:inline-block; margin-right:6px;
+    background:var(--fill, var(--tint-2)); vertical-align:-1px }
+  .cmp{ display:grid; gap:0 }
+  .cmprow{ display:grid; grid-template-columns:1.1fr 1.6fr 1.6fr; gap:var(--s-4);
+    padding:var(--s-4) 0; border-top:1px solid var(--rule); align-items:start }
+  .cmprow .who{ display:flex; flex-direction:column; gap:6px }
+  .cmprow .swatch{ width:36px; height:6px; border-radius:var(--radius-pill); background:var(--fill, var(--tint-2)) }
+  @media (max-width: 780px){
+    .cmprow{ grid-template-columns:1fr }
+    .cols{ grid-template-columns:1fr }
+  }
+  p.t-body{ line-height:1.65 }
+  section p + p{ margin-top:var(--s-3) }
+  section.band{ padding-block:var(--s-7); position:relative }
+  .ovcard p + p{ margin-top:0 }
+  .ovcard{ position:relative; background:var(--paper); border-radius:var(--radius-card);
+    padding:var(--s-6) var(--s-5); box-shadow:0 18px 40px -22px rgba(23,24,26,.4);
+    transition:transform var(--dur-enter) var(--ease), box-shadow var(--dur-enter) var(--ease) }
+  .ovcard:hover{ transform:translateY(-6px); box-shadow:0 26px 50px -24px rgba(23,24,26,.5) }
+  .ovcard::before{ content:""; position:absolute; top:-9px; left:50%; width:86px; height:18px;
+    transform:translateX(-50%) rotate(-1.5deg); background:var(--tape, var(--tint-2)) }
+  .ovlabel{ display:block; text-align:center; font-family:var(--hand); font-size:1.25rem;
+    color:var(--accent); margin-bottom:var(--s-3) }
+  .ovcard p{ margin:0; text-align:center }
+  .ovcard em{ font-style:normal; color:var(--accent-vivid); font-weight:500 }
+  .fig{ display:block; margin-top:var(--s-2); text-align:center;
+    font-family:var(--hand); font-size:1.0625rem; color:var(--ink-3) }
+  .shot{ display:block; width:100%; height:auto; border-radius:var(--radius-card); background:#fff;
+    transform:translateY(var(--drift, 0px));
+    transition:transform 420ms cubic-bezier(.2,.7,.2,1) }
+  figure, .shotwrap{ position:relative }
+  .shot:hover{ transform:translateY(calc(var(--drift, 0px) - 6px)) }
+
+  .sec-head .kicker{ display:inline-block; overflow:hidden;
+    clip-path:inset(0 100% 0 0); transition:clip-path 520ms cubic-bezier(.2,.7,.2,1) }
+  .sec-head .kicker[data-in="1"]{ clip-path:inset(0 0 0 0) }
+
+  h1.t-display[data-wait], h2.t-h2[data-wait], h3.t-h3[data-wait]{
+    opacity:0; transform:translateY(14px) }
+  h1.t-display, h2.t-h2, h3.t-h3{
+    transition:opacity 520ms var(--ease), transform 620ms cubic-bezier(.2,.7,.2,1) }
+  @media (prefers-reduced-motion: reduce){
+    h1.t-display, h2.t-h2, h3.t-h3{ opacity:1; transform:none; transition:none }
+  }
+
+  .chip{ transition:transform var(--dur-reveal) var(--ease), border-color var(--dur-reveal) var(--ease), color var(--dur-reveal) var(--ease) }
+  .chip:hover{ transform:translateY(-2px); border-color:var(--accent); color:var(--accent) }
+  .btn{ transition:transform var(--dur-reveal) var(--ease) }
+  .btn:hover{ transform:translateY(-2px) }
+  @media (prefers-reduced-motion: reduce){
+    .shot, .sec-head .kicker, .chip, .btn{ transition:none }
+  }
+  .shot + .spark, .shotwrap > .spark{ position:absolute; top:-18px; right:-14px;
+    width:26px; height:26px; background:var(--spark) center/contain no-repeat;
+    opacity:0; transform:scale(.5) rotate(-25deg); pointer-events:none; z-index:3;
+    transition:opacity var(--dur-confirm) var(--ease), transform var(--dur-reveal) var(--ease) }
+  .shot:hover + .spark, .shotwrap:hover > .spark{ opacity:1; transform:scale(1) rotate(0deg) }
+
+  .splitrow{ display:grid; grid-template-columns:1fr auto 1fr; gap:var(--s-3);
+    align-items:center; padding:var(--s-3) 0; border-top:1px solid var(--rule) }
+  .splitrow .axis{ font-family:var(--hand); color:var(--accent); font-size:1.125rem;
+    white-space:nowrap; text-align:center }
+  .splitrow .end{ color:var(--ink-2) }
+  .splitrow .end--right{ text-align:right }
+
+  .aicard{ border-top:2px solid var(--ink); padding-top:var(--s-3); height:100%;
+    transition:transform var(--dur-enter) var(--ease), border-top-color var(--dur-reveal) var(--ease) }
+  .aicard:hover{ transform:translateY(-4px); border-top-color:var(--accent-vivid) }
+  .aicard .tool{ display:inline-block; font-family:var(--hand); font-size:1.125rem;
+    color:var(--accent); margin-bottom:6px }
+  .handrule{ border:0; border-top:1px solid var(--rule); margin:0 }
+  .feat{ display:block; height:100%; text-decoration:none; color:inherit;
+    border-top:2px solid var(--ink); padding-top:var(--s-3);
+    transition:transform var(--dur-enter) var(--ease), border-top-color var(--dur-reveal) var(--ease) }
+  .feat:hover{ transform:translateY(-4px); border-top-color:var(--accent-vivid) }
+  .featnum{ font-family:var(--hand); font-size:1.375rem; color:var(--accent) }
+  .feat:hover .featnum{ color:var(--accent-vivid) }
+
+  .uicard{ width:100%; background:#fff; border-radius:var(--radius-card);
+    padding:var(--s-5) var(--s-4); position:relative; z-index:1;
+    transition:transform var(--dur-enter) var(--ease) }
+  .uilabel{ margin:0 0 var(--s-3); font-size:12px; letter-spacing:.1em;
+    text-transform:uppercase; color:var(--ink-3) }
+  .uiline{ margin:0; font-size:12.5px; line-height:1.45; color:var(--ink-2) }
+  .uiline b{ font-weight:500; color:var(--ink) }
+  .uirow{ display:grid; grid-template-columns:auto 1fr auto; align-items:center;
+    gap:12px; padding:12px 0; border-top:1px solid var(--rule) }
+  .uirow[data-lead="1"]{ border-top:0 }
+  .uirow b{ display:block; font-weight:500; font-size:1.0625rem; color:var(--ink) }
+  .uirow i{ display:block; font-style:normal; font-size:1rem; color:var(--ink-3); margin-top:2px }
+  .uidot{ width:26px; height:26px; border-radius:8px; background:var(--paper-sunk) }
+  .uidelta{ font-size:14px; color:var(--accent-vivid) }
+  .scatter{ display:flex; flex-wrap:wrap; gap:10px; align-items:center;
+    justify-content:center; width:100% }
+  .plate .uicard--sm{ width:auto; flex:0 0 var(--w, 210px); max-width:var(--w, 210px);
+    padding:14px; transform:rotate(var(--rot, 0deg));
+    box-shadow:0 12px 26px -14px rgba(23,24,26,.45) }
+  .plate .uicard--sm:hover{ transform:rotate(0deg) translateY(-4px); z-index:3 }
+  .plate .uicard--sm .uilabel{ margin-bottom:6px }
+
+  .cmprow{ transition:background-color var(--dur-reveal) var(--ease) }
+  .cmprow:hover{ background-color:var(--paper-sunk) }
+  .cmprow .swatch{ transition:width var(--dur-reveal) var(--ease) }
+  .cmprow:hover .swatch{ width:56px }
+  .chartrow{ transition:transform var(--dur-reveal) var(--ease) }
+  .chartrow:hover{ transform:translateX(4px) }
+  .chartrow:hover .track > span{ filter:saturate(1.25) }
+  .colgroup .col{ transition:transform var(--dur-reveal) var(--ease) }
+  .colgroup .col:hover{ transform:translateY(-4px) }
+  .colgroup .col > b{ transition:height 720ms cubic-bezier(.2,.7,.2,1), filter var(--dur-reveal) var(--ease) }
+  .colgroup .col:hover > b{ filter:saturate(1.25) }
+  .splitrow{ transition:border-top-color var(--dur-reveal) var(--ease) }
+  .splitrow:hover{ border-top-color:var(--accent) }
+  .splitrow .axis{ transition:transform var(--dur-reveal) var(--ease) }
+  .splitrow:hover .axis{ transform:scale(1.2) }
+  @media (prefers-reduced-motion: reduce){
+    .aicard, .cmprow, .chartrow, .colgroup .col, .splitrow .axis{ transition:none }
+    .track > span, .colgroup .col > b{ transition:none }
+  }
+  .ucl{ display:inline-flex; align-items:center; justify-content:center; flex:none;
+    width:34px; height:34px; border-radius:8px; background:var(--ink); color:var(--paper);
+    font-size:12px; font-weight:600; letter-spacing:.06em; line-height:1 }
+
+  .heroshot{ position:relative }
+  .keys{ position:absolute; inset:0; pointer-events:none; z-index:4 }
+  .key{ position:absolute; left:var(--x); top:var(--y);
+    font-family:var(--sans); font-size:12px; letter-spacing:.02em; color:var(--ink);
+    background:var(--paper); border-radius:var(--radius-pill); padding:6px 12px;
+    white-space:nowrap; opacity:0;
+    transform:translateY(10px) scale(.9) rotate(var(--rot));
+    transition:opacity var(--dur-reveal) var(--ease) var(--d),
+      transform var(--dur-enter) cubic-bezier(.18,1.4,.4,1) var(--d) }
+  .heroshot:hover .key, .heroshot:focus-within .key{ opacity:1;
+    transform:translateY(0) scale(1) rotate(var(--rot)) }
+  .heroshot .key:nth-child(2n){ background:var(--tint-2) }
+  .heroshot .key:nth-child(3n){ background:var(--tint-4) }
+  @media (prefers-reduced-motion: reduce){ .key{ transition:none } }
+
+  .stik{ position:absolute; width:var(--w,88px); height:auto; pointer-events:none;
+    transform:rotate(var(--rot,-7deg)); z-index:3;
+    filter:drop-shadow(0 10px 18px rgba(23,24,26,.16)) }
+  @media (max-width:900px){ .stik{ display:none } }
+
+  .grid-demo{ display:grid; grid-template-columns:repeat(7, 1fr); gap:4px; width:100%;
+    max-width:340px; margin:0 auto }
+  .grid-demo span{ aspect-ratio:1/1; border-radius:3px; background:var(--paper-sunk) }
+  .grid-demo span[data-shelf="1"]{ background:var(--ink); opacity:.82 }
+  .grid-demo span[data-cart="1"]{ background:var(--accent-vivid) }
+  .grid-demo span[data-target="1"]{ background:var(--tint-3) }
+
+  .flowstrip{ display:grid; grid-template-columns:repeat(auto-fit,minmax(122px,1fr));
+    gap:0; border-top:1px solid var(--rule-strong) }
+  .flowstep{ padding:var(--s-3) var(--s-3) var(--s-4) 0; border-right:1px solid var(--rule) }
+  .flowstep:last-child{ border-right:0 }
+  .flowstep .n{ font-family:var(--hand); font-size:1.25rem; color:var(--accent) }
+  .flowstep[data-scored="1"] .n{ color:var(--accent-vivid) }
+  .flowstep b{ display:block; font-weight:500; font-size:1rem; margin-top:4px; color:var(--ink) }
+  .flowstep i{ display:block; font-style:normal; font-size:.9375rem; color:var(--ink-3); margin-top:4px }
+
+  .ladder{ display:grid; gap:0 }
+  .ladderrow{ display:grid; grid-template-columns:52px 1fr 1.3fr; gap:var(--s-4);
+    padding:var(--s-4) 0; border-top:1px solid var(--rule); align-items:start }
+  .ladderrow .lv{ font-family:var(--hand); font-size:1.5rem; color:var(--accent) }
+  @media (max-width:780px){ .ladderrow{ grid-template-columns:1fr } }
+
+  main .t-body, main p.t-body, main .ovcard p.t-body{ font-size:1.0625rem; line-height:1.65 }
+  main .t-small, main li.t-small{ font-size:1rem; line-height:1.6 }
+  main .t-micro, main .fig{ font-size:1rem }
+  main .sec-head .kicker{ font-size:1.0625rem }
+  main .metrics .metric .t-micro{ font-size:.9375rem; letter-spacing:.06em }
+  main .chip, main .tag{ font-size:.9375rem }
+  main .t-body, main .t-small, main .t-micro, main .t-h1, main .t-h2, main .t-h3, main .t-display{ max-width:none }
+</style>
+<script src="image-slot.js"></script>
+<script src="assets/boot-charts.js"></script>
+<script src="assets/boot-lightbox.js"></script>
+<script src="assets/boot-video.js"></script>
+<script src="assets/boot-about.js"></script>
+<script src="assets/boot-onskin.js"></script>
+<script src="assets/cursor.js"></script>
+<script>
+(function(){
+  var raf=0;
+  function set(){
+    raf=0;
+    var d=document.documentElement;
+    var max=(d.scrollHeight-window.innerHeight)||1;
+    var p=Math.min(1,Math.max(0,window.scrollY/max));
+    d.style.setProperty('--scrollprog',p.toFixed(4));
+  }
+  function onScroll(){ if(!raf) raf=requestAnimationFrame(set); }
+  addEventListener('scroll',onScroll,{passive:true});
+  addEventListener('resize',onScroll);
+  set();
+})();
+</script>
+</helmet>
+<div style="min-height:100vh;font-family:var(--sans);color:var(--ink);background:transparent">
+<a class="sr-only" href="#problem">Skip to the case study</a>
+
+<header class="topbar" id="topbar" data-stuck="0">
+  <span class="scrollprog" aria-hidden="true"></span>
+  <div class="topbar-inner">
+    <span class="brand-hook" style="position:relative;display:inline-block">
+      <a class="brand wordmark" href="Landing.dc.html" style="font-size:22px;line-height:1;letter-spacing:.01em">wendy · wong</a>
+      <span class="photo-flick" aria-hidden="true" style="position:absolute;top:calc(100% + 4px);left:2px;width:185px">
+        <img src="assets/photo-frame.svg" alt="" style="display:block;width:100%;height:auto">
+        <img src="assets/wendy-photo.png" alt="" style="position:absolute;left:18.6%;top:18.9%;width:65.7%;height:63.5%;object-fit:cover">
+      </span>
+    </span>
+    <nav class="nav" aria-label="Primary">
+      <ul>
+        <li><a href="Landing.dc.html#work" aria-current="page"><span class="n">/01</span> work</a></li>
+        <li><a href="About.dc.html"><span class="n">/02</span> about</a></li>
+        <li><a href="assets/Wendy_Wong_CV_2026.pdf" target="_blank" rel="noopener"><span class="n">/03</span> resume</a></li>
+        <li><a href="Contact.dc.html"><span class="n">/04</span> contact</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main>
+
+<section class="wrap band" id="problem" style="padding-top:var(--s-7)" aria-labelledby="cs-h" data-screen-label="Hero">
+  <div class="grid" style="align-items:stretch">
+    <div class="col-7 reveal">
+      <span class="kicker t-micro" style="display:flex;align-items:center;gap:10px;color:var(--ink-3);letter-spacing:.1em">
+        <img src="assets/logo-cpii.png" alt="CPII" style="width:34px;height:34px;border-radius:8px;flex:none;object-fit:contain;background:var(--paper-sunk)">
+        CPII · AI CogniSpeak Community · Sep 2026 · sole product designer and UX researcher
+      </span>
+      <h1 class="t-display" id="cs-h" style="margin:var(--s-3) 0 0;font-size:56px">
+        One configurable app replaced a pile of <span class="mk-under">one-off event builds</span>
+      </h1>
+      <p class="t-body" style="margin:var(--s-4) 0 0;color:var(--ink-2)">
+        A voice-based AI cognitive screening tool was being rebuilt for every community event. I turned it into one product that centre staff configure, run and follow up on themselves, and gave older adults a result they can read against people their own age.
+      </p>
+      <div style="display:flex;align-items:center;gap:var(--s-3);flex-wrap:wrap;margin-top:var(--s-5)">
+        <a class="btn" href="#decisions">See the six decisions</a>
+      </div>
+    </div>
+    <div class="col-5 reveal" style="display:flex">
+      <div class="shotwrap heroshot" style="flex:1;align-self:center;max-width:420px;margin-left:auto;overflow:hidden;border-radius:var(--radius-card)">
+        <div class="shotslot" style="--ar:3/4">
+          <img src="assets/csc/kiosk-summary.png" alt="Kiosk result summary with a QR code for the detailed report" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top;background:#fff;border:1px solid var(--rule);border-radius:var(--radius-card)">
+        </div>
+        <span class="keys" aria-hidden="true">
+          <span class="key" style="--x:6%;--y:3%;--rot:-5deg;--d:0ms">service design</span>
+          <span class="key" style="--x:50%;--y:11%;--rot:4deg;--d:90ms">staff console</span>
+          <span class="key" style="--x:5%;--y:80%;--rot:3deg;--d:180ms">kiosk + phone</span>
+          <span class="key" style="--x:46%;--y:90%;--rot:-4deg;--d:270ms">same-age results</span>
+        </span>
+        <span class="spark" aria-hidden="true"></span>
+      </div>
+    </div>
+  </div>
+
+  <div class="grid reveal-stagger" style="margin-top:var(--s-6);row-gap:var(--s-5);align-items:stretch">
+    <div class="col-4"><div class="ovcard" style="--tape:var(--tint-1);height:100%">
+      <span class="ovlabel">problem</span>
+      <p class="t-body" style="color:var(--ink-2)">Every event and partner got its own <em>forked build</em>. Staff could not invite or track anyone, and the report claimed peer comparisons with no age data behind them.</p>
+    </div></div>
+    <div class="col-4"><div class="ovcard" style="--tape:var(--tint-3);height:100%">
+      <span class="ovlabel">what I did</span>
+      <p class="t-body" style="color:var(--ink-2)">Synthesised tester feedback, blueprinted a screening day, then designed <em>one app with two modes</em>, a staff console, a two-device result and a same-age report.</p>
+    </div></div>
+    <div class="col-4"><div class="ovcard" style="--tape:var(--tint-4);height:100%">
+      <span class="ovlabel">result</span>
+      <p class="t-h3" style="color:var(--accent-vivid);margin:0">70 of 70</p>
+      <p class="t-body" style="color:var(--ink-2);margin:0 0 var(--s-3)">older adults read correctly whether they were above, at or below their age group</p>
+      <p class="t-h3" style="color:var(--accent-vivid);margin:0">6 to 8 min</p>
+      <p class="t-body" style="color:var(--ink-2);margin:0">per session, system check and demographics included</p>
+    </div></div>
+  </div>
+
+  <div class="grid reveal" style="margin-top:var(--s-6);row-gap:var(--s-4)">
+    <div class="col-8">
+      <p class="t-micro ink3" style="margin:0 0 6px;letter-spacing:.1em">Role</p>
+      <p class="t-body" style="margin:0;color:var(--ink-2)">Sole product designer and UX researcher: research synthesis, service blueprint, end-to-end flows, UI, results visualisation and community usability testing.</p>
+    </div>
+    <div class="col-4">
+      <p class="t-micro ink3" style="margin:0 0 6px;letter-spacing:.1em">Platform</p>
+      <p class="t-body" style="margin:0;color:var(--ink-2)">iPad kiosk for staff and participant, plus the participant's own phone for the report via QR or WhatsApp.</p>
+    </div>
+  </div>
+
+  <div class="metrics reveal" style="margin-top:var(--s-6)">
+    <div class="metric"><span class="t-metric">70</span><span class="t-micro ink3">adults aged 40+<br>tested in a Macau community setting</span></div>
+    <div class="metric"><span class="t-metric">3</span><span class="t-micro ink3">build rounds<br>each one tested before the next</span></div>
+    <div class="metric"><span class="t-metric">1</span><span class="t-micro ink3">app for every event<br>configured, not forked</span></div>
+  </div>
+</section>
+
+<div><hr class="bleed-rule"></div>
+
+<section class="wrap band" id="friction" aria-labelledby="fr-h" style="padding-top:var(--s-6)" data-screen-label="Friction">
+  <div class="sec-head reveal"><span class="kicker">the friction</span></div>
+  <div class="grid reveal" style="margin-top:var(--s-2);row-gap:var(--s-3);align-items:start">
+    <h2 class="t-h2 col-6" id="fr-h" style="margin:0">The product was a pile of builds, not a service</h2>
+    <p class="t-body col-6" style="margin:0;color:var(--ink-2)">Nothing carried over between events, so every new one restarted design and QA.</p>
+  </div>
+  <div class="grid reveal" style="margin-top:var(--s-5);row-gap:var(--s-4)">
+    <div class="col-7" style="align-self:center">
+      <div style="border-top:1px solid var(--rule-strong)">
+        <div class="uirow" data-lead="1"><span class="uidot" style="background:var(--tint-1)" aria-hidden="true"></span><span><b>Fragmented versions</b><i>Each event or partner got a separately updated build with its own flow and report</i></span></div>
+        <div class="uirow"><span class="uidot" style="background:var(--tint-2)" aria-hidden="true"></span><span><b>Staff had no controls</b><i>No way to send invitations, pick the assessment, or see who opened, finished or needed follow-up</i></span></div>
+        <div class="uirow"><span class="uidot" style="background:var(--tint-3)" aria-hidden="true"></span><span><b>Results were a one-shot screen</b><i>Not downloaded at the kiosk meant gone. Failures showed raw errors like "HTTP 500"</i></span></div>
+        <div class="uirow"><span class="uidot" style="background:var(--tint-4)" aria-hidden="true"></span><span><b>Comparisons with no basis</b><i>"You are ahead of people your age", without ever asking the participant's age</i></span></div>
+      </div>
+    </div>
+    <div class="col-5" style="align-self:center">
+      <div class="plate plate--wide"><div class="shotslot" style="--ar:4/3"><image-slot id="csc-legacy" shape="rect" placeholder="drop the legacy report screen, circled on the 領先同齡人士 verdict"></image-slot></div></div>
+      <span class="fig">3 of 14 testers noticed a peer comparison with no age asked</span>
+    </div>
+  </div>
+</section>
+
+<div><hr class="bleed-rule"></div>
+
+<section class="wrap band" id="discovery" aria-labelledby="dis-h" style="padding-top:var(--s-6)" data-screen-label="Discovery">
+  <img class="stik" src="assets/sticker-mind.png" alt="" aria-hidden="true" style="--w:96px;--rot:8deg;top:var(--s-4);right:0">
+  <div class="sec-head reveal"><span class="kicker">the discovery</span></div>
+  <div class="grid reveal" style="margin-top:var(--s-2);row-gap:var(--s-3);align-items:start">
+    <h2 class="t-h2 col-6" id="dis-h" style="margin:0">In a community setting, trust breaks before usability does</h2>
+    <p class="t-body col-6" style="margin:0;color:var(--ink-2)">The top two problems were not about layout. An older adult who sees an error code or an unfounded verdict does not come back, however clean the UI is.</p>
+  </div>
+
+  <div class="grid reveal-stagger" style="margin-top:var(--s-5);row-gap:var(--s-4);align-items:stretch">
+    <div class="col-3"><div class="aicard"><span class="tool">affinity synthesis</span><p class="t-small" style="margin:0;color:var(--ink-2)">101 logged rows, 40 feedback items, 14 testers across Cantonese, Mandarin and English.</p><p class="t-small" style="margin:var(--s-3) 0 0;color:var(--ink)">13 themes in 4 clusters</p></div></div>
+    <div class="col-3"><div class="aicard"><span class="tool">priority model</span><p class="t-small" style="margin:0;color:var(--ink-2)">Frequency × Severity × UX-Fixability ÷ 5, max 25. Clinical items held separately.</p><p class="t-small" style="margin:var(--s-3) 0 0;color:var(--ink)">A P0 to P3 backlog</p></div></div>
+    <div class="col-3"><div class="aicard"><span class="tool">service blueprint</span><p class="t-small" style="margin:0;color:var(--ink-2)">Staff, participant, kiosk, phone, printed QR, network and the physical station.</p><p class="t-small" style="margin:var(--s-3) 0 0;color:var(--ink)">A two-terminal MVP flow</p></div></div>
+    <div class="col-3"><div class="aicard"><span class="tool">community test</span><p class="t-small" style="margin:0;color:var(--ink-2)">70 participants aged 40+, at a public event in Macau.</p><p class="t-small" style="margin:var(--s-3) 0 0;color:var(--ink)">Final results page and event flow</p></div></div>
+  </div>
+
+  <div class="grid reveal" style="margin-top:var(--s-6);row-gap:var(--s-4);padding-top:var(--s-5);border-top:1px solid var(--rule)">
+    <div class="col-5">
+      <p class="t-micro" style="margin:0;color:var(--accent);letter-spacing:.1em">What the model ranked first</p>
+      <h3 class="t-h3" style="margin:var(--s-2) 0 0">Both P0s were about trust and data integrity</h3>
+      <p class="t-small" style="margin:var(--s-3) 0 0;color:var(--ink-2)">Frequency alone would have put cosmetic issues on top. Weighting by severity and fixability surfaced what actually loses a participant.</p>
+    </div>
+    <div class="col-7" style="align-self:center">
+      <p class="t-micro ink3" style="margin:0 0 var(--s-3);letter-spacing:.1em">Priority index, max 25</p>
+      <div class="chart" data-chart="1">
+        <div class="chartrow"><div class="lab"><span class="t-small" style="color:var(--ink)">Analysis fails silently</span><span class="t-small" style="color:var(--accent-vivid);font-weight:500">15.0 · P0</span></div><div class="track" style="--fill:var(--accent-vivid)"><span style="--w:60%"></span></div></div>
+        <div class="chartrow"><div class="lab"><span class="t-small" style="color:var(--ink)">Report claims more than the data supports</span><span class="t-small" style="color:var(--accent-vivid);font-weight:500">12.0 · P0</span></div><div class="track" style="--fill:var(--accent-vivid)"><span style="--w:48%"></span></div></div>
+      </div>
+      <div style="margin-top:var(--s-4)"><div class="plate plate--wide"><div class="shotslot" style="--ar:16/9"><image-slot id="csc-affinity" shape="rect" placeholder="drop the affinity board and priority table from the Aug 2026 synthesis"></image-slot></div></div></div>
+    </div>
+  </div>
+
+  <div class="reveal" style="margin-top:var(--s-6);padding-top:var(--s-5);border-top:1px solid var(--rule)">
+    <p class="t-micro" style="margin:0;color:var(--accent);letter-spacing:.1em">Guardrails I designed within</p>
+    <div class="grid" style="margin-top:var(--s-3);row-gap:var(--s-4)">
+      <div class="col-4"><p class="t-h3" style="margin:0">Not a diagnosis</p><p class="t-small" style="margin:8px 0 0;color:var(--ink-2)">Every result says "for reference only" and gives a path to healthcare staff.</p></div>
+      <div class="col-4"><p class="t-h3" style="margin:0">Private by default</p><p class="t-small" style="margin:8px 0 0;color:var(--ink-2)">No personal data in the QR or URL, links expire in 24 hours, voice data is de-identified.</p></div>
+      <div class="col-4"><p class="t-h3" style="margin:0">Clinical content stays clinical</p><p class="t-small" style="margin:8px 0 0;color:var(--ink-2)">Anything touching scoring was held for clinical sign-off, not redesigned by me.</p></div>
+    </div>
+  </div>
+</section>
+
+<div><hr class="bleed-rule"></div>
+
+<section class="wrap band" id="decisions" aria-labelledby="dec-h" style="padding-top:var(--s-6)" data-screen-label="Decisions">
+  <div class="sec-head reveal"><span class="kicker">build log</span></div>
+  <div class="grid reveal" style="margin-top:var(--s-2);row-gap:var(--s-3);align-items:start">
+    <h2 class="t-h2 col-6" id="dec-h" style="margin:0">Six decisions, and what each one cost</h2>
+    <p class="t-body col-6" style="margin:0;color:var(--ink-2)">Three for staff, three for participants. Each one answers a finding from the synthesis, and they shipped in three rounds.</p>
+  </div>
+  <div class="reveal flowstrip" style="margin-top:var(--s-5)">
+    <div class="flowstep"><span class="n">01</span><b>Audio check flow</b><i>Catch bad sound before the test</i></div>
+    <div class="flowstep"><span class="n">02</span><b>Invitation and event flow</b><i>Tested with 14 younger users</i></div>
+    <div class="flowstep" data-scored="1"><span class="n">03</span><b>Results page and QR flow</b><i>Tested with 70 older adults in Macau</i></div>
+  </div>
+  <div class="reveal-stagger" style="margin-top:var(--s-5)">
+    
+    <div class="grid" style="row-gap:var(--s-3);padding:var(--s-5) 0;border-top:1px solid var(--rule)">
+      <div class="col-7" style="align-self:center">
+        <p class="t-micro" style="margin:0;color:var(--accent);letter-spacing:.1em">Decision 1 · staff · configure, do not fork</p>
+        <h3 class="t-h3" style="margin:var(--s-2) 0 0">One app with a service mode switch, not another fork</h3>
+        <p class="t-small" style="margin:var(--s-3) 0 0;color:var(--ink-2)">Staff log in with a centre account and 2-step verification, then pick <strong style="color:var(--ink);font-weight:500">Start on-site device</strong> for events or <strong style="color:var(--ink);font-weight:500">Send test link</strong> for remote invitations. Same assessment engine, same report, different entry point.</p>
+        
+        <p class="t-small" style="margin:var(--s-3) 0 0;color:var(--ink-3)">Trade-off: one extra screen for staff. In return, every future event is a configuration, not a build.</p>
+      </div>
+      <div class="col-5" style="align-self:center"><div class="plate plate--wide"><div style="width:100%;max-width:320px"><img class="shot" src="assets/csc/staff-login.png" alt="Staff login with 2-step verification" style="width:100%;aspect-ratio:3/4;object-fit:cover;object-position:top"></div></div><span class="fig">login, then two ways in</span></div>
+    </div>
+    
+    <div class="grid" style="row-gap:var(--s-3);padding:var(--s-5) 0;border-top:1px solid var(--rule)">
+      <div class="col-7" style="align-self:center">
+        <p class="t-micro" style="margin:0;color:var(--accent);letter-spacing:.1em">Decision 2 · staff · see who needs you</p>
+        <h3 class="t-h3" style="margin:var(--s-2) 0 0">An invitation and follow-up console</h3>
+        <p class="t-small" style="margin:var(--s-3) 0 0;color:var(--ink-2)">Multiple phone numbers, a channel (WhatsApp, WeChat, SMS, email), one or more assessments, send now or schedule. The send log shows <strong style="color:var(--ink);font-weight:500">not opened, opened, completed</strong> and flags <strong style="color:var(--ink);font-weight:500">needs follow-up</strong>, filterable by date, test, status and result.</p>
+        <p class="t-small" style="margin:var(--s-3) 0 0;color:var(--ink-2)"><strong style="color:var(--ink);font-weight:500">Why:</strong> testers said a failed send gave no prompt at all. Now success is confirmed in the moment and status is visible at a glance.</p>
+        <p class="t-small" style="margin:var(--s-3) 0 0;color:var(--ink-3)">Trade-off: staff see a result band, not the clinical detail. Enough to act, not enough to over-interpret.</p>
+      </div>
+      <div class="col-5" style="align-self:center"><div class="plate plate--wide"><div style="display:grid;grid-template-columns:1fr 1fr;gap:var(--s-3);width:100%;align-items:start"><img class="shot" src="assets/csc/send-links.png" alt="Send test links form" style="width:100%;aspect-ratio:3/4;object-fit:cover;object-position:top"><img class="shot" src="assets/csc/send-log.png" alt="Sent test records with status and follow-up flags" style="width:100%;aspect-ratio:3/4;object-fit:cover;object-position:top"></div></div><span class="fig">invite, then track</span></div>
+    </div>
+    
+    <div class="grid" style="row-gap:var(--s-3);padding:var(--s-5) 0;border-top:1px solid var(--rule)">
+      <div class="col-7" style="align-self:center">
+        <p class="t-micro" style="margin:0;color:var(--accent);letter-spacing:.1em">Decision 3 · staff · catch failure early</p>
+        <h3 class="t-h3" style="margin:var(--s-2) 0 0">A system check before the first question</h3>
+        <p class="t-small" style="margin:var(--s-3) 0 0;color:var(--ink-2)">Four checks: AI connection, mic permission, audio permission, network. A play-a-chime speaker test, a record-and-play-back mic test, and OS-specific guidance when the mic is blocked.</p>
+        <p class="t-small" style="margin:var(--s-3) 0 0;color:var(--ink-2)"><strong style="color:var(--ink);font-weight:500">Why:</strong> in a noisy hall, bad audio is the root of "analysis failed". Catching it first protects participants from a failure they would blame on themselves.</p>
+        <p class="t-small" style="margin:var(--s-3) 0 0;color:var(--ink-3)">Trade-off: about 30 extra seconds, run once per device by staff, not per participant.</p>
+      </div>
+      <div class="col-5" style="align-self:center"><div class="plate plate--wide"><div style="display:grid;grid-template-columns:1fr 1fr;gap:var(--s-3);width:100%;align-items:start"><img class="shot" src="assets/csc/system-check.png" alt="System setup check" style="width:100%;aspect-ratio:3/4;object-fit:cover;object-position:top"><img class="shot" src="assets/csc/audio-check.png" alt="Participant audio check" style="width:100%;aspect-ratio:3/4;object-fit:cover;object-position:top"></div></div><span class="fig">staff system check, then the participant audio check</span></div>
+    </div>
+    
+    <div class="grid" style="row-gap:var(--s-3);padding:var(--s-5) 0;border-top:1px solid var(--rule)">
+      <div class="col-7" style="align-self:center">
+        <p class="t-micro" style="margin:0;color:var(--accent);letter-spacing:.1em">Decision 4 · participant · ask at the moment of value</p>
+        <h3 class="t-h3" style="margin:var(--s-2) 0 0">Demographics after the test, and only what the comparison needs</h3>
+        <p class="t-small" style="margin:var(--s-3) 0 0;color:var(--ink-2)">No registration. After finishing, participants give gender, date of birth and years of education, framed as "so we can give you a more accurate analysis". Age is calculated live.</p>
+        <p class="t-small" style="margin:var(--s-3) 0 0;color:var(--ink-2)"><strong style="color:var(--ink);font-weight:500">Why:</strong> registration up front is the biggest drop-off point for older adults at an event. These three fields are exactly what age and education norms need, and they feed the research dataset.</p>
+        <p class="t-small" style="margin:var(--s-3) 0 0;color:var(--ink-3)">Trade-off: skip demographics and you get a result without a peer comparison. An honest, less rich report beats an unfounded one.</p>
+      </div>
+      <div class="col-5" style="align-self:center"><div class="plate plate--wide"><div class="shotslot" style="--ar:4/3"><image-slot id="csc-demo" shape="rect" placeholder="drop the demographics screen"></image-slot></div></div><span class="fig">three fields, asked last</span></div>
+    </div>
+    
+    <div class="grid" style="row-gap:var(--s-3);padding:var(--s-5) 0;border-top:1px solid var(--rule)">
+      <div class="col-7" style="align-self:center">
+        <p class="t-micro" style="margin:0;color:var(--accent);letter-spacing:.1em">Decision 5 · participant · free the kiosk</p>
+        <h3 class="t-h3" style="margin:var(--s-2) 0 0">Summary at the kiosk, detail on your own phone</h3>
+        <p class="t-small" style="margin:var(--s-3) 0 0;color:var(--ink-2)">The kiosk shows a one-line verdict and a unique QR code. Scanning opens the detailed report on the participant's phone. Adding a phone number and district unlocks WhatsApp delivery and tracking over time.</p>
+        <p class="t-small" style="margin:var(--s-3) 0 0;color:var(--ink-2)"><strong style="color:var(--ink);font-weight:500">Why:</strong> the kiosk is a queue. Moving reading time off it frees it for the next person, and gives a privacy choice: anonymous QR with a 24-hour link, or a registered profile.</p>
+        <p class="t-small" style="margin:var(--s-3) 0 0;color:var(--ink-3)">Trade-off: two devices is more complex than one. Accepted, because throughput and privacy both improved.</p>
+      </div>
+      <div class="col-5" style="align-self:center"><div class="plate plate--wide"><div style="display:grid;grid-template-columns:1.625fr 1fr;gap:var(--s-3);width:100%;align-items:start"><img class="shot" src="assets/csc/kiosk-summary.png" alt="Kiosk summary with QR" style="width:100%;aspect-ratio:3/4;object-fit:cover;object-position:top"><img class="shot" src="assets/csc/invite-email.png" alt="Test invitation message" style="width:100%;aspect-ratio:9/19.5;object-fit:cover;object-position:top"></div></div><span class="fig">kiosk summary, and the invitation for remote tests</span></div>
+    </div>
+  </div>
+
+  <div class="grid reveal" style="row-gap:var(--s-4);padding:var(--s-5) 0 0;border-top:1px solid var(--rule)">
+    <div class="col-6">
+      <p class="t-micro" style="margin:0;color:var(--accent);letter-spacing:.1em">Decision 6 · participant · answer the real question</p>
+      <h3 class="t-h3" style="margin:var(--s-2) 0 0">Each task against the same-age average, in plain words</h3>
+      <p class="t-small" style="margin:var(--s-3) 0 0;color:var(--ink-2)">An earlier 4-level scale (needs improvement, average, good, excellent) read as a grade. Participants were asking something else: <strong style="color:var(--ink);font-weight:500">"Am I normal for my age?"</strong></p>
+      <ul style="list-style:none;margin:var(--s-3) 0 0;padding:0;display:grid;gap:8px">
+        <li class="t-small" style="color:var(--ink-2);padding-left:16px;position:relative"><span aria-hidden="true" style="position:absolute;left:0;color:var(--accent)">·</span> The comparison group is always named on screen.</li>
+        <li class="t-small" style="color:var(--ink-2);padding-left:16px;position:relative"><span aria-hidden="true" style="position:absolute;left:0;color:var(--accent)">·</span> Your score is a filled bar, the same-age average a marker, with one plain-language reading per task.</li>
+        <li class="t-small" style="color:var(--ink-2);padding-left:16px;position:relative"><span aria-hidden="true" style="position:absolute;left:0;color:var(--accent)">·</span> Lower-is-better counts (repeated words, off-category words) sit apart, labelled "the fewer the better".</li>
+        <li class="t-small" style="color:var(--ink-2);padding-left:16px;position:relative"><span aria-hidden="true" style="position:absolute;left:0;color:var(--accent)">·</span> "Needs attention" comes with context: environment and mood affect performance, retest regularly, talk to healthcare staff.</li>
+      </ul>
+      <p class="t-small" style="margin:var(--s-3) 0 0;color:var(--ink-3)">Trade-off: fewer numbers than a clinician would want. The participant report is for understanding; clinical detail stays with staff.</p>
+    </div>
+    <div class="col-6" style="align-self:center">
+      <div class="plate plate--wide">
+        <div class="uicard">
+          <p class="uilabel">Compared with healthy adults aged 80 to 89</p>
+          
+          <div style="display:grid;gap:6px;padding:10px 0;border-top:1px solid var(--rule)">
+            <div style="display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap"><b style="font-weight:500;font-size:14px;color:var(--ink)">Immediate recall</b><span style="font-size:12.5px;color:var(--accent-vivid)">above your age group</span></div>
+            <div style="position:relative;height:14px;border-radius:var(--radius-pill);background:var(--paper-sunk)">
+              <span style="position:absolute;left:0;top:0;bottom:0;width:72%;border-radius:var(--radius-pill);background:var(--tint-2)"></span>
+              <span style="position:absolute;left:60%;top:-4px;bottom:-4px;width:2px;background:var(--ink)"></span>
+            </div>
+          </div>
+          
+          <div style="display:grid;gap:6px;padding:10px 0;border-top:1px solid var(--rule)">
+            <div style="display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap"><b style="font-weight:500;font-size:14px;color:var(--ink)">Verbal fluency</b><span style="font-size:12.5px;color:var(--ink-2)">similar to your age group</span></div>
+            <div style="position:relative;height:14px;border-radius:var(--radius-pill);background:var(--paper-sunk)">
+              <span style="position:absolute;left:0;top:0;bottom:0;width:55%;border-radius:var(--radius-pill);background:var(--tint-2)"></span>
+              <span style="position:absolute;left:58%;top:-4px;bottom:-4px;width:2px;background:var(--ink)"></span>
+            </div>
+          </div>
+          
+          <div style="display:grid;gap:6px;padding:10px 0;border-top:1px solid var(--rule)">
+            <div style="display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap"><b style="font-weight:500;font-size:14px;color:var(--ink)">Delayed recall</b><span style="font-size:12.5px;color:var(--ink-2)">slightly below your age group</span></div>
+            <div style="position:relative;height:14px;border-radius:var(--radius-pill);background:var(--paper-sunk)">
+              <span style="position:absolute;left:0;top:0;bottom:0;width:40%;border-radius:var(--radius-pill);background:var(--tint-2)"></span>
+              <span style="position:absolute;left:52%;top:-4px;bottom:-4px;width:2px;background:var(--ink)"></span>
+            </div>
+          </div>
+          <p class="uiline" style="margin-top:var(--s-3)"><b>Bar</b> your score · <b>line</b> same-age average · illustrative values</p>
+        </div>
+      </div>
+      <span class="fig">the after state, drawn schematically</span>
+    </div>
+  </div>
+  <div class="reveal" style="margin-top:var(--s-5)">
+    <div class="plate plate--wide"><div style="display:grid;grid-template-columns:repeat(2,minmax(0,220px));justify-content:center;gap:var(--s-5);width:100%"><img class="shot" src="assets/csc/report-above.png" alt="Detailed report, above the age-group average" style="width:100%;aspect-ratio:9/19.5;object-fit:cover;object-position:top"><img class="shot" src="assets/csc/report-attention.png" alt="Detailed report, needs attention" style="width:100%;aspect-ratio:9/19.5;object-fit:cover;object-position:top"></div></div>
+    <span class="fig">the same report, above average and needs attention: named group, your score vs the average marker, one plain reading per task</span>
+  </div>
+</section>
+
+<div><hr class="bleed-rule"></div>
+
+<section class="wrap band" id="system" aria-labelledby="sys-h" style="padding-top:var(--s-6)" data-screen-label="System">
+  <div class="sec-head reveal"><span class="kicker">the system</span></div>
+  <div class="grid reveal" style="margin-top:var(--s-2);row-gap:var(--s-3);align-items:start">
+    <h2 class="t-h2 col-6" id="sys-h" style="margin:0">Three users, two devices, one data loop</h2>
+    <p class="t-body col-6" style="margin:0;color:var(--ink-2)">I designed the whole loop, not just the screens. Every completed test with demographics makes the same-age comparison more accurate for the next participant.</p>
+  </div>
+  <div class="reveal cmp" style="margin-top:var(--s-5)">
+    <div class="cmprow" style="border-top:1px solid var(--rule-strong)">
+      <div class="who" style="--fill:var(--tint-1)"><span class="swatch"></span><p class="t-h3" style="margin:0">Staff</p><p class="t-micro ink3" style="margin:0">centre account</p></div>
+      <p class="t-small" style="margin:0;color:var(--ink-2)">Login and 2FA, system check, kiosk mode or send link.</p>
+      <p class="t-small" style="margin:0;color:var(--ink-2)">Gets back: send log, status and follow-up flags.</p>
+    </div>
+    <div class="cmprow">
+      <div class="who" style="--fill:var(--tint-3)"><span class="swatch"></span><p class="t-h3" style="margin:0">Participant</p><p class="t-micro ink3" style="margin:0">aged 40+</p></div>
+      <p class="t-small" style="margin:0;color:var(--ink-2)">No sign-up, a voice test of about 5 minutes, three demographic fields.</p>
+      <p class="t-small" style="margin:0;color:var(--ink-2)">Gets back: kiosk summary, detailed report on their phone, a 3-month retest reminder.</p>
+    </div>
+    <div class="cmprow" style="border-bottom:1px solid var(--rule)">
+      <div class="who" style="--fill:var(--tint-4)"><span class="swatch"></span><p class="t-h3" style="margin:0">Research team</p><p class="t-micro ink3" style="margin:0">behind the product</p></div>
+      <p class="t-small" style="margin:0;color:var(--ink-2)">Receives de-identified voice plus demographics.</p>
+      <p class="t-small" style="margin:0;color:var(--ink-2)">Gives back: age and education norms, so the comparison improves.</p>
+    </div>
+  </div>
+  <div class="grid reveal" style="margin-top:var(--s-6);row-gap:var(--s-4);padding-top:var(--s-5);border-top:1px solid var(--rule)">
+    <div class="col-7">
+      <div style="border-top:1px solid var(--rule-strong)">
+        <div class="uirow" data-lead="1"><span class="uidot" style="background:var(--tint-1)" aria-hidden="true"></span><span><b>Physical layer</b><i>Touchscreen kiosk, external mic and speaker, Wi-Fi backup, optional sound divider, poster and a leaflet on reading results</i></span></div>
+        <div class="uirow"><span class="uidot" style="background:var(--tint-2)" aria-hidden="true"></span><span><b>Retention loop</b><i>Registered participants get report links, retest reminders and community activities via WhatsApp</i></span></div>
+        <div class="uirow"><span class="uidot" style="background:var(--tint-3)" aria-hidden="true"></span><span><b>Participant control</b><i>Delete voice recordings but keep scores, or delete the account, with consequences shown first</i></span></div>
+        <div class="uirow"><span class="uidot" style="background:var(--tint-5)" aria-hidden="true"></span><span><b>Research built in</b><i>In-flow prompts like "Was that game easy to understand?" turn every session into usability data</i></span></div>
+      </div>
+    </div>
+    <div class="col-5" style="align-self:center">
+      <div class="plate plate--wide"><div class="shotslot" style="--ar:4/3"><image-slot id="csc-blueprint" shape="rect" placeholder="drop the service blueprint and the community kiosk station setup"></image-slot></div></div>
+      <span class="fig">the station, specified as well as the app</span>
+    </div>
+  </div>
+</section>
+
+<div><hr class="bleed-rule"></div>
+
+<section class="wrap band" id="impact" aria-labelledby="imp-h" style="padding-top:var(--s-6)" data-screen-label="Impact">
+  <div class="grid">
+    <div class="col-12 reveal">
+      <div class="sec-head"><span class="kicker">the impact</span></div>
+      <h2 class="t-h2" id="imp-h" style="margin:var(--s-2) 0 0">Tested with older adults in a Macau community setting</h2>
+      <p class="t-body" style="margin:var(--s-3) 0 0;color:var(--ink-2)">It was a public event, so staff were on hand throughout. What we measured was whether people understood their result, not whether they could finish alone.</p>
+      <div class="metrics" style="margin-top:var(--s-5)">
+        <div class="metric"><span class="t-metric">70</span><span class="t-micro ink3">participants<br>aged 40+</span></div>
+        <div class="metric"><span class="t-metric">70/70</span><span class="t-micro ink3">read their result<br>against their age group</span></div>
+        <div class="metric"><span class="t-metric">6 to 8</span><span class="t-micro ink3">minutes per session<br>incl. check and demographics</span></div>
+      </div>
+      <div class="grid" style="margin-top:var(--s-5);row-gap:var(--s-4)">
+        <div class="col-6"><p class="t-micro ink3" style="margin:0 0 6px;letter-spacing:.1em">Participant</p><p class="t-body" style="margin:0;color:var(--ink)">"A quick way to learn about my cognitive health, which I always worry about. Now I know it is compared with people my age, so lower memory does not necessarily mean I am abnormal."</p></div>
+        <div class="col-6"><p class="t-micro ink3" style="margin:0 0 6px;letter-spacing:.1em">Staff</p><p class="t-body" style="margin:0;color:var(--ink)">"Clean, intuitive and handy in event settings. I can run it without IT support."</p></div>
+      </div>
+      <p class="t-micro" style="margin:var(--s-5) 0 0;color:var(--ink-3);letter-spacing:.1em">next</p>
+      <p class="t-body" style="margin:var(--s-2) 0 0;color:var(--ink-2)">Rolling out through district councils and community centres to collect more data, then using it to train the analysis model and set the same-age means.</p>
+      <p class="t-micro" style="margin:var(--s-5) 0 0;color:var(--ink-3);letter-spacing:.1em">what I took from it</p>
+      <p class="t-body" style="margin:var(--s-2) 0 0;color:var(--ink-2)">In an AI product that judges people, the most important design work is deciding what the system is allowed to claim. The rest is layout.</p>
+      <div style="display:flex;gap:var(--s-3);flex-wrap:wrap;margin-top:var(--s-5)">
+        <a class="btn btn--outline" href="CogniSpeak.dc.html">Previous: the CogniSpeak test itself</a>
+        <a class="btn btn--outline" href="Contact.dc.html">Request the live product</a>
+        <a class="btn btn--outline" href="Landing.dc.html#work">Back to the work</a>
+      </div>
+      <p class="t-micro ink3" style="margin:var(--s-5) 0 0">Shown under NDA: partner, centre and institution names are withheld, participant names are blurred and phone numbers replaced.</p>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-inner">
+    <div>
+      <p class="wordmark">wendy · wong</p>
+      <p class="lastship" style="margin-top:var(--s-2)">last shipped: 2026·08·10</p>
+    </div>
+    <div class="socials">
+      <a href="https://www.linkedin.com/in/wendy-wong-512918174/" rel="me noopener" target="_blank">linkedin</a>
+      <a href="https://github.com/wenwong1124-commits" rel="me noopener" target="_blank">github</a>
+      <a href="mailto:wenwong1124@gmail.com">email</a>
+    </div>
+  </div>
+</footer>
+</div>
+</x-dc>
+</body>
+</html>

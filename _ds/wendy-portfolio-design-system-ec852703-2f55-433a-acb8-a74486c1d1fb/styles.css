@@ -1,0 +1,8 @@
+/* The import root. A design built with this system receives this file's
+   transitive closure and nothing else, so every part of the system that
+   must reach a design is imported here. Order matters: tokens define the
+   custom properties the stylesheet consumes, fonts declare the families
+   it names. */
+@import "./tokens/tokens.css";
+@import "./fonts/fonts.css";
+@import "./system.css";

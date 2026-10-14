@@ -1,0 +1,923 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>main .t-body,main .t-small,main .t-h1,main .t-h2,main .t-h3,main .t-display,main .t-hero,main p,main li{max-width:none}</style>
+<link rel="stylesheet" href="_ds/wendy-portfolio-design-system-ec852703-2f55-433a-acb8-a74486c1d1fb/styles.css">
+<style>
+  /* scroll progress on the top bar */
+  .scrollprog{ position:absolute; left:0; bottom:-1px; height:2px; width:100%;
+    transform:scaleX(var(--scrollprog,0)); transform-origin:left center;
+    background:var(--accent-vivid); pointer-events:none;
+    transition:transform 90ms linear }
+  @media (prefers-reduced-motion:reduce){ .scrollprog{ transition:none } }
+
+  /* section labels read larger than the system default */
+  main .t-micro, .t-micro{ font-size:.9rem }
+  main .sec-head .kicker, .sec-head .kicker{ font-size:1.0625rem }
+
+  html, body { margin: 0; background-color: var(--paper);
+    background-image:linear-gradient(var(--grid-line) 1px, transparent 1px),linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
+    background-size: var(--grid-size) var(--grid-size); }
+  .photo-flick{ transform-origin:88% 0%;
+    transform:rotate(-78deg) scale(.55); opacity:0; pointer-events:none;
+    filter:drop-shadow(0 8px 14px rgba(23,24,26,.18));
+    transition:transform 460ms cubic-bezier(.18,1.5,.4,1), opacity 160ms var(--ease) }
+  .brand-hook:hover .photo-flick, .brand-hook:focus-within .photo-flick{
+    transform:rotate(-6deg) scale(1); opacity:1 }
+  .sec-head .kicker::before{ content:"– " }
+  .metrics{ transition:border-color var(--dur-reveal) var(--ease) }
+  .metrics:hover{ border-top-color:var(--accent-vivid) }
+  .metrics .metric{ position:relative;
+    transition:transform var(--dur-reveal) var(--ease), color var(--dur-reveal) var(--ease) }
+  .metrics .metric:hover{ transform:rotate(-1deg) translateY(-3px) }
+  .metrics .metric:hover .t-metric{ color:var(--accent-vivid) }
+  .metrics .metric::after{ content:""; position:absolute; top:2px; right:12%;
+    width:22px; height:22px; background:var(--spark) center/contain no-repeat;
+    opacity:0; transform:scale(.5) rotate(-25deg); pointer-events:none;
+    transition:opacity var(--dur-confirm) var(--ease), transform var(--dur-reveal) var(--ease) }
+  .metrics .metric:hover::after{ opacity:1; transform:scale(1) rotate(0deg) }
+  .plate{ position:relative; margin-top:var(--s-3); padding:var(--s-6) var(--s-5);
+    border-radius:var(--radius-card); background-color:var(--accent-vivid);
+    background-image:linear-gradient(rgba(255,255,255,.4) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,255,255,.4) 1px, transparent 1px);
+    background-size:132px 132px; background-position:center;
+    display:flex; align-items:center; justify-content:center; overflow:visible }
+  .plate::before, .plate::after{ content:""; position:absolute; width:26px; height:26px;
+    background:var(--spark) center/contain no-repeat; filter:brightness(0) invert(1); opacity:.9 }
+  .plate::before{ top:calc(50% - 79px); left:calc(50% - 145px) }
+  .plate::after{ bottom:calc(50% - 79px); right:calc(50% - 145px) }
+  .plate .shot{ width:auto; max-width:100%; border:0; background:#fff;
+    border-radius:var(--radius-card); filter:drop-shadow(0 22px 34px rgba(23,24,26,.45));
+    transform:rotate(-1.4deg) translateY(var(--drift, 0px)); position:relative; z-index:1 }
+  .plate .shot:hover{ transform:rotate(0deg) scale(1.14) translateY(calc(var(--drift, 0px) - 6px));
+    filter:drop-shadow(0 30px 46px rgba(23,24,26,.5)); z-index:4 }
+  .plate--quiet .shot{ border-radius:var(--radius-card); transform:translateY(var(--drift, 0px)) }
+  .plate--quiet .shot:hover{ transform:scale(1.06) translateY(calc(var(--drift, 0px) - 6px)) }
+  .plate--wide{ padding:var(--s-5) var(--s-4) }
+  .plate--wide:has(.scatter){ padding:var(--s-5) 12px }
+  .plate--wide::before{ top:calc(50% - 79px); left:var(--s-3) }
+  .plate--wide::after{ bottom:calc(50% - 79px); right:var(--s-3) }
+  .plate .trio{ display:grid; grid-template-columns:repeat(3,1fr); gap:var(--s-3); width:100% }
+  .plate .trio .shot{ width:100%; transform:translateY(var(--drift, 0px));
+    filter:drop-shadow(0 14px 22px rgba(23,24,26,.34)); border-radius:var(--radius-card) }
+  .plate .trio .shot:hover{ transform:scale(1.1) translateY(calc(var(--drift, 0px) - 6px)); z-index:4 }
+
+  .chart{ display:grid; gap:10px }
+  .chartrow{ display:grid; grid-template-columns:1fr; gap:4px }
+  .chartrow .lab{ display:flex; justify-content:space-between; align-items:baseline; gap:var(--s-2) }
+  .track{ height:16px; border-radius:var(--radius-pill); background:var(--paper-sunk); overflow:hidden }
+  .track > span{ display:block; height:100%; border-radius:var(--radius-pill);
+    background:var(--fill, var(--tint-2)); width:var(--w, 0%);
+    transition:width 720ms cubic-bezier(.2,.7,.2,1) }
+  .cols{ display:grid; grid-template-columns:repeat(3,1fr); gap:var(--s-4); align-items:end }
+  .colgroup{ display:flex; gap:10px; align-items:flex-end; height:150px;
+    border-bottom:1px solid var(--rule-strong); padding-bottom:0 }
+  .colgroup .col{ flex:1; display:flex; flex-direction:column; justify-content:flex-end; height:100%; gap:6px }
+  .colgroup .col > b{ display:block; border-radius:2px 2px 0 0; background:var(--fill, var(--tint-2));
+    height:var(--h, 0%); transition:height 720ms cubic-bezier(.2,.7,.2,1) }
+  .colgroup .col > span{ text-align:center }
+  .legend{ display:flex; flex-wrap:wrap; gap:var(--s-3); align-items:center }
+  .legend i{ width:12px; height:12px; border-radius:2px; display:inline-block; margin-right:6px;
+    background:var(--fill, var(--tint-2)); vertical-align:-1px }
+  .cmp{ display:grid; gap:0 }
+  .cmprow{ display:grid; grid-template-columns:1.1fr 1.6fr 1.6fr; gap:var(--s-4);
+    padding:var(--s-4) 0; border-top:1px solid var(--rule); align-items:start }
+  .cmprow .who{ display:flex; flex-direction:column; gap:6px }
+  .cmprow .swatch{ width:36px; height:6px; border-radius:var(--radius-pill); background:var(--fill, var(--tint-2)) }
+  @media (max-width: 780px){
+    .cmprow{ grid-template-columns:1fr }
+    .cols{ grid-template-columns:1fr }
+  }
+  #log .t-small, #approaches figcaption, #survey .t-small{ font-size:1.0625rem; line-height:1.6 }
+  p.t-body{ line-height:1.65 }
+  section p + p{ margin-top:var(--s-3) }
+  section.band{ padding-block:var(--s-7) }
+  .ovcard p + p{ margin-top:0 }
+  .ovcard{ position:relative; background:var(--paper); border-radius:var(--radius-card);
+    padding:var(--s-6) var(--s-5); box-shadow:0 18px 40px -22px rgba(23,24,26,.4);
+    transition:transform var(--dur-enter) var(--ease), box-shadow var(--dur-enter) var(--ease) }
+  .ovcard:hover{ transform:translateY(-6px); box-shadow:0 26px 50px -24px rgba(23,24,26,.5) }
+  .ovcard::before{ content:""; position:absolute; top:-9px; left:50%; width:86px; height:18px;
+    transform:translateX(-50%) rotate(-1.5deg); background:var(--tape, var(--tint-2)) }
+  .ovlabel{ display:block; text-align:center; font-family:var(--hand); font-size:1.25rem;
+    color:var(--accent); margin-bottom:var(--s-3) }
+  .ovcard p{ margin:0; text-align:center }
+  .ovcard em{ font-style:normal; color:var(--accent-vivid); font-weight:500 }
+  .fig{ display:block; margin-top:var(--s-2); text-align:center;
+    font-family:var(--hand); font-size:1.0625rem; color:var(--ink-3) }
+  .quoteplate{ padding:var(--s-6) var(--s-5); border-radius:var(--radius-card);
+    background-color:var(--accent-vivid);
+    background-image:linear-gradient(rgba(255,255,255,.4) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,255,255,.4) 1px, transparent 1px);
+    background-size:132px 132px; background-position:center }
+  .quotecard{ background:var(--paper-sunk); border-radius:var(--radius-card);
+    padding:var(--s-5); box-shadow:0 22px 44px -18px rgba(23,24,26,.45) }
+  .shot{ display:block; width:100%; height:auto; border-radius:var(--radius-card); background:#fff;
+    transform:translateY(var(--drift, 0px));
+    transition:transform 420ms cubic-bezier(.2,.7,.2,1) }
+  figure, .shotwrap{ position:relative }
+  .shot:hover{ transform:translateY(calc(var(--drift, 0px) - 6px)) }
+  .shot--raw{ border:1px solid var(--rule) }
+
+  #readbar{ position:fixed; inset:0 0 auto 0; height:2px; z-index:60;
+    background:var(--accent-vivid); transform:scaleX(0); transform-origin:0 50%;
+    will-change:transform }
+
+  .sec-head .kicker{ display:inline-block; overflow:hidden;
+    clip-path:inset(0 100% 0 0); transition:clip-path 520ms cubic-bezier(.2,.7,.2,1) }
+  .sec-head .kicker[data-in="1"]{ clip-path:inset(0 0 0 0) }
+
+  h1.t-display[data-wait], h2.t-h2[data-wait], h3.t-h3[data-wait]{
+    opacity:0; transform:translateY(14px) }
+  h1.t-display, h2.t-h2, h3.t-h3{
+    transition:opacity 520ms var(--ease), transform 620ms cubic-bezier(.2,.7,.2,1) }
+  @media (prefers-reduced-motion: reduce){
+    h1.t-display, h2.t-h2, h3.t-h3{ opacity:1; transform:none; transition:none }
+  }
+
+  .chip{ transition:transform var(--dur-reveal) var(--ease), border-color var(--dur-reveal) var(--ease), color var(--dur-reveal) var(--ease) }
+  .chip:hover{ transform:translateY(-2px); border-color:var(--accent); color:var(--accent) }
+  .btn{ transition:transform var(--dur-reveal) var(--ease) }
+  .btn:hover{ transform:translateY(-2px) }
+  @media (prefers-reduced-motion: reduce){
+    .shot, .sec-head .kicker, .chip, .btn{ transition:none }
+  }
+  .shot + .spark, .shotwrap > .spark{ position:absolute; top:-18px; right:-14px;
+    width:26px; height:26px; background:var(--spark) center/contain no-repeat;
+    opacity:0; transform:scale(.5) rotate(-25deg); pointer-events:none; z-index:3;
+    transition:opacity var(--dur-confirm) var(--ease), transform var(--dur-reveal) var(--ease) }
+  .shot:hover + .spark, .shotwrap:hover > .spark{ opacity:1; transform:scale(1) rotate(0deg) }
+
+  .splitrow{ display:grid; grid-template-columns:1fr auto 1fr; gap:var(--s-3);
+    align-items:center; padding:var(--s-3) 0; border-top:1px solid var(--rule) }
+  .splitrow .axis{ font-family:var(--hand); color:var(--accent); font-size:1.125rem;
+    white-space:nowrap; text-align:center }
+  .splitrow .end{ color:var(--ink-2) }
+  .splitrow .end--right{ text-align:right }
+
+  .aicard{ border-top:2px solid var(--ink); padding-top:var(--s-3); height:100% }
+  .aicard .tool{ display:inline-block; font-family:var(--hand); font-size:1.125rem;
+    color:var(--accent); margin-bottom:6px }
+  .handrule{ border:0; border-top:1px solid var(--rule); margin:0 }
+  .feat{ display:block; height:100%; text-decoration:none; color:inherit;
+    border-top:2px solid var(--ink); padding-top:var(--s-3);
+    transition:transform var(--dur-enter) var(--ease), border-top-color var(--dur-reveal) var(--ease) }
+  .feat:hover{ transform:translateY(-4px); border-top-color:var(--accent-vivid) }
+  .featnum{ font-family:var(--hand); font-size:1.375rem; color:var(--accent) }
+  .feat:hover .featnum{ color:var(--accent-vivid) }
+  a.plate.crop{ padding:var(--s-4) }
+  .cropbox{ display:block; width:100%; aspect-ratio:var(--ar, 4/3); overflow:hidden;
+    border-radius:var(--radius-card); background:#fff; position:relative; z-index:1 }
+  .cropbox img{ display:block; width:100%; height:100%; background:#fff;
+    object-fit:cover; object-position:50% var(--y, 50%);
+    transition:transform 420ms cubic-bezier(.2,.7,.2,1) }
+  a.plate.crop:hover .cropbox img{ transform:scale(1.06) }
+  #lightbox{ position:fixed; inset:0; z-index:200; display:flex; align-items:center;
+    justify-content:center; padding:var(--s-5); background:rgba(23,24,26,.88);
+    opacity:0; transition:opacity 200ms var(--ease) }
+  #lightbox[data-in="1"]{ opacity:1 }
+  #lightbox .lb-fig{ margin:0; display:flex; flex-direction:column; align-items:center;
+    gap:var(--s-3); max-height:100%; transform:scale(.97);
+    transition:transform 260ms cubic-bezier(.2,.7,.2,1) }
+  #lightbox[data-in="1"] .lb-fig{ transform:scale(1) }
+  #lightbox img, #lightbox video{ display:block; max-width:min(92vw, 1100px); max-height:82vh;
+    width:auto; height:auto; background:#fafafa; border-radius:var(--radius-card) }
+  #lightbox [hidden]{ display:none }
+  #lightbox .lb-cap{ font-family:var(--hand); font-size:1.0625rem; color:rgba(255,255,255,.8) }
+  #lightbox .lb-close{ position:absolute; top:var(--s-4); right:var(--s-4);
+    font-family:var(--sans); font-size:14px; letter-spacing:.06em; color:#fff;
+    background:none; border:1px solid rgba(255,255,255,.45); border-radius:var(--radius-pill);
+    padding:8px 14px; cursor:pointer; transition:border-color var(--dur-reveal) var(--ease) }
+  #lightbox .lb-close:hover{ border-color:#fff }
+  a.plate.zoom{ cursor:zoom-in }
+  .vidbox{ display:flex; align-items:center; justify-content:center; width:100%;
+    aspect-ratio:var(--ar, 4/3); border-radius:var(--radius-card); background:#fafafa;
+    position:relative; z-index:1; overflow:hidden; cursor:zoom-in }
+  .vidinner{ display:block; position:relative; width:100%; height:auto;
+    max-height:100%; aspect-ratio:var(--ar, 4/3) }
+  .vidinner{ overflow:hidden }
+  /* the clip's bottom strip carries the recorder badge and dead space, so it is cropped away */
+  .vidbox video{ position:absolute; top:0; left:0; width:100%; height:113.64%;
+    object-fit:cover; object-position:center top; background:#fafafa; display:block }
+  .uicard{ width:100%; background:#fff; border-radius:var(--radius-card);
+    padding:var(--s-5) var(--s-4); position:relative; z-index:1;
+    transition:transform var(--dur-enter) var(--ease) }
+
+  .scatter{ display:flex; flex-wrap:wrap; gap:10px; align-items:center;
+    justify-content:center; width:100% }
+  .plate .uicard--sm{ width:auto; flex:0 0 var(--w, 185px); max-width:var(--w, 185px);
+    padding:14px; transform:rotate(var(--rot, 0deg));
+    box-shadow:0 12px 26px -14px rgba(23,24,26,.45) }
+  .plate .uicard--sm:hover{ transform:rotate(0deg) translateY(-4px); z-index:3 }
+  .plate .uicard--sm .uilabel{ margin-bottom:6px }
+  .uiline{ margin:0; font-size:12.5px; line-height:1.45; color:var(--ink-2) }
+  .uiline b{ font-weight:500; color:var(--ink) }
+  .uilabel{ margin:0 0 var(--s-3); font-size:12px; letter-spacing:.1em;
+    text-transform:uppercase; color:var(--ink-3) }
+  .dial{ width:138px; height:138px; margin:0 auto; border-radius:50%;
+    background:conic-gradient(var(--accent-vivid) calc(var(--pct) * 1%), var(--rule) 0);
+    display:flex; align-items:center; justify-content:center }
+  .dialface{ width:108px; height:108px; border-radius:50%; background:#fff;
+    display:flex; flex-direction:column; align-items:center; justify-content:center; gap:2px }
+  .dialnum{ font-size:30px; line-height:1; color:var(--accent-vivid) }
+  .dialnum small{ font-size:16px }
+  .dialsub{ font-size:11px; line-height:1.3; color:var(--ink-3); text-align:center }
+  .uichip{ display:inline-block; margin-top:var(--s-3); padding:5px 12px;
+    border-radius:var(--radius-pill); background:var(--paper-sunk);
+    font-size:12px; color:var(--ink) }
+  .uinote{ margin:var(--s-3) 0 0; font-size:11px; color:var(--ink-3) }
+  .uirow{ display:grid; grid-template-columns:auto 1fr auto; align-items:center;
+    gap:12px; padding:12px 0; border-top:1px solid var(--rule) }
+  .uirow[data-lead="1"]{ border-top:0 }
+  .uirow b{ display:block; font-weight:500; font-size:14px; color:var(--ink) }
+  .uirow i{ display:block; font-style:normal; font-size:11px; color:var(--ink-3); margin-top:2px }
+  .uidot{ width:26px; height:26px; border-radius:8px; background:var(--paper-sunk) }
+  .uidelta{ font-size:14px; color:var(--accent-vivid) }
+  .uidelta[data-down="1"]{ color:var(--ink) }
+  .uibig{ margin:0 0 var(--s-3); font-size:24px; line-height:1; color:var(--ink) }
+  .uibig em{ font-style:normal; color:var(--accent-vivid) }
+  .uibar{ height:8px; border-radius:var(--radius-pill); background:var(--paper-sunk);
+    overflow:hidden; margin-bottom:var(--s-3) }
+  .uibar > span{ display:block; height:100%; width:64%; border-radius:var(--radius-pill);
+    background:var(--accent-vivid) }
+  .device{ display:block; position:relative; width:min(100%,320px); margin:0 auto;
+    padding:12px; border-radius:26px; background:var(--ink); z-index:1 }
+  .device-bar{ position:absolute; top:5px; left:50%; transform:translateX(-50%);
+    width:64px; height:4px; border-radius:var(--radius-pill); background:rgba(255,255,255,.35) }
+  .device .shot{ width:100%; border-radius:16px; background:#fff }
+  a.plate.zoom:hover .device .shot{ transform:none }
+  .heroshot{ position:relative }
+  .keys{ position:absolute; inset:0; pointer-events:none; z-index:4 }
+  .key{ position:absolute; left:var(--x); top:var(--y);
+    font-family:var(--sans); font-size:12px; letter-spacing:.02em; color:var(--ink);
+    background:var(--paper); border-radius:var(--radius-pill); padding:6px 12px;
+    white-space:nowrap; opacity:0;
+    transform:translateY(10px) scale(.9) rotate(var(--rot));
+    transition:opacity var(--dur-reveal) var(--ease) var(--d),
+      transform var(--dur-enter) cubic-bezier(.18,1.4,.4,1) var(--d) }
+  .heroshot:hover .key, .heroshot:focus-within .key{ opacity:1;
+    transform:translateY(0) scale(1) rotate(var(--rot)) }
+  .heroshot .key:nth-child(2n){ background:var(--tint-2) }
+  .heroshot .key:nth-child(3n){ background:var(--tint-4) }
+  @media (prefers-reduced-motion: reduce){ .key{ transition:none } }
+
+  .shot--zoom{ width:min(100%,340px); margin:0 auto; border-radius:16px; background:#fff;
+    display:block; transform-origin:center;
+    transition:transform 320ms cubic-bezier(.2,.7,.2,1), box-shadow 320ms var(--ease) }
+  a.plate.zoom{ overflow:visible }
+  a.plate.zoom:hover .shot--zoom{ transform:scale(1.5); z-index:20; position:relative;
+    box-shadow:0 30px 60px -20px rgba(23,24,26,.55) }
+  @media (prefers-reduced-motion: reduce){ .shot--zoom{ transition:none } }
+  .bigshot{ width:100% !important; max-width:none !important }
+  a.plate.zoom{ display:block; text-decoration:none; padding:var(--s-5) var(--s-4) }
+  a.plate.zoom::before{ top:var(--s-3); left:var(--s-3) }
+  a.plate.zoom::after{ bottom:var(--s-3); right:var(--s-3) }
+  .zoomhint{ position:absolute; right:var(--s-4); bottom:var(--s-4); color:#fff;
+    opacity:0; transition:opacity var(--dur-reveal) var(--ease); letter-spacing:.08em; z-index:5 }
+  a.plate.zoom:hover .zoomhint{ opacity:1 }
+  a.plate.zoom:hover .shot{ transform:scale(1.02) }
+  /* hover life on cards, rows and charts */
+  .aicard{ transition:transform var(--dur-enter) var(--ease), border-top-color var(--dur-reveal) var(--ease) }
+  .aicard:hover{ transform:translateY(-4px); border-top-color:var(--accent-vivid) }
+  .cmprow{ transition:background-color var(--dur-reveal) var(--ease) }
+  .cmprow:hover{ background-color:var(--paper-sunk) }
+  .cmprow .swatch{ transition:width var(--dur-reveal) var(--ease) }
+  .cmprow:hover .swatch{ width:56px }
+  .chartrow{ transition:transform var(--dur-reveal) var(--ease) }
+  .chartrow:hover{ transform:translateX(4px) }
+  .chartrow:hover .track > span{ filter:saturate(1.25) }
+  .colgroup .col{ transition:transform var(--dur-reveal) var(--ease) }
+  .colgroup .col:hover{ transform:translateY(-4px) }
+  .colgroup .col > b{ transition:height 720ms cubic-bezier(.2,.7,.2,1), filter var(--dur-reveal) var(--ease) }
+  .colgroup .col:hover > b{ filter:saturate(1.25) }
+  .splitrow{ transition:border-top-color var(--dur-reveal) var(--ease) }
+  .splitrow:hover{ border-top-color:var(--accent) }
+  .splitrow .axis{ transition:transform var(--dur-reveal) var(--ease) }
+  .splitrow:hover .axis{ transform:scale(1.2) }
+  .ucl{ display:inline-flex; align-items:center; justify-content:center; flex:none;
+    width:34px; height:34px; border-radius:8px; background:var(--ink); color:var(--paper);
+    font-size:12px; font-weight:600; letter-spacing:.06em; line-height:1 }
+  @media (prefers-reduced-motion: reduce){
+    .aicard, .cmprow, .chartrow, .colgroup .col, .splitrow .axis{ transition:none }
+    .track > span, .colgroup .col > b{ transition:none }
+  }
+  #lightbox{ position:fixed; inset:0; z-index:200; display:flex; align-items:center;
+    justify-content:center; padding:var(--s-5); background:rgba(23,24,26,.88);
+    opacity:0; transition:opacity 200ms var(--ease) }
+  #lightbox[data-in="1"]{ opacity:1 }
+  #lightbox .lb-fig{ margin:0; display:flex; flex-direction:column; align-items:center;
+    gap:var(--s-3); max-height:100%; transform:scale(.97);
+    transition:transform 260ms cubic-bezier(.2,.7,.2,1) }
+  #lightbox[data-in="1"] .lb-fig{ transform:scale(1) }
+  #lightbox img, #lightbox video{ display:block; max-width:min(92vw, 1100px); max-height:82vh;
+    width:auto; height:auto; background:#fafafa; border-radius:var(--radius-card) }
+  #lightbox [hidden]{ display:none }
+  #lightbox .lb-cap{ font-family:var(--hand); font-size:1.0625rem; color:rgba(255,255,255,.8) }
+  #lightbox .lb-close{ position:absolute; top:var(--s-4); right:var(--s-4);
+    font-family:var(--sans); font-size:14px; letter-spacing:.06em; color:#fff;
+    background:none; border:1px solid rgba(255,255,255,.45); border-radius:var(--radius-pill);
+    padding:8px 14px; cursor:pointer; transition:border-color var(--dur-reveal) var(--ease) }
+  #lightbox .lb-close:hover{ border-color:#fff }
+  a.plate.zoom{ cursor:zoom-in }
+  .vidbox{ display:flex; align-items:center; justify-content:center; width:100%;
+    aspect-ratio:var(--ar, 4/3); border-radius:var(--radius-card); background:#fafafa;
+    position:relative; z-index:1; overflow:hidden; cursor:zoom-in }
+  .vidinner{ display:block; position:relative; width:100%; height:auto;
+    max-height:100%; aspect-ratio:var(--ar, 4/3) }
+  .vidinner{ overflow:hidden }
+  /* the clip's bottom strip carries the recorder badge and dead space, so it is cropped away */
+  .vidbox video{ position:absolute; top:0; left:0; width:100%; height:113.64%;
+    object-fit:cover; object-position:center top; background:#fafafa; display:block }
+  .uicard{ width:100%; background:#fff; border-radius:var(--radius-card);
+    padding:var(--s-5) var(--s-4); position:relative; z-index:1;
+    transition:transform var(--dur-enter) var(--ease) }
+
+  .scatter{ display:flex; flex-wrap:wrap; gap:10px; align-items:center;
+    justify-content:center; width:100% }
+  .plate .uicard--sm{ width:auto; flex:0 0 var(--w, 185px); max-width:var(--w, 185px);
+    padding:14px; transform:rotate(var(--rot, 0deg));
+    box-shadow:0 12px 26px -14px rgba(23,24,26,.45) }
+  .plate .uicard--sm:hover{ transform:rotate(0deg) translateY(-4px); z-index:3 }
+  .plate .uicard--sm .uilabel{ margin-bottom:6px }
+  .uiline{ margin:0; font-size:12.5px; line-height:1.45; color:var(--ink-2) }
+  .uiline b{ font-weight:500; color:var(--ink) }
+  .uilabel{ margin:0 0 var(--s-3); font-size:12px; letter-spacing:.1em;
+    text-transform:uppercase; color:var(--ink-3) }
+  .dial{ width:138px; height:138px; margin:0 auto; border-radius:50%;
+    background:conic-gradient(var(--accent-vivid) calc(var(--pct) * 1%), var(--rule) 0);
+    display:flex; align-items:center; justify-content:center }
+  .dialface{ width:108px; height:108px; border-radius:50%; background:#fff;
+    display:flex; flex-direction:column; align-items:center; justify-content:center; gap:2px }
+  .dialnum{ font-size:30px; line-height:1; color:var(--accent-vivid) }
+  .dialnum small{ font-size:16px }
+  .dialsub{ font-size:11px; line-height:1.3; color:var(--ink-3); text-align:center }
+  .uichip{ display:inline-block; margin-top:var(--s-3); padding:5px 12px;
+    border-radius:var(--radius-pill); background:var(--paper-sunk);
+    font-size:12px; color:var(--ink) }
+  .uinote{ margin:var(--s-3) 0 0; font-size:11px; color:var(--ink-3) }
+  .uirow{ display:grid; grid-template-columns:auto 1fr auto; align-items:center;
+    gap:12px; padding:12px 0; border-top:1px solid var(--rule) }
+  .uirow[data-lead="1"]{ border-top:0 }
+  .uirow b{ display:block; font-weight:500; font-size:14px; color:var(--ink) }
+  .uirow i{ display:block; font-style:normal; font-size:11px; color:var(--ink-3); margin-top:2px }
+  .uidot{ width:26px; height:26px; border-radius:8px; background:var(--paper-sunk) }
+  .uidelta{ font-size:14px; color:var(--accent-vivid) }
+  .uidelta[data-down="1"]{ color:var(--ink) }
+  .uibig{ margin:0 0 var(--s-3); font-size:24px; line-height:1; color:var(--ink) }
+  .uibig em{ font-style:normal; color:var(--accent-vivid) }
+  .uibar{ height:8px; border-radius:var(--radius-pill); background:var(--paper-sunk);
+    overflow:hidden; margin-bottom:var(--s-3) }
+  .uibar > span{ display:block; height:100%; width:64%; border-radius:var(--radius-pill);
+    background:var(--accent-vivid) }
+  .device{ display:block; position:relative; width:min(100%,320px); margin:0 auto;
+    padding:12px; border-radius:26px; background:var(--ink); z-index:1 }
+  .device-bar{ position:absolute; top:5px; left:50%; transform:translateX(-50%);
+    width:64px; height:4px; border-radius:var(--radius-pill); background:rgba(255,255,255,.35) }
+  .device .shot{ width:100%; border-radius:16px; background:#fff }
+  a.plate.zoom:hover .device .shot{ transform:none }
+  .bigshot{ width:100% !important; max-width:none !important }
+
+  section.band{ position:relative }
+  .stik{ position:absolute; width:var(--w,88px); height:auto; pointer-events:none;
+    transform:rotate(var(--rot,-7deg)); z-index:3;
+    filter:drop-shadow(0 10px 18px rgba(23,24,26,.16)) }
+  @media (max-width:900px){ .stik{ display:none } }
+
+  /* synchronised type sizes across every page: no body copy under 16px */
+  main .t-body, main p.t-body, main .ovcard p.t-body{ font-size:1.0625rem; line-height:1.65 }
+  main .t-small, main li.t-small, #log .t-small, #survey .t-small,
+  #approaches figcaption{ font-size:1rem; line-height:1.6 }
+  main .t-micro, main .fig, main .uirow i{ font-size:1rem }
+  main .uirow b{ font-size:1.0625rem }
+  main .sec-head .kicker{ font-size:1.0625rem }
+  main .metrics .metric .t-micro{ font-size:.9375rem; letter-spacing:.06em }
+  main .chip, main .tag{ font-size:.9375rem }
+</style>
+<script src="image-slot.js"></script>
+<script src="assets/boot-charts.js"></script>
+<script src="assets/boot-lightbox.js"></script>
+<script src="assets/boot-video.js"></script>
+<script src="assets/boot-about.js"></script>
+<script src="assets/boot-onskin.js"></script>
+<script src="assets/cursor.js"></script>
+<script>
+(function(){
+  var raf=0;
+  function set(){
+    raf=0;
+    var d=document.documentElement;
+    var max=(d.scrollHeight-window.innerHeight)||1;
+    var p=Math.min(1,Math.max(0,window.scrollY/max));
+    d.style.setProperty('--scrollprog',p.toFixed(4));
+  }
+  function onScroll(){ if(!raf) raf=requestAnimationFrame(set); }
+  addEventListener('scroll',onScroll,{passive:true});
+  addEventListener('resize',onScroll);
+  set();
+})();
+</script>
+</helmet>
+<div style="min-height:100vh;font-family:var(--sans);color:var(--ink);background:transparent">
+<a class="sr-only" href="#problem">Skip to the case study</a>
+
+<header class="topbar" id="topbar" data-stuck="0">
+  <span class="scrollprog" aria-hidden="true"></span>
+  <div class="topbar-inner">
+    <span class="brand-hook" style="position:relative;display:inline-block">
+      <a class="brand wordmark" href="Landing.dc.html" style="font-size:22px;line-height:1;letter-spacing:.01em">wendy · wong</a>
+      <span class="photo-flick" aria-hidden="true" style="position:absolute;top:calc(100% + 4px);left:2px;width:185px">
+        <img src="assets/photo-frame.svg" alt="" style="display:block;width:100%;height:auto">
+        <img src="assets/wendy-photo.png" alt="" style="position:absolute;left:18.6%;top:18.9%;width:65.7%;height:63.5%;object-fit:cover">
+      </span>
+    </span>
+    <nav class="nav" aria-label="Primary">
+      <ul>
+        <li><a href="Landing.dc.html#work" aria-current="page"><span class="n">/01</span> work</a></li>
+        <li><a href="About.dc.html"><span class="n">/02</span> about</a></li>
+        <li><a href="assets/Wendy_Wong_CV_2026.pdf" target="_blank" rel="noopener"><span class="n">/03</span> resume</a></li>
+        <li><a href="Contact.dc.html"><span class="n">/04</span> contact</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main>
+
+<section class="wrap band" id="problem" style="padding-top:var(--s-7)" aria-labelledby="port-h" data-screen-label="Hero">
+  <div class="grid" style="align-items:stretch">
+    <div class="col-7 reveal">
+      <span class="kicker t-micro" style="display:flex;align-items:center;gap:10px;color:var(--ink-3);letter-spacing:.1em">
+        <img src="assets/logo-cpii.png" alt="CPII" style="width:34px;height:34px;border-radius:8px;flex:none;object-fit:contain;background:var(--paper-sunk)">
+        CPII · AI CogniSpeak clinician portal · 2025 to now · researcher and designer for the portal
+      </span>
+      <h1 class="t-display" id="port-h" style="margin:var(--s-3) 0 0;font-size:56px">
+        Screening results nobody could <span class="mk-under">triage</span>
+      </h1>
+      <p class="t-body" style="margin:var(--s-4) 0 0;color:var(--ink-2)">
+        A screening record only has value if someone decides what to do with it, and staff were working through results in the order they arrived. Three stakeholders handed me three layouts. I reframed the brief from what should the dashboard show to what does a follow up decision require, then let five clinicians and coordinators sort the answer themselves.
+      </p>
+      <div style="display:flex;align-items:center;gap:var(--s-3);flex-wrap:wrap;margin-top:var(--s-5)">
+        <span class="stamp stamp--shipped">shipped</span>
+        <span class="tag">UX research and testing</span>
+        <a class="btn btn--outline" href="CogniSpeakScaffolding.dc.html">The scaffolding study <span aria-hidden="true">→</span></a>
+      </div>
+    </div>
+
+    <div class="col-5 reveal" style="display:flex">
+      <div class="shotwrap heroshot" style="flex:1;min-height:100%;overflow:hidden;border-radius:var(--radius-card);position:relative">
+        <img class="shot" src="assets/research/p19-2.png" alt="The portal prototype, dashboard and results screens taken to clinicians" style="position:absolute;top:0;left:0;width:100%;height:auto;border-radius:var(--radius-card)">
+        <span class="keys" aria-hidden="true">
+          <span class="key" style="--x:6%;--y:3%;--rot:-5deg;--d:0ms">decision interviews</span>
+          <span class="key" style="--x:52%;--y:12%;--rot:4deg;--d:90ms">card sorting</span>
+          <span class="key" style="--x:5%;--y:76%;--rot:3deg;--d:180ms">cross participant comparison</span>
+          <span class="key" style="--x:46%;--y:85%;--rot:-4deg;--d:270ms">information architecture</span>
+          <span class="key" style="--x:7%;--y:93%;--rot:6deg;--d:360ms">structure walkthrough</span>
+        </span>
+        <span class="spark" aria-hidden="true"></span>
+      </div>
+    </div>
+  </div>
+
+  <div class="grid reveal-stagger" style="margin-top:var(--s-6);row-gap:var(--s-5);align-items:stretch">
+    <div class="col-4">
+      <div class="ovcard" style="--tape:var(--tint-2);height:100%">
+        <span class="ovlabel">problem</span>
+        <p class="t-body" style="color:var(--ink-2)">Follow up rate is what partner centres are actually buying. Unread results turn a screening product into <em>a data collection exercise</em>, and three stakeholders wanted three different screens.</p>
+      </div>
+    </div>
+    <div class="col-4">
+      <div class="ovcard" style="--tape:var(--tint-5);height:100%">
+        <span class="ovlabel">what I did</span>
+        <p class="t-body" style="color:var(--ink-2)">Interviewed five clinicians and frontline staff backwards through a real follow up, then had them <em>sort and rank the information items</em> themselves. The disagreements set the roles.</p>
+      </div>
+    </div>
+    <div class="col-4">
+      <div class="ovcard" style="--tape:var(--tint-3);height:100%">
+        <span class="ovlabel">result</span>
+        <p class="t-h3" style="color:var(--accent-vivid);margin:0">4 pages</p>
+        <p class="t-body" style="color:var(--ink-2);margin:0 0 var(--s-3)">agreed structure, every feature traceable to a card</p>
+        <p class="t-h3" style="color:var(--accent-vivid);margin:0">2 roles</p>
+        <p class="t-body" style="color:var(--ink-2);margin:0 0 var(--s-3)">one platform, navigation composed by role</p>
+        <p class="t-h3" style="color:var(--accent-vivid);margin:0">4 weeks</p>
+        <p class="t-body" style="color:var(--ink-2);margin:0">from conflicting requests to a signed off structure</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="grid reveal" style="margin-top:var(--s-6);row-gap:var(--s-4)">
+    <div class="col-8">
+      <p class="t-micro ink3" style="margin:0 0 6px;letter-spacing:.1em">Role</p>
+      <p class="t-body" style="margin:0;color:var(--ink-2)">Researcher and designer for the portal, from intake to information architecture. I ran every interview and sort, compared the sorts across roles, and took the draft structure back to the same five people before it was built.</p>
+    </div>
+    <div class="col-4">
+      <p class="t-micro ink3" style="margin:0 0 6px;letter-spacing:.1em">Participants</p>
+      <p class="t-body" style="margin:0;color:var(--ink-2)">Five clinicians and frontline social service staff who run screening in partner centres.</p>
+    </div>
+  </div>
+
+  <div class="metrics reveal" style="margin-top:var(--s-6)">
+    <div class="metric">
+      <span class="t-metric">5</span>
+      <span class="t-micro ink3">clinicians and frontline staff<br>interviewed, sorted and walked through</span>
+    </div>
+    <div class="metric">
+      <span class="t-metric">2</span>
+      <span class="t-micro ink3">card sorting passes<br>feature importance, then grouping</span>
+    </div>
+    <div class="metric">
+      <span class="t-metric">4</span>
+      <span class="t-micro ink3">weeks<br>intake to agreed structure</span>
+    </div>
+  </div>
+</section>
+
+<div><hr class="bleed-rule"></div>
+
+<section class="wrap band" id="brief" aria-labelledby="brief-h" style="padding-top:var(--s-6)" data-screen-label="The problem">
+  <div class="sec-head reveal"><span class="kicker">the problem</span></div>
+  <div class="grid reveal" style="margin-top:var(--s-2);row-gap:var(--s-3);align-items:start">
+    <h2 class="t-h2 col-6" id="brief-h" style="margin:0">Three stakeholders, three layouts, no agreed decision underneath them</h2>
+    <p class="t-body col-6" style="margin:0;color:var(--ink-2)">
+      Asking people what the dashboard should show produces a wish list. Asking what a follow up decision requires produces a structure, because it is a question they can actually answer.
+    </p>
+  </div>
+
+  <div class="grid reveal-stagger" style="margin-top:var(--s-5);row-gap:var(--s-4);align-items:stretch">
+    <div class="col-4">
+      <div style="border-top:2px solid var(--rule-strong);padding-top:var(--s-3);height:100%">
+        <p class="t-micro" style="margin:0;color:var(--accent);letter-spacing:.1em">request 01</p>
+        <p class="t-body" style="margin:var(--s-2) 0 0;color:var(--ink)">A district map view</p>
+        <p class="t-small" style="margin:var(--s-2) 0 0;color:var(--ink-3)">Impressive in a demo. Nobody in the sessions used geography to decide who to call.</p>
+      </div>
+    </div>
+    <div class="col-4">
+      <div style="border-top:2px solid var(--rule-strong);padding-top:var(--s-3);height:100%">
+        <p class="t-micro" style="margin:0;color:var(--accent);letter-spacing:.1em">request 02</p>
+        <p class="t-body" style="margin:var(--s-2) 0 0;color:var(--ink)">Everything on one screen</p>
+        <p class="t-small" style="margin:var(--s-2) 0 0;color:var(--ink-3)">Coordinators asked for clarity first. One screen with everything on it is the opposite of triage.</p>
+      </div>
+    </div>
+    <div class="col-4">
+      <div style="border-top:2px solid var(--rule-strong);padding-top:var(--s-3);height:100%">
+        <p class="t-micro" style="margin:0;color:var(--accent);letter-spacing:.1em">request 03</p>
+        <p class="t-body" style="margin:var(--s-2) 0 0;color:var(--ink)">Raw scores and audio</p>
+        <p class="t-small" style="margin:var(--s-2) 0 0;color:var(--ink-3)">Load-bearing for clinicians, unusable for the person running the queue. It needed a level, not a page.</p>
+      </div>
+    </div>
+  </div>
+
+  <p class="t-h3 reveal" style="margin:var(--s-5) 0 0;max-width:none;color:var(--ink)">
+    Scope decision: reframe the brief from what should the dashboard show to what does a follow up
+    decision require.
+  </p>
+</section>
+
+<div><hr class="bleed-rule"></div>
+
+<section class="wrap band" id="design" aria-labelledby="rd-h" style="padding-top:var(--s-6)" data-screen-label="Research design">
+  <div class="sec-head reveal"><span class="kicker">research design</span></div>
+  <div class="grid reveal" style="margin-top:var(--s-2);row-gap:var(--s-3);align-items:start">
+    <h2 class="t-h2 col-6" id="rd-h" style="margin:0">Decision interviews, then card sorting</h2>
+    <p class="t-body col-6" style="margin:0;color:var(--ink-2)">
+      Two methods that answer different halves of the same question: what makes someone act, and where that information belongs.
+    </p>
+  </div>
+
+  <div class="cmp reveal-stagger" style="margin-top:var(--s-5)">
+      <div class="cmprow">
+        <div class="who" style="--fill:var(--tint-1)">
+          <span class="swatch"></span>
+          <p class="t-h3" style="margin:0">Semi-structured interviews</p>
+          <p class="t-micro ink3" style="margin:0">five clinicians and frontline staff</p>
+        </div>
+        <p class="t-small" style="margin:0;color:var(--ink-2)"><span class="t-micro ink3" style="display:block;letter-spacing:.1em;margin-bottom:4px">why this method</span>People describe features badly and decisions well.</p>
+        <p class="t-small" style="margin:0;color:var(--ink-2)"><span class="t-micro ink3" style="display:block;letter-spacing:.1em;margin-bottom:4px">how I ran it</span>Walked backwards through a recent follow up: who they contacted, what made them act, what they had to look up elsewhere.</p>
+      </div>
+      <div class="cmprow">
+        <div class="who" style="--fill:var(--tint-2)">
+          <span class="swatch"></span>
+          <p class="t-h3" style="margin:0">Card sorting</p>
+          <p class="t-micro ink3" style="margin:0">the information items</p>
+        </div>
+        <p class="t-small" style="margin:0;color:var(--ink-2)"><span class="t-micro ink3" style="display:block;letter-spacing:.1em;margin-bottom:4px">why this method</span>Participants group and rank items themselves, so the structure is their mental model rather than my layout instinct.</p>
+        <p class="t-small" style="margin:0;color:var(--ink-2)"><span class="t-micro ink3" style="display:block;letter-spacing:.1em;margin-bottom:4px">how I ran it</span>One card per item. Group them, name the groups, then rank what they need first on a Monday morning.</p>
+      </div>
+      <div class="cmprow">
+        <div class="who" style="--fill:var(--tint-3)">
+          <span class="swatch"></span>
+          <p class="t-h3" style="margin:0">Cross participant comparison</p>
+          <p class="t-micro ink3" style="margin:0">sorts read against each other</p>
+        </div>
+        <p class="t-small" style="margin:0;color:var(--ink-2)"><span class="t-micro ink3" style="display:block;letter-spacing:.1em;margin-bottom:4px">why this method</span>Disagreement becomes specific: you can see which card two roles place differently.</p>
+        <p class="t-small" style="margin:0;color:var(--ink-2)"><span class="t-micro ink3" style="display:block;letter-spacing:.1em;margin-bottom:4px">how I ran it</span>Compared groupings by role, clinicians against frontline triage staff, and set the roles from the difference.</p>
+      </div>
+      <div class="cmprow">
+        <div class="who" style="--fill:var(--tint-4)">
+          <span class="swatch"></span>
+          <p class="t-h3" style="margin:0">Walkthrough of the draft structure</p>
+          <p class="t-micro ink3" style="margin:0">same five participants</p>
+        </div>
+        <p class="t-small" style="margin:0;color:var(--ink-2)"><span class="t-micro ink3" style="display:block;letter-spacing:.1em;margin-bottom:4px">why this method</span>To check the proposed order against a real caseload before anything was built.</p>
+        <p class="t-small" style="margin:0;color:var(--ink-2)"><span class="t-micro ink3" style="display:block;letter-spacing:.1em;margin-bottom:4px">how I ran it</span>Their own follow up scenarios against the draft navigation, then adjusted the defaults.</p>
+      </div>
+  </div>
+</section>
+
+<div><hr class="bleed-rule"></div>
+
+<section class="wrap band" id="models" aria-labelledby="mm-h" style="padding-top:var(--s-6)" data-screen-label="Mental models">
+  <div class="sec-head reveal"><span class="kicker">mental models</span></div>
+  <div class="grid reveal" style="margin-top:var(--s-2);row-gap:var(--s-3);align-items:start">
+    <h2 class="t-h2 col-6" id="mm-h" style="margin:0">Two roles, two ways of reasoning about the same result</h2>
+    <p class="t-body col-6" style="margin:0;color:var(--ink-2)">
+      Both roles want prioritised triage, alerts for missed leads and exportable impact metrics. What they want underneath the flag is where they split.
+    </p>
+  </div>
+
+  <div class="grid reveal-stagger" style="margin-top:var(--s-5);row-gap:var(--s-4);align-items:stretch">
+    <div class="col-6">
+      <div class="aicard" style="height:100%">
+        <span class="tool">clinicians reason in evidence</span>
+        <p class="t-body" style="margin:0">A risk flag is unusable without the transcript and the audio.</p>
+        <p class="t-small" style="margin:var(--s-3) 0 0;color:var(--ink-2)">They want the AI metrics behind the flag, and interpretation stays theirs. Evidence one tap from the outcome, never summarised away.</p>
+      </div>
+    </div>
+    <div class="col-6">
+      <div class="aicard" style="height:100%">
+        <span class="tool">coordinators reason in workload</span>
+        <p class="t-body" style="margin:0">A prioritised queue, a next step they are allowed to take, and a record that contact was made.</p>
+        <p class="t-small" style="margin:var(--s-3) 0 0;color:var(--ink-2)">Clarity first, no overwhelm. Anything diagnostic ranked a tier below in every sort they ran.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="grid reveal" style="margin-top:var(--s-6);row-gap:var(--s-4);align-items:center">
+    <div class="col-6">
+      <a class="plate zoom crop" href="assets/research/p15-1.png" aria-label="Open the shared requirements board full size">
+        <span class="cropbox" style="--ar:4/3;--y:40%">
+          <img src="assets/research/p15-1.png" alt="A board comparing common requirements across the two roles">
+        </span>
+        <span class="zoomhint t-micro">click to enlarge</span>
+      </a>
+      <span class="fig">comparing common requirements</span>
+    </div>
+    <div class="col-6">
+      <a class="plate zoom crop" href="assets/research/p15-2.png" aria-label="Open the decision making styles board full size">
+        <span class="cropbox" style="--ar:4/3;--y:40%">
+          <img src="assets/research/p15-2.png" alt="A board comparing decision making styles and information depth per role">
+        </span>
+        <span class="zoomhint t-micro">click to enlarge</span>
+      </a>
+      <span class="fig">decision making styles and information depth</span>
+    </div>
+  </div>
+
+  <div class="reveal" style="margin-top:var(--s-6)">
+    <a class="plate zoom crop plate--wide" href="assets/research/p15-3.png" aria-label="Open the user journey map full size">
+      <span class="cropbox" style="--ar:21/9;--y:50%">
+        <img src="assets/research/p15-3.png" alt="A user journey map built from the interview transcripts">
+      </span>
+      <span class="zoomhint t-micro">click to enlarge</span>
+    </a>
+    <span class="fig">user journey map, built from the transcripts</span>
+  </div>
+</section>
+
+<div><hr class="bleed-rule"></div>
+
+<section class="wrap band" id="artefacts" aria-labelledby="art-h" style="padding-top:var(--s-6)" data-screen-label="Card sorting">
+  <div class="sec-head reveal"><span class="kicker">artefacts</span></div>
+  <div class="grid reveal" style="margin-top:var(--s-2);row-gap:var(--s-3);align-items:start">
+    <h2 class="t-h2 col-6" id="art-h" style="margin:0">Card sorting the feature importance, in two passes</h2>
+    <p class="t-body col-6" style="margin:0;color:var(--ink-2)">
+      The deck of feature cards came out of the pre-interview sessions, so every card was something a participant had already asked for in their own words.
+    </p>
+  </div>
+
+  <div class="grid reveal-stagger" style="margin-top:var(--s-5);row-gap:var(--s-4);align-items:start">
+    <div class="col-6">
+      <p class="t-micro" style="margin:0;color:var(--accent);letter-spacing:.1em">pass 01 · feature importance</p>
+      <p class="t-body" style="margin:var(--s-2) 0 0;color:var(--ink-2)">
+        P04, a geriatric nurse: the must-haves are finding who needs attention, checking a clear result, and recording that follow up. Everything diagnostic ranked a tier below.
+      </p>
+      <a class="plate zoom crop" href="assets/research/p16-2.png" aria-label="Open the first card sorting pass full size" style="margin-top:var(--s-3)">
+        <span class="cropbox" style="--ar:16/9;--y:40%">
+          <img src="assets/research/p16-2.png" alt="Card sorting pass one, features ranked by importance">
+        </span>
+        <span class="zoomhint t-micro">click to enlarge</span>
+      </a>
+      <span class="fig">pass 1, ranked by importance</span>
+    </div>
+    <div class="col-6">
+      <p class="t-micro" style="margin:0;color:var(--accent);letter-spacing:.1em">pass 02 · grouping features</p>
+      <p class="t-body" style="margin:var(--s-2) 0 0;color:var(--ink-2)">
+        Everyone converged on four key pages: overview, participants, results and live session. Then they arranged the features by importance inside each of the four.
+      </p>
+      <a class="plate zoom crop" href="assets/research/p16-3.png" aria-label="Open the second card sorting pass full size" style="margin-top:var(--s-3)">
+        <span class="cropbox" style="--ar:16/9;--y:40%">
+          <img src="assets/research/p16-3.png" alt="Card sorting pass two, features grouped into four pages">
+        </span>
+        <span class="zoomhint t-micro">click to enlarge</span>
+      </a>
+      <span class="fig">pass 2, grouped into pages</span>
+    </div>
+  </div>
+
+  <div class="reveal" style="margin-top:var(--s-5)">
+    <a class="plate zoom crop plate--wide" href="assets/research/p16-1.png" aria-label="Open the original deck of feature cards full size">
+      <span class="cropbox" style="--ar:32/9;--y:50%">
+        <img src="assets/research/p16-1.png" alt="The original deck of feature cards, derived from the pre-interview sessions">
+      </span>
+      <span class="zoomhint t-micro">click to enlarge</span>
+    </a>
+    <span class="fig">the original deck of feature cards</span>
+  </div>
+</section>
+
+<div><hr class="bleed-rule"></div>
+
+<section class="wrap band" id="structure" aria-labelledby="st-h" style="padding-top:var(--s-6)" data-screen-label="The agreed structure">
+  <div class="sec-head reveal"><span class="kicker">the agreed structure</span></div>
+  <div class="grid reveal" style="margin-top:var(--s-2);row-gap:var(--s-3);align-items:start">
+    <h2 class="t-h2 col-6" id="st-h" style="margin:0">One platform, navigation composed by role</h2>
+    <p class="t-body col-6" style="margin:0;color:var(--ink-2)">
+      Not two products. One structure, where what a client can see is a capability flag CPII sets, so the same platform serves a centre coordinator and a clinical reviewer.
+    </p>
+  </div>
+
+  <div class="grid reveal-stagger" style="margin-top:var(--s-5);row-gap:var(--s-4);align-items:start">
+    <div class="col-5">
+      <div style="margin-top:0">
+        <div class="uirow" data-lead="1"><span class="uidot" style="background:var(--tint-1)"></span><span><b>Overview</b><i>daily work, everyone: dashboard, participants, results, live sessions</i></span><span></span></div>
+        <div class="uirow"><span class="uidot" style="background:var(--tint-2)"></span><span><b>Administration</b><i>mixed: staff is client-visible, roles, permissions and centres are CPII only</i></span><span></span></div>
+        <div class="uirow"><span class="uidot" style="background:var(--tint-3)"></span><span><b>Content and system</b><i>CPII authors: assessments, reference items, activity and errors</i></span><span></span></div>
+        <div class="uirow"><span class="uidot" style="background:var(--tint-4)"></span><span><b>Capability flag</b><i>the few nodes a client can be granted, set by CPII</i></span><span></span></div>
+      </div>
+      <p class="t-micro" style="margin:var(--s-5) 0 0;color:var(--accent);letter-spacing:.1em">what the sorts decided</p>
+      <ul style="list-style:none;margin:var(--s-3) 0 0;padding:0;display:grid;gap:8px;"><li class="t-small" style="color:var(--ink-2);padding-left:16px;position:relative"><span aria-hidden="true" style="position:absolute;left:0;color:var(--accent)">·</span> Consent sat with Participants in every sort, never under Results.</li><li class="t-small" style="color:var(--ink-2);padding-left:16px;position:relative"><span aria-hidden="true" style="position:absolute;left:0;color:var(--accent)">·</span> Live status was never placed on the dashboard, so it became its own page.</li><li class="t-small" style="color:var(--ink-2);padding-left:16px;position:relative"><span aria-hidden="true" style="position:absolute;left:0;color:var(--accent)">·</span> Clinical evidence stayed together, one level below the outcome flag.</li></ul>
+    </div>
+    <div class="col-7">
+      <a class="plate zoom crop" href="assets/research/p17-1.png" aria-label="Open the information architecture full size">
+        <span class="cropbox" style="--ar:4/3;--y:50%">
+          <img src="assets/research/p17-1.png" alt="The agreed information architecture, drawn as a node tree with role visibility">
+        </span>
+        <span class="zoomhint t-micro">click to enlarge</span>
+      </a>
+      <span class="fig">the agreed information architecture</span>
+    </div>
+  </div>
+</section>
+
+<div><hr class="bleed-rule"></div>
+
+<section class="wrap band" id="pages" aria-labelledby="pg-h" style="padding-top:var(--s-6)" data-screen-label="Four pages">
+  <div class="sec-head reveal"><span class="kicker">the pages</span></div>
+  <div class="grid reveal" style="margin-top:var(--s-2);row-gap:var(--s-3);align-items:start">
+    <h2 class="t-h2 col-6" id="pg-h" style="margin:0">Four pages, every feature traceable to a card</h2>
+    <p class="t-body col-6" style="margin:0;color:var(--ink-2)">
+      Nothing on this list is here because it looked good in a layout. Each item can be pointed back at the sort that put it there.
+    </p>
+  </div>
+
+  <div class="grid reveal-stagger" style="margin-top:var(--s-5);row-gap:var(--s-4);align-items:stretch">
+    <div class="col-3">
+      <div class="aicard" style="height:100%">
+        <span class="tool">01 · Dashboard</span>
+        <p class="t-body" style="margin:0">Who needs attention today.</p>
+        <ul style="list-style:none;margin:var(--s-3) 0 0;padding:0;display:grid;gap:8px;"><li class="t-small" style="color:var(--ink-2);padding-left:16px;position:relative"><span aria-hidden="true" style="position:absolute;left:0;color:var(--accent)">·</span> Needs-attention queue</li><li class="t-small" style="color:var(--ink-2);padding-left:16px;position:relative"><span aria-hidden="true" style="position:absolute;left:0;color:var(--accent)">·</span> Active sessions</li><li class="t-small" style="color:var(--ink-2);padding-left:16px;position:relative"><span aria-hidden="true" style="position:absolute;left:0;color:var(--accent)">·</span> Completed today</li><li class="t-small" style="color:var(--ink-2);padding-left:16px;position:relative"><span aria-hidden="true" style="position:absolute;left:0;color:var(--accent)">·</span> Overdue invitations</li></ul>
+        <p class="t-small" style="margin:var(--s-3) 0 0;color:var(--ink-3);border-left:2px solid var(--tint-1);padding-left:var(--s-3)">Both roles ranked the queue their first must-have.</p>
+      </div>
+    </div>
+    <div class="col-3">
+      <div class="aicard" style="height:100%">
+        <span class="tool">02 · Participants</span>
+        <p class="t-body" style="margin:0">Who is enrolled, and who has been invited.</p>
+        <ul style="list-style:none;margin:var(--s-3) 0 0;padding:0;display:grid;gap:8px;"><li class="t-small" style="color:var(--ink-2);padding-left:16px;position:relative"><span aria-hidden="true" style="position:absolute;left:0;color:var(--accent)">·</span> Directory and add participant</li><li class="t-small" style="color:var(--ink-2);padding-left:16px;position:relative"><span aria-hidden="true" style="position:absolute;left:0;color:var(--accent)">·</span> Bulk invitations</li><li class="t-small" style="color:var(--ink-2);padding-left:16px;position:relative"><span aria-hidden="true" style="position:absolute;left:0;color:var(--accent)">·</span> Consent status</li></ul>
+        <p class="t-small" style="margin:var(--s-3) 0 0;color:var(--ink-3);border-left:2px solid var(--tint-2);padding-left:var(--s-3)">Consent sat here in every sort, never under Results.</p>
+      </div>
+    </div>
+    <div class="col-3">
+      <div class="aicard" style="height:100%">
+        <span class="tool">03 · Live sessions</span>
+        <p class="t-body" style="margin:0">What is running now, and what stalled.</p>
+        <ul style="list-style:none;margin:var(--s-3) 0 0;padding:0;display:grid;gap:8px;"><li class="t-small" style="color:var(--ink-2);padding-left:16px;position:relative"><span aria-hidden="true" style="position:absolute;left:0;color:var(--accent)">·</span> Session monitor and progress</li><li class="t-small" style="color:var(--ink-2);padding-left:16px;position:relative"><span aria-hidden="true" style="position:absolute;left:0;color:var(--accent)">·</span> Resume or reconnect</li><li class="t-small" style="color:var(--ink-2);padding-left:16px;position:relative"><span aria-hidden="true" style="position:absolute;left:0;color:var(--accent)">·</span> Device and audio</li></ul>
+        <p class="t-small" style="margin:var(--s-3) 0 0;color:var(--ink-3);border-left:2px solid var(--tint-3);padding-left:var(--s-3)">Its own page: status cards were never placed on the dashboard.</p>
+      </div>
+    </div>
+    <div class="col-3">
+      <div class="aicard" style="height:100%">
+        <span class="tool">04 · Results</span>
+        <p class="t-body" style="margin:0">The evidence chain behind a follow-up decision.</p>
+        <ul style="list-style:none;margin:var(--s-3) 0 0;padding:0;display:grid;gap:8px;"><li class="t-small" style="color:var(--ink-2);padding-left:16px;position:relative"><span aria-hidden="true" style="position:absolute;left:0;color:var(--accent)">·</span> Results list and outcome flag</li><li class="t-small" style="color:var(--ink-2);padding-left:16px;position:relative"><span aria-hidden="true" style="position:absolute;left:0;color:var(--accent)">·</span> Result detail</li><li class="t-small" style="color:var(--ink-2);padding-left:16px;position:relative"><span aria-hidden="true" style="position:absolute;left:0;color:var(--accent)">·</span> Transcript and audio</li><li class="t-small" style="color:var(--ink-2);padding-left:16px;position:relative"><span aria-hidden="true" style="position:absolute;left:0;color:var(--accent)">·</span> Mark as reviewed</li></ul>
+        <p class="t-small" style="margin:var(--s-3) 0 0;color:var(--ink-3);border-left:2px solid var(--tint-4);padding-left:var(--s-3)">Clinical evidence stays together, one level below the flag.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="grid reveal-stagger" style="margin-top:var(--s-6);row-gap:var(--s-4);align-items:start">
+    <div class="col-4">
+      <a class="plate zoom crop" href="assets/research/p19-3.png" aria-label="Open the dashboard prototype full size">
+        <span class="cropbox" style="--ar:3/4;--y:0%">
+          <img src="assets/research/p19-3.png" alt="Dashboard prototype: needs-attention queue, active sessions and completion summary">
+        </span>
+        <span class="zoomhint t-micro">click to enlarge</span>
+      </a>
+      <span class="fig">dashboard</span>
+    </div>
+    <div class="col-4">
+      <a class="plate zoom crop" href="assets/research/p19-2.png" aria-label="Open the session results prototype full size">
+        <span class="cropbox" style="--ar:3/4;--y:0%">
+          <img src="assets/research/p19-2.png" alt="Session results prototype: outcome flag, result detail and transcript">
+        </span>
+        <span class="zoomhint t-micro">click to enlarge</span>
+      </a>
+      <span class="fig">session results</span>
+    </div>
+    <div class="col-4">
+      <a class="plate zoom crop" href="assets/research/p19-1.png" aria-label="Open the invitations prototype full size">
+        <span class="cropbox" style="--ar:3/4;--y:0%">
+          <img src="assets/research/p19-1.png" alt="Invitations prototype: participant directory and bulk invitations">
+        </span>
+        <span class="zoomhint t-micro">click to enlarge</span>
+      </a>
+      <span class="fig">invitations</span>
+    </div>
+  </div>
+
+  <p class="t-small reveal" style="margin:var(--s-4) 0 0;color:var(--ink-3)">
+    High-fidelity prototypes of the agreed structure, in community testing with clinicians and frontline staff now.
+  </p>
+</section>
+
+<div><hr class="bleed-rule"></div>
+
+<section class="wrap band" id="next-up" aria-labelledby="nu-h" style="padding-top:var(--s-6)" data-screen-label="Product and UI, coming">
+  <div class="sec-head reveal"><span class="kicker">still being written</span></div>
+  <div class="grid reveal" style="margin-top:var(--s-2);row-gap:var(--s-4);align-items:start">
+    <div class="col-12">
+      <h2 class="t-h2" id="nu-h" style="margin:0;max-width:none">The product decisions and the portal UI, coming next</h2>
+      <p class="t-body" style="margin:var(--s-3) 0 0;max-width:none;color:var(--ink-2)">
+        This page is the research half: the reframe, the interviews, the sorts and the structure they agreed. High-fidelity prototypes of the four pages are in community testing with clinicians and frontline staff right now, and that half goes up once the round closes.
+      </p>
+      <ul style="list-style:none;margin:var(--s-3) 0 0;padding:0;display:grid;gap:8px;"><li class="t-small" style="color:var(--ink-2);padding-left:16px;position:relative"><span aria-hidden="true" style="position:absolute;left:0;color:var(--accent)">·</span> Dashboard, session results and invitations, screen by screen.</li><li class="t-small" style="color:var(--ink-2);padding-left:16px;position:relative"><span aria-hidden="true" style="position:absolute;left:0;color:var(--accent)">·</span> How the outcome flag and the evidence chain are laid out.</li><li class="t-small" style="color:var(--ink-2);padding-left:16px;position:relative"><span aria-hidden="true" style="position:absolute;left:0;color:var(--accent)">·</span> What the review sessions changed, and what they did not.</li></ul>
+    </div>
+  </div>
+</section>
+
+<div><hr class="bleed-rule"></div>
+
+<section class="wrap band" id="next" aria-labelledby="tk-h" style="padding-top:var(--s-6)" data-screen-label="Takeaway">
+  <div class="grid">
+    <div class="col-7 reveal">
+      <div class="sec-head"><span class="kicker">what I took from it</span></div>
+      <h2 class="t-h2" id="tk-h" style="margin:var(--s-2) 0 0;">A layout argument is usually a decision nobody has named yet</h2>
+      <p class="t-body" style="margin:var(--s-3) 0 0;color:var(--ink-2)">
+        Three incompatible layouts stopped being incompatible the moment the question changed to what a follow up decision requires. The sorts then did the arbitration for me, and disagreement became specific enough to design around rather than something to average out.
+      </p>
+      <p class="t-body" style="margin:var(--s-3) 0 0;color:var(--ink-2)">
+        Open and honest: five participants is a small sample for an information architecture, and all five came from partner centres that already run screening. A centre new to the product may sort it differently, which is what the current testing round is for.
+      </p>
+      <div style="display:flex;gap:var(--s-3);flex-wrap:wrap;margin-top:var(--s-4)">
+        <a class="btn" href="CogniSpeakScaffolding.dc.html">Read the scaffolding study <span aria-hidden="true">→</span></a>
+        <a class="btn btn--outline" href="Contact.dc.html">Tell me where this breaks</a>
+        <a class="btn btn--outline" href="Landing.dc.html#work">Back to the work</a>
+      </div>
+    </div>
+    <div class="col-5 reveal" style="display:flex;flex-direction:column;align-items:flex-end;gap:8px;justify-content:flex-end">
+      <span class="chip">decision interviews</span>
+      <span class="chip">card sorting</span>
+      <span class="chip">information architecture</span>
+      <span class="chip">mental models</span>
+      <span class="chip">journey mapping</span>
+      <span class="chip">role based access</span>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-inner">
+    <div>
+      <p class="wordmark">wendy · wong</p>
+      <p class="lastship" style="margin-top:var(--s-2)">last shipped: 2026·08·10</p>
+    </div>
+    <div class="socials">
+      <a href="https://www.linkedin.com/in/wendy-wong-512918174/" rel="me noopener" target="_blank">linkedin</a>
+      <a href="https://github.com/wenwong1124-commits" rel="me noopener" target="_blank">github</a>
+      <a href="mailto:wenwong1124@gmail.com">email</a>
+    </div>
+  </div>
+</footer>
+</div>
+
+</x-dc>
+</body>
+</html>
