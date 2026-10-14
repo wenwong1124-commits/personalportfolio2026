@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="1430" viewBox="0 0 1100 1430" fill="none">
+  <defs>
+    <linearGradient id="orange" x1="150" y1="85" x2="980" y2="250" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#C2531F"></stop>
+      <stop offset="1" stop-color="#B84A1B"></stop>
+    </linearGradient>
+    <linearGradient id="starOrange" x1="40" y1="1185" x2="225" y2="1385" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#C2531F"></stop>
+      <stop offset="0.56" stop-color="#B84A1B"></stop>
+      <stop offset="1" stop-color="#A54216"></stop>
+    </linearGradient>
+    <linearGradient id="pinkDot" x1="792" y1="122" x2="933" y2="170" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#F4C3B4"></stop>
+      <stop offset="1" stop-color="#E09A85"></stop>
+    </linearGradient>
+  </defs>
+
+  
+  <path d="M162 73H967C987 73 1003 89 1003 109V1222C1003 1243 986 1260 965 1260H166C145 1260 129 1243 129 1222V109C129 89 144 73 162 73ZM205 287C205 278 212 271 221 271H912C921 271 928 278 928 287V1163C928 1172 921 1179 912 1179H221C212 1179 205 1172 205 1163V287Z" fill="#FFFFFF" fill-rule="evenodd" clip-rule="evenodd"></path>
+
+  
+  <path d="M162 73H967C987 73 1003 89 1003 109V234H129V109C129 89 144 73 162 73Z" fill="url(#orange)"></path>
+
+  
+  <text x="202" y="190" fill="#FFFFFF" font-family="Arial Rounded MT Bold, Trebuchet MS, sans-serif" font-size="72" font-weight="500" letter-spacing="-2">Hello!</text>
+
+  
+  <circle cx="740" cy="150" r="28" fill="#FFFFFF"></circle>
+  <circle cx="820" cy="150" r="28" fill="#F4C3B4"></circle>
+  <circle cx="906" cy="150" r="28" fill="url(#pinkDot)"></circle>
+
+  
+  <g fill="url(#orange)">
+    <circle cx="920" cy="780" r="6"></circle><circle cx="950" cy="772" r="6"></circle><circle cx="978" cy="777" r="6"></circle><circle cx="1007" cy="780" r="6"></circle><circle cx="1038" cy="797" r="6"></circle>
+    <circle cx="888" cy="806" r="6"></circle><circle cx="924" cy="818" r="6"></circle><circle cx="956" cy="798" r="6"></circle><circle cx="985" cy="819" r="6"></circle><circle cx="1008" cy="812" r="6"></circle><circle cx="1032" cy="830" r="6"></circle><circle cx="1060" cy="836" r="6"></circle>
+    <circle cx="893" cy="838" r="6"></circle><circle cx="919" cy="850" r="6"></circle><circle cx="950" cy="835" r="6"></circle><circle cx="981" cy="854" r="6"></circle><circle cx="1010" cy="855" r="6"></circle><circle cx="1030" cy="875" r="6"></circle><circle cx="1060" cy="886" r="6"></circle>
+    <circle cx="889" cy="870" r="6"></circle><circle cx="927" cy="886" r="6"></circle><circle cx="955" cy="870" r="6"></circle><circle cx="985" cy="887" r="6"></circle><circle cx="1004" cy="915" r="6"></circle><circle cx="1046" cy="917" r="6"></circle>
+    <circle cx="902" cy="908" r="6"></circle><circle cx="935" cy="930" r="6"></circle><circle cx="963" cy="905" r="6"></circle><circle cx="976" cy="940" r="6"></circle><circle cx="1017" cy="950" r="6"></circle>
+  </g>
+
+  
+  <g stroke="url(#starOrange)" stroke-width="10" stroke-linecap="round">
+    <path d="M134 1174V1384"></path><path d="M31 1279H225"></path>
+    <path d="M57 1201L211 1359"></path><path d="M57 1361L212 1200"></path>
+  </g>
+</svg>
