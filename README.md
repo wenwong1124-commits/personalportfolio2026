@@ -14,5 +14,8 @@ Every page was pre-rendered to plain HTML from the Design canvas artifact "Wendy
 ## Deploy
 Settings, Pages, Source: deploy from a branch, `main`, root folder. Keep `.nojekyll`: without it GitHub skips the `_ds` folder.
 
+## Addresses
+Links use clean addresses such as `/About`, which GitHub Pages serves from `About.html`. A small script in each page also removes `index.html` and `.html` from the address bar when someone opens an old link.
+
 ## Local preview
-Run `python3 -m http.server` in this folder and open http://localhost:8000. Opening files directly with file:// will not load the placed photos.
+GitHub Pages fills in the `.html` itself, but `python3 -m http.server` does not, so nav links show "not found" in a plain local preview. Open the pages by their full file names there, or check changes on the live site. Opening files directly with file:// will not load the placed photos.
