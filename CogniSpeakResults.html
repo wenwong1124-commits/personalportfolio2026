@@ -136,98 +136,86 @@ html .v2 video.mock.mock[src*="mock/handsync-walkthrough"]{ clip-path:inset(1% 1
   </div></header><nav class="cs-rail" id="cs-rail" aria-label="Case study sections">
   <ul>
     <li><a href="#context" data-sec="context">Context</a></li>
-    <li><a href="#inherited" data-sec="inherited">The page I inherited</a></li>
-    <li><a href="#rules" data-sec="rules">Rules</a></li>
-    <li><a href="#norms" data-sec="norms">The comparison</a></li>
-    <li><a href="#labels" data-sec="labels">Two labels</a></li>
-    <li><a href="#evidence" data-sec="evidence">Why not diagnose</a></li>
-    <li><a href="#scoring" data-sec="scoring">Scoring before hints</a></li>
-    <li><a href="#layers" data-sec="layers">Layered result</a></li>
+    <li><a href="#gap" data-sec="gap">The gap</a></li>
+    <li><a href="#norms" data-sec="norms">Standardise</a></li>
+    <li><a href="#labels" data-sec="labels">Communicate</a></li>
+    <li><a href="#scoring" data-sec="scoring">Capture</a></li>
+    <li><a href="#events" data-sec="events">Learn</a></li>
     <li><a href="#takeaway" data-sec="takeaway">Takeaway</a></li>
     <li><a href="#see-next" data-sec="see-next">See next</a></li>
-  </ul></nav><main class="cs" id="top">
+  </ul>
+</nav><main class="cs" id="top">
   <div class="cs-col">
 
-    <div class="sc-host"><div class="" data-gx="cs" style="display: contents;"><div class="" style="display: contents;"><div class="" style="display: contents;"><div class="cs-cover cs-hero cs-hero--plain" style="background-color: transparent; background-image: none;">
-      <img src="assets/cs-hero-results.webp" alt="At a table, a helper sits beside an older man: the iPad on its stand shows the CogniSpeak result screen, and his phone shows the detailed report" width="1875" height="839" style="object-position: 62% 50%;">
+    <div class="sc-host"><div class="" data-gx="cs" style="display: contents;"><div class="" style="display: contents;"><div class="" style="display: contents;"><div class="cs-cover cs-hero cs-hero--plain" style="background-color: transparent; background-image: none">
+      <img src="assets/cs-hero-results.webp" alt="At a table, a helper sits beside an older man: the iPad on its stand shows the CogniSpeak result screen, and his phone shows the detailed report" width="1875" height="839" style="object-position:62% 50%">
     </div>
 
     <div class="cs-head">
       <div>
         <p class="cs-flag">CPII · AI CogniSpeak · case 3 of 3 · the result</p>
-        <h1 class="cs-title">A cognitive score is only useful if the person can read it right in seconds</h1>
+        <h1 class="cs-title">Turning clinical scores into a result people can read, compare and track</h1>
         <dl class="cs-meta">
-          <div><dt>Role</dt><dd>Product designer and strategist: result logic, report design, event data analysis</dd></div>
+          <div><dt>Role</dt><dd>Product designer and researcher: score standardisation, age norms, speech data analysis</dd></div>
           <div><dt>Duration</dt><dd>2026</dd></div>
-          <div class="wide"><dt>Scope</dt><dd>The community report, image description and HKLLT results, and the analysis after each event.</dd></div>
+          <div class="wide"><dt>Scope</dt><dd>The community report, image description and HKLLT results, and the data analysis after each community event.</dd></div>
         </dl>
       </div>
       <div>
-        <p class="cs-summary">The results pages I inherited contradicted themselves and compared people against norms nobody had checked. I rebuilt the result from the comparison up: who you are compared with, what the product is allowed to claim, and what you should do next.</p>
+        <p class="cs-summary">Clinical tests score memory and language in counts, cutoffs and percentages that only clinicians can read. I standardised those ratings against healthy adults of the same age, the comparison clinicians already use, captured the extra data that speech gives us, and built an analysis skill that turns every community event into evidence. The same age baseline then lets a retest show change over the years.</p>
         <ul class="cs-pills" aria-label="Topics">
-          <li>Results design</li><li>Age-band norms</li><li>Data analysis</li><li>Plain language</li>
+          <li>Score standardisation</li><li>Age norms</li><li>Speech data</li><li>Longitudinal tracking</li>
         </ul>
-        <a class="cs-skip" href="#labels"><i aria-hidden="true">↓</i>Skip to the labels</a>
+        <a class="cs-skip" href="#norms"><i aria-hidden="true">↓</i>Skip to the age comparison</a>
       </div>
     </div>
 
     <div class="cs-two" id="context">
       <div>
         <h2>The problem</h2>
-        <p>One results page could say two things at once. Comparisons had no stated group behind them. A four-level scale read as a school grade, while participants were asking one question: am I normal for my age?</p>
+        <p>A participant hears “3 of 5 words” or “below 7.5” and still cannot tell whether that is normal for someone their age. The results pages I inherited sat between clinician and participant and served neither: verdicts that contradicted each other, comparisons with no group behind them, and a four-level grade.</p>
       </div>
       <div>
         <h2>What I did</h2>
-        <p>Set the comparison rules with the age-band norms, cut the verdict to two labels with a next step each, and checked them against event and study data before they went on any screen.</p>
+        <p>Turned every clinical rating into one comparison: you against healthy adults your age. Put it into two plain labels with a next step. Kept everything else speech captures as evidence. Built a repeatable analysis for every event, so local data validates the norms, trains the model and lets a retest show change.</p>
       </div>
     </div>
 
-    <section class="cs-sec" aria-labelledby="imp-h" style="margin-top: var(--s-7);">
+    <section class="cs-sec" aria-labelledby="imp-h" style="margin-top:var(--s-7)">
       <p class="cs-label" id="imp-h">Impact</p>
       <div class="cs-impact">
-        <div><b>4 → 2</b><span>a graded four-level scale became two plain labels, each with a next step</span></div>
-        <div><b>624</b><span>healthy adults in the age-band norms behind every comparison</span></div>
-        <div><b>70/70</b><span>event participants read their result against their own age group</span></div>
+        <div><b>624</b><span>healthy adults in the age norms behind every comparison</span></div>
+        <div><b>190</b><span>people screened across three events, all analysed by one reusable skill</span></div>
+        <div><b>moving</b><span>age baseline shared by every test and every retest</span></div>
       </div>
     </section>
 
-    <section class="cs-sec" id="inherited" aria-labelledby="in-h">
-      <p class="cs-label">The page I inherited</p>
+    <section class="cs-sec" id="gap" aria-labelledby="gap-h">
+      <p class="cs-label">The gap</p>
       <div class="cs-st">
-        <h2 id="in-h">One page, <em>two verdicts</em></h2>
-        <p>A critique of the existing results pages found five problems. None of them were about layout. Each one let the page claim more than the data could support.</p>
+        <h2 id="gap-h">Clinical ratings <em>do not speak to participants</em></h2>
+        <p>A clinician reads a recall score against a cutoff. A participant reads the same number as a grade. The pages I inherited showed clinical numbers to people who could not read them, and never answered the one question they asked.</p>
       </div>
-      <div class="cs-panel"><div class="cs-cards" style="--n: 3;">
-        <div><p class="k">01</p><b>Contradictory verdicts</b><p>Two parts of the same page could disagree about the same person.</p></div>
-        <div><p class="k">02</p><b>Comparisons with no basis</b><p>“Above people your age” before any age was asked.</p></div>
-        <div><p class="k">03</p><b>True or false, no baseline</b><p>A true/false score without a chance baseline cannot be read.</p></div>
-        <div><p class="k">04</p><b>Unscored intrusions</b><p>Wrong words in recall were captured and then ignored.</p></div>
-        <div><p class="k">05</p><b>The wrong axis in colour</b><p>A multi-colour legend encoded the wrong meaning.</p></div>
-        <div><p class="k">Direction</p><b>Layered disclosure</b><p>A short verdict first, detail on demand, over a record of repeat tests.</p></div>
-      </div></div>
-    </section>
-
-    <section class="cs-sec" id="rules" aria-labelledby="ru-h">
-      <p class="cs-label">Rules before layout</p>
-      <div class="cs-st">
-        <h2 id="ru-h">Decide what the product may claim, <em>then draw it</em></h2>
-      </div>
-      <div class="cs-panel"><div class="cs-cards" style="--n: 2;">
-        <div><p class="k">Rule 01</p><b>Design the low score first</b><p>The needs-attention state sets the layout. A page that only works for good news is unfinished.</p></div>
-        <div><p class="k">Rule 02</p><b>No grading words on a verdict</b><p>Labels like 表現卓越 carry stigma for older participants in a health context.</p></div>
-        <div><p class="k">Rule 03</p><b>Never show what can be practised</b><p>No story text or answer keys on a results page, so repeat tests stay valid.</p></div>
-        <div><p class="k">Rule 04</p><b>Not a diagnosis</b><p>Every result says it is for reference only and gives a path to healthcare staff.</p></div>
+      <div class="cs-panel"><div class="cs-cards" style="--n:3">
+        <div><p class="k">01</p><b>Raw numbers</b><p>“3 of 5” or “below 7.5” means nothing without a reference group.</p></div>
+        <div><p class="k">02</p><b>Contradictory verdicts</b><p>Two parts of one page could disagree about the same person.</p></div>
+        <div><p class="k">03</p><b>No comparison group</b><p>“Above people your age” appeared before any age was asked.</p></div>
+        <div><p class="k">04</p><b>A grade, not a reading</b><p>Four levels from needs improvement to excellent read like a school report.</p></div>
+        <div><p class="k">05</p><b>Data thrown away</b><p>Wrong words in recall were captured, then ignored.</p></div>
+        <div><p class="k">The question</p><b>“Am I normal for my age?”</b><p>Nothing on the page answered it.</p></div>
       </div></div>
     </section>
 
     <section class="cs-sec" id="norms" aria-labelledby="no-h">
-      <p class="cs-label">Building the comparison</p>
+      <p class="cs-label">01 · standardise</p>
       <div class="cs-st">
-        <h2 id="no-h">Every comparison names <em>who you are compared with</em></h2>
-        <p>The community version scores three parts of one short game. These are the rules I set for turning those scores into a result.</p>
+        <h2 id="no-h">Translate every rating into <em>one comparison: your age group</em></h2>
+        <p>Clinicians judge a score against healthy people of the same age. I made that the only comparison the product uses, because it is both the clinical standard and the plainest answer to “am I normal for my age?”. Each part of the test is placed on the age norm: the median, the band where most people your age are, and the 10th and 90th percentiles.</p>
       </div>
+      <figure class="cs-scr" style="margin-top: var(--s-5);"><img class="report-chart" style="width: min(580px, 100%); max-height: none;" src="assets/cpii/report-chart.webp" alt="Cognitive Report Chart comparing immediate recall, verbal fluency and delayed recall with the age group average, ages 60 to 90" width="1123" height="1587" loading="lazy" data-zoom=""><figcaption>The age norm reference for the cognitive game, ages 60 to 90. Each part shows the age group median, average and the band where most people your age are.</figcaption></figure>
+      <h3 class="t-h3" style="margin: var(--s-6) 0 0;">The rules behind the comparison</h3>
       <table class="cs-table">
-        <thead><tr><th style="width: 30%;">Question</th><th>Rule</th></tr></thead>
+        <thead><tr><th style="width:30%">Question</th><th>Rule</th></tr></thead>
         <tbody>
           <tr><td><b>Who are you compared with?</b></td><td>Healthy adults in your age band: 60–64, 65–69, 70–74, 75–79, 80–89. Under 60 uses 60–64; 90 and over uses 80–89.</td></tr>
           <tr><td><b>Where do the norms come from?</b></td><td>The CU-MARVEL healthy baseline group, n=624. Fruit and vegetable fluency are adjusted by the difference between band means, not an all-age average.</td></tr>
@@ -237,79 +225,86 @@ html .v2 video.mock.mock[src*="mock/handsync-walkthrough"]{ clip-path:inset(1% 1
           <tr><td><b>What is never said?</b></td><td>No MCI flags or watch-lists. The team are not clinicians.</td></tr>
         </tbody>
       </table>
-      <figure class="cs-scr" style="margin-top: var(--s-5);"><img class="report-chart" src="assets/cpii/report-chart.webp" alt="Cognitive Report Chart comparing immediate recall, verbal fluency and delayed recall with the age group average, ages 60 to 90" width="1123" height="1587" loading="lazy" data-zoom=""><figcaption>The Cognitive Report Chart, built from the event data to check the cutoffs against real performance.</figcaption></figure>
-    </section></div></div></div></div>
-
-    <div class="sc-host"><div class="" data-gx="cs" style="display: contents;"><div class="" style="display: contents;"><div class="" style="display: contents;"><section class="cs-sec" id="labels" aria-labelledby="la-h">
-      <p class="cs-label">Two labels</p>
+    </section>
+<section class="cs-sec" id="labels" aria-labelledby="la-h">
+      <p class="cs-label">02 · communicate</p>
       <div class="cs-st">
-        <h2 id="la-h">“Am I normal for my age?” <em>Answered in two labels</em>.</h2>
-        <p>An earlier four-level scale, from needs improvement to excellent, read as a grade. The result now says one of two things, names the comparison group, and gives one next step.</p>
+        <h2 id="la-h">The comparison becomes <em>two labels, each with one next step</em></h2>
+        <p>The age comparison is said in one of two plain statements: similar to the same-age average, or needs attention. Each names the group you are compared with and tells you what to do next. Nothing grades the person, and nothing claims a diagnosis.</p>
       </div>
-      <div class="cs-cmp" style="--ar: 4/3; margin-top: var(--s-5);">
+      <div class="cs-panel"><div class="cs-cards" style="--n:2">
+        <div><p class="k">Rule 01</p><b>Design the low score first</b><p>The needs-attention state sets the layout. A page that only works for good news is unfinished.</p></div>
+        <div><p class="k">Rule 02</p><b>No grading words</b><p>Labels like 表現卓越 carry stigma for older people in a health context.</p></div>
+        <div><p class="k">Rule 03</p><b>Never show what can be practised</b><p>No story text or answer keys, so a retest stays valid.</p></div>
+        <div><p class="k">Rule 04</p><b>Not a diagnosis</b><p>Every result is for reference only and points to healthcare staff.</p></div>
+      </div></div>
+      <div class="cs-cmp" style="--ar:4/3;margin-top:var(--s-5)">
         <div class="cs-cmp-a"><img class="mock mock--ipadl" src="assets/mock/idt-res-similar.webp" alt="Result: similar to the same-age average, compared with healthy adults aged 80 to 89, with a suggestion to keep testing regularly" loading="lazy" data-zoom=""></div>
         <div class="cs-cmp-b"><img class="mock mock--ipadl" src="assets/mock/idt-res-attention.webp" alt="Result: needs attention, compared with healthy adults aged 80 to 89, with a suggestion to check with healthcare staff and test again" loading="lazy" data-zoom=""></div>
         <span class="cs-cmp-tag a">與同年齡人士相約 · similar</span><span class="cs-cmp-tag b">需要關注 · needs attention</span>
         <span class="cs-cmp-line" aria-hidden="true"></span>
-        <input class="cs-cmp-range" type="range" min="0" max="100" aria-label="Drag to compare the two result labels" value="50">
+        <input class="cs-cmp-range" type="range" min="0" max="100" value="50" aria-label="Drag to compare the two result labels">
         <span class="cs-cmp-knob" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l-6 6 6 6M15 6l6 6-6 6"></path></svg></span>
       </div>
-      <p class="cs-note" style="text-align: center;">Image description task, iPad. Drag to compare. The needs-attention copy names a cause that is not the person, and a next step.</p>
-      <div class="cs-scr-row" style="--n: 2;">
-        <figure class="cs-scr"><video loop muted class="mock mock--phone" src="assets/mock/report-above-r2.mp4" poster="assets/mock/report-above-poster-r2.webp" autoplay="" playsinline="" preload="metadata" aria-label="Community phone report, above the age-group average, scrolling through the full screen"></video><figcaption>Community report · phone</figcaption></figure>
-        <figure class="cs-scr"><video loop muted class="mock mock--phone" src="assets/mock/report-attention-r2.mp4" poster="assets/mock/report-attention-poster-r2.webp" autoplay="" playsinline="" preload="metadata" aria-label="Community phone report, needs attention, scrolling through the full screen"></video><figcaption>Community report · needs attention</figcaption></figure>
+      <p class="cs-note" style="text-align:center">Image description, iPad. Drag to compare. The needs-attention copy names a cause that is not the person, and a next step.</p>
+      <div class="cs-scr-row" style="--n:2">
+        <figure class="cs-scr"><video class="mock mock--phone" style="display: block; width: 100%; max-width: 180px; margin: 0 auto;" src="assets/mock/report-above-r2.mp4" poster="assets/mock/report-above-poster-r2.webp" autoplay="" muted="" loop="" playsinline="" preload="metadata" aria-label="Community phone report, above the age-group average, scrolling through the full screen"></video><figcaption>Community report · phone</figcaption></figure>
+        <figure class="cs-scr"><video class="mock mock--phone" style="display: block; width: 100%; max-width: 180px; margin: 0 auto;" src="assets/mock/report-attention-r2.mp4" poster="assets/mock/report-attention-poster-r2.webp" autoplay="" muted="" loop="" playsinline="" preload="metadata" aria-label="Community phone report, needs attention, scrolling through the full screen"></video><figcaption>Community report · needs attention</figcaption></figure>
       </div>
-      <div class="cs-scr-row" style="--n: 2;">
-        <figure class="cs-scr"><video loop muted class="mock mock--ipadp" src="assets/mock/hkllt-res-above.mp4" poster="assets/mock/hkllt-res-above-poster.webp" autoplay="" playsinline="" preload="metadata" aria-label="HKLLT result, similar to the same-age average, with a QR code to the detailed report, scrolling through the full screen"></video><figcaption>HKLLT · similar</figcaption></figure>
-        <figure class="cs-scr"><video loop muted class="mock mock--ipadp" src="assets/mock/hkllt-res-attention.mp4" poster="assets/mock/hkllt-res-attention-poster.webp" autoplay="" playsinline="" preload="metadata" aria-label="HKLLT result, needs attention, with a QR code to the detailed report, scrolling through the full screen"></video><figcaption>HKLLT · needs attention</figcaption></figure>
+      <div class="cs-scr-row" style="--n:2">
+        <figure class="cs-scr"><video class="mock mock--ipadp" src="assets/mock/hkllt-res-above.mp4" poster="assets/mock/hkllt-res-above-poster.webp" autoplay="" muted="" loop="" playsinline="" preload="metadata" aria-label="HKLLT result, similar to the same-age average, with a QR code to the detailed report, scrolling through the full screen"></video></figure>
+        <figure class="cs-scr"><video class="mock mock--ipadp" src="assets/mock/hkllt-res-attention.mp4" poster="assets/mock/hkllt-res-attention-poster.webp" autoplay="" muted="" loop="" playsinline="" preload="metadata" aria-label="HKLLT result, needs attention, with a QR code to the detailed report, scrolling through the full screen"></video></figure>
       </div>
-      <p class="cs-note" style="text-align: center;">One result pattern across three tests: the label, the named comparison group, one next step, then a QR code to the detail.</p>
+      <p class="cs-note" style="text-align:center">The same pattern on every test: the label, the comparison group, one next step, then a QR code to the detail.</p>
     </section>
 
-    <section class="cs-sec" id="evidence" aria-labelledby="ev-h">
-      <p class="cs-label">Why the product will not diagnose</p>
+    <section class="cs-sec" id="scoring" aria-labelledby="sc-h">
+      <p class="cs-label">03 · capture more than a score</p>
       <div class="cs-st">
-        <h2 id="ev-h">Even the strongest signal <em>overlaps between groups</em></h2>
-        <p>In the HKLLT study data, average recall of the target words after ten minutes falls with cognitive condition, from 44.9% in the healthy group to 4.9% in Alzheimer’s disease. But the “with risk” and mild NCD groups sit 1.4 points apart. Classifying a person from one score would be unstable, so the product describes and never labels a condition.</p>
-      </div>
-      <div class="nda-banner" role="note" aria-label="Under NDA"><div class="nda-bg" style="background-image:url(assets/nda/blur-evidence.webp)"></div><div class="nda-in"><svg viewBox="0 0 24 24" width="32" height="32" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"></rect><path d="M8 11V7a4 4 0 0 1 8 0v4"></path><circle cx="12" cy="16" r="1.2" fill="currentColor" stroke="none"></circle></svg><b>Under NDA</b><p>Screens and detailed findings are under NDA.</p><a class="btn" href="/Contact">Contact me</a></div></div>
-    </section></div></div></div></div>
-
-    <div class="sc-host"><div class="" data-gx="cs" style="display: contents;"><div class="" style="display: contents;"><div class="" style="display: contents;"><section class="cs-sec" id="scoring" aria-labelledby="sc-h">
-      <p class="cs-label">Scoring before hints · image description</p>
-      <div class="cs-st">
-        <h2 id="sc-h">The status counts only <em>what was said before any hint</em></h2>
-        <p>Each scene has 14 target keywords. The result label is decided by keywords said unaided. Everything after a hint, plus detail, order and speaking efficiency, is reported as supporting evidence, not as the verdict.</p>
+        <h2 id="sc-h">Speech carries <em>far more data than one number</em></h2>
+        <p>A paper test records whether a word was recalled. A spoken test also records when it came, whether it needed a hint, what else was said and how fluently. I split what decides the label from what supports it, so the extra data adds evidence without bending the comparison.</p>
       </div>
       <div class="nda-banner" role="note" aria-label="Under NDA"><div class="nda-bg" style="background-image:url(assets/nda/blur-scoring.webp)"></div><div class="nda-in"><svg viewBox="0 0 24 24" width="32" height="32" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"></rect><path d="M8 11V7a4 4 0 0 1 8 0v4"></path><circle cx="12" cy="16" r="1.2" fill="currentColor" stroke="none"></circle></svg><b>Under NDA</b><p>Screens and detailed findings are under NDA.</p><a class="btn" href="/Contact">Contact me</a></div></div>
-      
-      
     </section>
 
-    <section class="cs-sec" id="layers" aria-labelledby="ly-h">
-      <p class="cs-label">The layered result</p>
+
+    <section class="cs-sec" id="events" aria-labelledby="evt-h">
+      <p class="cs-label">04 · learn from every event</p>
       <div class="cs-st">
-        <h2 id="ly-h">A short verdict at the kiosk, <em>the detail in your own hands</em></h2>
+        <h2 id="evt-h">An analysis skill that turns <em>each event into evidence</em></h2>
+        <p>After the Macau, Fo Tan and Ma On Shan events I built a reusable analysis skill. It reads the platform’s raw export and rebuilds the same workbooks, age-band charts and PDF report every time, so each event is read the same way and events can be compared like for like.</p>
       </div>
-      <div class="cs-side flip">
-        <figure class="cs-scr"><video loop muted class="mock mock--ipadp" src="assets/mock/csc-kiosk-summary.mp4" poster="assets/mock/csc-kiosk-summary-poster.webp" autoplay="" playsinline="" preload="metadata" aria-label="Kiosk summary with the one-line result and a QR code to the detailed report, scrolling through the full screen"></video></figure>
-        <div>
-          <p><b>Layer 1, the kiosk.</b> One label and a QR code. The queue keeps moving, and the detail stays private.</p>
-          <p><b>Layer 2, the phone.</b> Each part against the same-age average, one plain reading per part, a path to healthcare staff.</p>
-          <p><b>Layer 3, over time.</b> A three-month retest reminder, so the next result can be read against your own last one.</p>
-          <p><b>Still open:</b> what the low-score state should look like when nobody is beside the person reading it.</p>
-        </div>
+      <div class="cs-impact" style="margin-top: var(--s-5); text-align: center;">
+        <div><b>65</b><span>Macau · 26 Sep 2026 · with MADA</span></div>
+        <div><b>69</b><span>Pong Oi Lan’s office, Fo Tan · 17 Oct 2026</span></div>
+        <div><b>56</b><span>MOSTown, Ma On Shan · 25 Oct 2026</span></div>
       </div>
+      <div class="cs-panel"><div class="cs-cards" style="--n:4">
+        <div><p class="k">01 · Extract</p><b>Speech and scores</b><p>Transcripts, word lists, keyword states and task scores for every session.</p></div>
+        <div><p class="k">02 · Clean</p><b>Same rules every time</b><p>Staff tests removed, the later same-day retest kept, people 60 and over in the main analysis.</p></div>
+        <div><p class="k">03 · Compare</p><b>Against the age norms</b><p>Each person plotted on the age-band chart, and each event against the others.</p></div>
+        <div><p class="k">04 · Report</p><b>Workbook, charts, PDF</b><p>The same layout for every event, ready for the team and partners.</p></div>
+      </div></div>
+      <h3 class="t-h3" style="margin: var(--s-6) 0 0;">What the charts showed</h3>
+      <div class="nda-banner" role="note" aria-label="Under NDA"><div class="nda-bg" style="background-image:url(assets/nda/blur-evidence.webp)"></div><div class="nda-in"><svg viewBox="0 0 24 24" width="32" height="32" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"></rect><path d="M8 11V7a4 4 0 0 1 8 0v4"></path><circle cx="12" cy="16" r="1.2" fill="currentColor" stroke="none"></circle></svg><b>Under NDA</b><p>Screens and detailed findings are under NDA.</p><a class="btn" href="/Contact">Contact me</a></div></div>
+      <h3 class="t-h3" style="margin: var(--s-6) 0 0;">What the data is for</h3>
+      <div class="cs-panel"><div class="cs-cards" style="--n:2">
+        <div><p class="k">Validate</p><b>Do the clinical age norms fit here?</b><p>Plotting local older adults against the age-band means shows, band by band, whether the reference holds for Hong Kong and Macau.</p></div>
+        <div><p class="k">Train</p><b>Labelled speech for the model</b><p>Every session adds transcripts, keyword states and timing to the data the speech model learns from.</p></div>
+      </div></div>
     </section>
 
     <section class="cs-sec" id="takeaway" aria-labelledby="t-h">
       <p class="cs-label">Takeaway</p>
       <div class="cs-st">
-        <h2 id="t-h">A result has to be right before it can be explained, <em>and the low score decides the layout</em></h2>
-        <p>The research behind these rules is my UCL thesis: people did not want the model explained. They wanted to know what to do next.</p>
+        <h2 id="t-h">A score is useful when it is compared with the right people, <em>and then with yourself</em></h2>
+        <p>My UCL thesis found people did not want the model explained. They wanted to know where they stand and what to do next. Standardising against age answers the first. Tracking change answers the second.</p>
       </div>
     </section>
 
+    
+
+    
         <section class="cs-next" id="see-next" aria-labelledby="sn-h">
       <p class="cs-label" id="sn-h">See next</p>
       <div class="cs-fan">
