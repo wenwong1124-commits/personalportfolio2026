@@ -360,11 +360,10 @@ html .v2 video.mock.mock[src*="mock/handsync-walkthrough"]{ clip-path:inset(1% 1
   <ul>
     <li><a href="#context" data-sec="context">Context</a></li>
     <li><a href="#before" data-sec="before">Before</a></li>
+    <li><a href="#flow" data-sec="flow">After</a></li>
     <li><a href="#entry" data-sec="entry">Entry</a></li>
     <li><a href="#audio" data-sec="audio">Audio check</a></li>
     <li><a href="#invites" data-sec="invites">Self-test</a></li>
-    <li><a href="#live" data-sec="live">Live sessions</a></li>
-    <li><a href="#portal" data-sec="portal">Portal</a></li>
     <li><a href="#participant" data-sec="participant">Participant</a></li>
     <li><a href="#impact" data-sec="impact">Impact</a></li>
     <li><a href="#see-next" data-sec="see-next">See next</a></li>
@@ -403,12 +402,12 @@ html .v2 video.mock.mock[src*="mock/handsync-walkthrough"]{ clip-path:inset(1% 1
       </div>
     </div>
     <p class="cs-label" style="margin-top: var(--s-7);">Impact</p>
-      <div class="cs-impact">
-        <div><b>190</b><span>older adults screened in pilot testing across 3 community events (65 + 69 + 56)</span></div>
-        <div><b>~48 hrs</b><span>of one-to-one nurse time the same 190 screenings would take at about 4 people an hour</span></div>
-        <div><b>4.6×</b><span>more people an hour in Macau (65 in about 3.5 hours) than one nurse testing one at a time</span></div>
-        <div><b>56 to 69</b><span>people per event, several iPads in parallel, scored automatically</span></div>
-        <div><b>1</b><span>app for every event, configured, not rebuilt</span></div>
+      <div class="cs-impact" style="display: flex; gap: 88px; width: 100%">
+        <div style="width: 100%"><b>190</b><span>older adults screened in pilot testing across 3 community events</span></div>
+        
+        <div style="width: 100%"><b>4.6×</b><span>more people an hour than one nurse testing one at a time</span></div>
+        
+        
       </div>
   </section>
   </div>
@@ -417,7 +416,7 @@ html .v2 video.mock.mock[src*="mock/handsync-walkthrough"]{ clip-path:inset(1% 1
   <div class="cs-st"><h2 id="before-h">Scattered tests, <em>with results that lived in an inbox</em></h2><p>The screening itself worked. Everything around it, for the people running it, did not.</p></div>
   <div class="grid reveal" style="margin-top: var(--s-5); row-gap: var(--s-4);">
     <div class="col-12">
-      <div style="border-top: 1px solid var(--rule-strong);">
+      <div style="border-top: 1px solid var(--rule-strong); display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: repeat(2, minmax(0, 1fr))">
         <div class="uirow" data-lead="1"><span class="uidot" aria-hidden="true" style="background: var(--tint-1);"></span><span><b>Scattered tests</b><i>Each event or partner got its own build, flow and report, so nothing carried over to the next one</i></span></div>
         <div class="uirow"><span class="uidot" aria-hidden="true" style="background: var(--tint-2);"></span><span><b>Results only as email records</b><i>No place for staff to search, compare or act on a result, and nothing a clinician could review in detail</i></span></div>
         <div class="uirow"><span class="uidot" aria-hidden="true" style="background: var(--tint-3);"></span><span><b>No self-test or follow-up</b><i>No way to invite someone to test at home, see whether they did, or remind them</i></span></div>
@@ -425,112 +424,78 @@ html .v2 video.mock.mock[src*="mock/handsync-walkthrough"]{ clip-path:inset(1% 1
       </div>
     </div>
   </div>
-  <div class="reveal flowstrip" id="flow" style="margin-top: var(--s-6);">
+  </section>
+<div><hr class="bleed-rule"></div><section class="wrap band" id="flow" aria-labelledby="flow-h" data-screen-label="After" style="padding-top: var(--s-6);">
+  <p class="cs-label">after</p>
+  <div class="cs-st"><h2 id="flow-h">One flow, <em>four steps</em></h2><p>The new test and test management flow, from the first login to a clinician reviewing the transcript.</p></div>
+  <div class="reveal flowstrip" style="margin-top: var(--s-5);">
     <div class="flowstep"><span class="n">01</span><b>Entry</b><i>Event screening or self-test</i></div>
     <div class="flowstep"><span class="n">02</span><b>Audio and mic check</b><i>Before the first question</i></div>
     <div class="flowstep"><span class="n">03</span><b>Self-test links</b><i>Track progress, send reminders</i></div>
-    <div class="flowstep"><span class="n">04</span><b>Live sessions</b><i>Oversee every iPad at once</i></div>
-    <div class="flowstep"><span class="n">05</span><b>Admin portal</b><i>Triage, detail, transcripts, history</i></div>
+    <div class="flowstep"><span class="n">04</span><b>Admin portal</b><i>Live sessions, results, transcripts, history</i></div>
   </div>
   </section>
-<div><hr class="bleed-rule"></div><section class="wrap band" id="entry" aria-labelledby="entry-h" data-screen-label="Entry" style="padding-top: var(--s-6);">
+
+<section class="wrap band" id="entry" aria-labelledby="entry-h" data-screen-label="Entry" style="padding-top: var(--s-6);">
   <p class="cs-label">01 · entry</p>
-  <div class="cs-st"><h2 id="entry-h">One way in, <em>two ways to screen</em></h2><p>Staff log in once, then choose where the test happens. Same assessments, same results, different starting point.</p></div>
+  <div class="cs-st"><h2 id="entry-h">One way in, <em>two ways to screen</em></h2><p>Log in once, then choose where the test happens.</p></div>
   <div class="grid dec-xl reveal" style="row-gap: var(--s-3); padding: var(--s-5) 0; margin-top: var(--s-5); border-top: 1px solid var(--rule);">
     <div class="col-7" style="align-self: center;">
       <p class="t-micro" style="margin: 0px; color: var(--accent); letter-spacing: 0.1em;">Staff · centre account</p>
-      <h3 class="t-h3" style="margin: var(--s-2) 0 0;">Log in, then pick event screening or a self-test at home</h3>
-      <p class="t-small" style="margin: var(--s-3) 0 0; color: var(--ink-2);">Staff sign in with a centre account and 2-step verification, then choose <strong style="color: var(--ink); font-weight: 500;">Start on-site device</strong> for an event or <strong style="color: var(--ink); font-weight: 500;">Send test link</strong> for someone to test at home.</p>
-      <p class="t-small" style="margin: var(--s-3) 0 0; color: var(--ink-2);"><strong style="color: var(--ink); font-weight: 500;">Why:</strong> every new event used to mean a new build. Now an event is a setting staff choose, and every session lands in the same records.</p>
-      <p class="t-small" style="margin: var(--s-3) 0 0; color: var(--ink-3);">Trade-off: one extra screen before the first test. In return, no event needs its own version again.</p>
+      <h3 class="t-h3" style="margin: var(--s-2) 0 0;">Log in, then pick event or home</h3>
+      <p class="t-small" style="margin: var(--s-3) 0 0; color: var(--ink-2);">Centre account with 2-step verification, then <strong style="color: var(--ink); font-weight: 500;">Start on-site device</strong> or <strong style="color: var(--ink); font-weight: 500;">Send test link</strong>.</p>
+      <p class="t-small" style="margin: var(--s-3) 0 0; color: var(--ink-2);">Every event is now a setting, not a new build.</p>
     </div>
     <div class="col-5" style="align-self: center;"><div class="plate plate--wide"><div style="width: 100%; max-width: 400px;"><img class="mock mock--ipadp" src="assets/mock/csc-staff-login.webp" alt="Staff login with 2-step verification" loading="lazy" data-zoom=""></div></div><span class="fig">login, then two ways in</span></div>
   </div>
-  </section>
-<div><hr class="bleed-rule"></div><section class="wrap band" id="audio" aria-labelledby="audio-h" data-screen-label="Audio check" style="padding-top: var(--s-6);">
+  </section><div><hr class="bleed-rule"></div><section class="wrap band" id="audio" aria-labelledby="audio-h" data-screen-label="Audio check" style="padding-top: var(--s-6);">
   <p class="cs-label">02 · audio and mic check</p>
-  <div class="cs-st"><h2 id="audio-h">A voice test fails <em>if the audio fails first</em></h2><p>At an event or at home, bad sound is the main reason an analysis fails. The check runs before the first question, so the failure never reaches the participant.</p></div>
+  <div class="cs-st"><h2 id="audio-h">A voice test fails <em>if the audio fails first</em></h2><p>Bad sound is the main reason an analysis fails, so it is checked first.</p></div>
   <div class="grid dec-xl reveal" style="row-gap: var(--s-3); padding: var(--s-5) 0; margin-top: var(--s-5); border-top: 1px solid var(--rule);">
     <div class="col-7" style="align-self: center;">
       <p class="t-micro" style="margin: 0px; color: var(--accent); letter-spacing: 0.1em;">Event and home screening</p>
-      <h3 class="t-h3" style="margin: var(--s-2) 0 0;">Four checks, then a speaker and mic test</h3>
-      <p class="t-small" style="margin: var(--s-3) 0 0; color: var(--ink-2);">Four checks: AI connection, mic permission, audio permission and network. Then a chime to test the speaker, a record and play back test for the mic, and guidance for each operating system when the mic is blocked.</p>
-      <p class="t-small" style="margin: var(--s-3) 0 0; color: var(--ink-2);"><strong style="color: var(--ink); font-weight: 500;">Why:</strong> in a noisy hall or on a home tablet, a failed analysis feels like a failed test. Catching it first protects people from a failure they would blame on themselves.</p>
-      <p class="t-small" style="margin: var(--s-3) 0 0; color: var(--ink-3);">Trade-off: about 30 seconds, run once per device at an event, not once per person.</p>
+      <h3 class="t-h3" style="margin: var(--s-2) 0 0;">Check the sound before the first question</h3>
+      <p class="t-small" style="margin: var(--s-3) 0 0; color: var(--ink-2);">AI connection, mic, audio and network, then a speaker chime and a mic playback test.</p>
+      <p class="t-small" style="margin: var(--s-3) 0 0; color: var(--ink-2);">About 30 seconds per device, so a bad mic never looks like a failed test.</p>
     </div>
-    <div class="col-5" style="align-self: center;"><div class="plate plate--wide"><div style="display: grid; grid-template-columns: 1fr 1fr; gap: var(--s-3); width: 100%; align-items: start;"><video loop muted class="mock mock--ipadp" src="assets/mock/csc-system-check.mp4" poster="assets/mock/csc-system-check-poster.webp" autoplay="" playsinline="" preload="metadata" aria-label="System setup check, scrolling through the full screen"></video><video loop muted class="mock mock--ipadp" src="assets/mock/csc-audio-check.mp4" poster="assets/mock/csc-audio-check-poster.webp" autoplay="" playsinline="" preload="metadata" aria-label="Participant audio check, scrolling through the full screen"></video></div></div><span class="fig">system check, then the audio and mic check</span></div>
+    <div class="col-5" style="align-self: center;"><div class="plate plate--wide"><div style="display: grid; grid-template-columns: 1fr 1fr; gap: var(--s-3); width: 100%; align-items: center;"><video autoplay="" muted="" loop="" playsinline="" class="mock mock--ipadp" src="assets/mock/csc-system-check.mp4" poster="assets/mock/csc-system-check-poster.webp" preload="metadata" aria-label="System setup check, scrolling through the full screen"></video><img class="mock mock--ipadp" src="assets/mock/csc-voice-popup.webp" alt="Voice test popup after pressing start: speaker and microphone checks before the test begins" loading="lazy" data-zoom=""></div></div><span class="fig">system check, then the voice test popup on start</span></div>
   </div>
-  </section>
-<div><hr class="bleed-rule"></div><section class="wrap band" id="invites" aria-labelledby="invites-h" data-screen-label="Self-test links" style="padding-top: var(--s-6);">
+  </section><div><hr class="bleed-rule"></div><section class="wrap band" id="invites" aria-labelledby="invites-h" data-screen-label="Self-test links" style="padding-top: var(--s-6);">
   <p class="cs-label">03 · self-test links</p>
-  <div class="cs-st"><h2 id="invites-h">Invite, track, <em>and follow up</em></h2><p>Home testing only works if staff know who has done it. Each link is a record staff can watch and act on.</p></div>
+  <div class="cs-st"><h2 id="invites-h">Invite, track, <em>and follow up</em></h2><p>Every home test link is a record staff can watch and act on.</p></div>
   <div class="grid dec-xl reveal" style="row-gap: var(--s-3); padding: var(--s-5) 0; margin-top: var(--s-5); border-top: 1px solid var(--rule);">
     <div class="col-7" style="align-self: center;">
       <p class="t-micro" style="margin: 0px; color: var(--accent); letter-spacing: 0.1em;">Staff · invitations</p>
-      <h3 class="t-h3" style="margin: var(--s-2) 0 0;">Send test links, then see who opened, finished or needs a nudge</h3>
-      <p class="t-small" style="margin: var(--s-3) 0 0; color: var(--ink-2);">Add several phone numbers, pick a channel (WhatsApp, WeChat, SMS or email), choose one or more assessments, and send now or schedule.</p>
-      <p class="t-small" style="margin: var(--s-3) 0 0; color: var(--ink-2);">The send log shows <strong style="color: var(--ink); font-weight: 500;">not opened, opened, completed</strong> and flags <strong style="color: var(--ink); font-weight: 500;">needs follow-up</strong>, filterable by date, test, status and result. Staff send reminders from there, and a retest reminder goes out after 3 months.</p>
-      <p class="t-small" style="margin: var(--s-3) 0 0; color: var(--ink-3);">Trade-off: staff see a result band, not the clinical detail. Enough to follow up, not enough to over-interpret.</p>
+      <h3 class="t-h3" style="margin: var(--s-2) 0 0;">Send links, track status, remind</h3>
+      <p class="t-small" style="margin: var(--s-3) 0 0; color: var(--ink-2);">WhatsApp, WeChat, SMS or email, sent now or scheduled.</p>
+      <p class="t-small" style="margin: var(--s-3) 0 0; color: var(--ink-2);">Status shows <strong style="color: var(--ink); font-weight: 500;">not opened, opened, completed</strong>, with a <strong style="color: var(--ink); font-weight: 500;">needs follow-up</strong> flag and a 3-month retest reminder.</p>
     </div>
-    <div class="col-5" style="align-self: center;"><div class="plate plate--wide"><div style="display: grid; grid-template-columns: 1fr 1fr; gap: var(--s-3); width: 100%; align-items: start;"><video loop muted class="mock mock--ipadp" src="assets/mock/csc-send-links.mp4" poster="assets/mock/csc-send-links-poster.webp" autoplay="" playsinline="" preload="metadata" aria-label="Send test links form, scrolling through the full screen"></video><video loop muted class="mock mock--ipadp" src="assets/mock/csc-send-log.mp4" poster="assets/mock/csc-send-log-poster.webp" autoplay="" playsinline="" preload="metadata" aria-label="Sent test records with status and follow-up flags, scrolling through the full screen"></video></div></div><span class="fig">send links, then track them</span></div>
+    <div class="col-5" style="align-self: center;"><div class="plate plate--wide"><div style="display: grid; grid-template-columns: 1fr 1fr; gap: var(--s-3); width: 100%; align-items: start;"><video autoplay="" muted="" loop="" playsinline="" class="mock mock--ipadp" src="assets/mock/csc-send-links.mp4" poster="assets/mock/csc-send-links-poster.webp" preload="metadata" aria-label="Send test links form, scrolling through the full screen"></video><video autoplay="" muted="" loop="" playsinline="" class="mock mock--ipadp" src="assets/mock/csc-send-log.mp4" poster="assets/mock/csc-send-log-poster.webp" preload="metadata" aria-label="Sent test records with status and follow-up flags, scrolling through the full screen"></video></div></div><span class="fig">send links, then track them</span></div>
   </div>
   <div class="grid dec-xl reveal" style="row-gap: var(--s-3); padding: var(--s-5) 0; margin-top: var(--s-5); border-top: 1px solid var(--rule);">
     <div class="col-7" style="align-self: center;">
       <p class="t-micro" style="margin: 0px; color: var(--accent); letter-spacing: 0.1em;">Participant · at home</p>
       <h3 class="t-h3" style="margin: var(--s-2) 0 0;">An invitation that explains itself</h3>
-      <p class="t-small" style="margin: var(--s-3) 0 0; color: var(--ink-2);">The message says what the test is, how long it takes and that it is private, with one link to start. The same audio and mic check runs before the first question.</p>
+      <p class="t-small" style="margin: var(--s-3) 0 0; color: var(--ink-2);">What the test is, how long it takes, and one link to start.</p>
     </div>
     <div class="col-5" style="align-self: center;"><div class="plate plate--wide"><div style="width: 100%; max-width: 260px; margin: 0 auto;"><img class="mock mock--phone" src="assets/mock/csc-invite-email-r2.webp" alt="Test invitation message on a phone" loading="lazy" data-zoom=""></div></div><span class="fig">the invitation a participant receives</span></div>
   </div>
   </section>
-<div><hr class="bleed-rule"></div><section class="wrap band" id="live" aria-labelledby="live-h" data-screen-label="Live sessions" style="padding-top: var(--s-6);">
-  <p class="cs-label">04 · live sessions</p>
-  <div class="cs-st"><h2 id="live-h">One person, <em>a room full of iPads</em></h2><p>At a public event, several older adults screen at once while a few staff move between them. Staff need to see every session at a glance, step in when someone stops, and free each iPad for the next person.</p></div>
-  <div class="grid reveal" style="row-gap: var(--s-4); margin-top: var(--s-5);">
-    <div class="col-12">
-      <div class="lv-board" role="img" aria-label="Illustrative live sessions view: six iPad tiles, each with the current task, step, progress and a status of in progress, needs help, done, stuck or free"><div class="lv-tile lv-ok"><div class="lv-top"><b>iPad 1</b><span class="lv-pill">In progress</span></div><p class="lv-who">Participant A</p><p class="lv-task">Story recall · step 4/6</p><div class="lv-bar"><i style="width:67%"></i></div><p class="lv-note">3m 10s elapsed</p></div><div class="lv-tile lv-help"><div class="lv-top"><b>iPad 2</b><span class="lv-pill">Needs help</span></div><p class="lv-who">Participant B</p><p class="lv-task">Image description · step 2/4</p><div class="lv-bar"><i style="width:50%"></i></div><p class="lv-note">Silent for 74s</p></div><div class="lv-tile lv-done"><div class="lv-top"><b>iPad 3</b><span class="lv-pill">Done</span></div><p class="lv-who">Participant C</p><p class="lv-task">Calculation · step 5/5</p><div class="lv-bar"><i style="width:100%"></i></div><p class="lv-note">Result ready</p></div><div class="lv-tile lv-stuck"><div class="lv-top"><b>iPad 4</b><span class="lv-pill">Stuck</span></div><p class="lv-who">Participant D</p><p class="lv-task">Audio check · step 1/4</p><div class="lv-bar"><i style="width:25%"></i></div><p class="lv-note">Mic blocked</p></div><div class="lv-tile lv-ok"><div class="lv-top"><b>iPad 5</b><span class="lv-pill">In progress</span></div><p class="lv-who">Participant E</p><p class="lv-task">Grocery shopping · step 3/6</p><div class="lv-bar"><i style="width:50%"></i></div><p class="lv-note">2m 45s elapsed</p></div><div class="lv-tile lv-free"><div class="lv-top"><b>iPad 6</b><span class="lv-pill">Free</span></div><p class="lv-who">Waiting</p><p class="lv-task">Ready for next person · step 0/1</p><div class="lv-bar"><i style="width:0%"></i></div><p class="lv-note">Kiosk idle</p></div></div>
-      <span class="fig">illustrative: the live view, one tile per iPad</span>
-    </div>
-  </div>
-  <div class="cs-cards reveal" style="--n: 3; margin-top: var(--s-5);">
-    <div><p class="k">Track</p><b>Every session at once</b><p>Each iPad shows who is on it, the task, the step and time elapsed, so progress is visible without walking the room.</p></div>
-    <div><p class="k">Intervene</p><b>Signals, not guesswork</b><p>A participant who goes silent, or an iPad whose mic fails, is raised as needs help or stuck, so staff go to the right person first.</p></div>
-    <div><p class="k">Help</p><b>Keep the queue moving</b><p>Finished sessions show done and free the kiosk for the next person, while results go straight into the portal.</p></div>
-  </div>
-  </section>
-<div><hr class="bleed-rule"></div><section class="wrap band" id="portal" aria-labelledby="portal-h" data-screen-label="Admin portal" style="padding-top: var(--s-6);">
-  <p class="cs-label">05 · admin portal</p>
-  <div class="cs-st"><h2 id="portal-h">From an email record <em>to a follow-up decision</em></h2><p>A screening result only has value if someone acts on it. I reframed the portal brief from what the dashboard should show to what a follow-up decision needs, then had five clinicians and frontline staff sort the items themselves.</p></div>
-  <div class="grid reveal" style="row-gap: var(--s-4); margin-top: var(--s-5);">
-    <div class="col-6"><figure class="cs-scr" style="margin: 0;"><img src="assets/research/p19-3.webp" alt="Dashboard: active sessions, completed today, a needs attention queue, a live now panel and who the centre is reaching" loading="lazy" data-zoom="" style="width: 100%; height: auto; display: block;"></figure><span class="fig">dashboard: the needs attention queue and live sessions</span></div>
-    <div class="col-6"><figure class="cs-scr" style="margin: 0;"><img src="assets/research/p19-1.webp" alt="Participants: invitations with status, and a new invitation panel to pick people, assessments and when to send" loading="lazy" data-zoom="" style="width: 100%; height: auto; display: block;"></figure><span class="fig">participants: invitations, status and new invitations</span></div>
-  </div>
-  <div class="cs-cards reveal" style="--n: 3; margin-top: var(--s-5);">
-    <div><p class="k">Admins</p><b>Track results</b><p>A prioritised needs attention queue and a next step they are allowed to take, instead of an inbox of emails.</p></div>
-    <div><p class="k">Clinicians</p><b>A detailed version with transcripts</b><p>Each flagged result opens to the task detail, the transcript and the audio, one tap from the flag, for clinical analysis.</p></div>
-    <div><p class="k">Both</p><b>Longitudinal records</b><p>Every session joins the same participant record, so a retest is read against the last one, not on its own.</p></div>
-  </div>
-  <div class="reveal" style="margin-top: var(--s-5);"><div class="nda-banner" role="note" aria-label="Under NDA"><div class="nda-bg" style="background-image:url(assets/nda/blur-portal.webp)"></div><div class="nda-in"><svg viewBox="0 0 24 24" width="32" height="32" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"></rect><path d="M8 11V7a4 4 0 0 1 8 0v4"></path><circle cx="12" cy="16" r="1.2" fill="currentColor" stroke="none"></circle></svg><b>Under NDA</b><p>Results detail and transcript screens are under NDA.</p><a class="btn" href="/Contact">Contact me</a></div></div></div>
-  <div class="cs-impact" style="margin-top: var(--s-6); text-align: center;">
-    <div><b>4 pages</b><span>agreed structure, every feature traceable to a sorted card</span></div>
-    <div><b>2 roles</b><span>one platform, navigation composed by role</span></div>
-    <div><b>5</b><span>clinicians and frontline staff, interviewed, sorted and walked through</span></div>
-  </div>
-  </section>
+
+
 <div><hr class="bleed-rule"></div><section class="wrap band" id="participant" aria-labelledby="participant-h" data-screen-label="Participant" style="padding-top: var(--s-6);">
   <p class="cs-label">and for the participant</p>
-  <div class="cs-st"><h2 id="participant-h">A result they keep, <em>not a screen they lose</em></h2><p>The participant side stayed short on purpose. Three fields after the test so the result can be compared with people their own age, a summary at the kiosk, and the detailed report on their own phone.</p></div>
+  <div class="cs-st"><h2 id="participant-h">A result they keep, <em>not a screen they lose</em></h2><p>Three fields after the test, a summary at the kiosk, and the report on their phone.</p></div>
   <div class="grid dec-xl reveal" style="row-gap: var(--s-3); padding: var(--s-5) 0; margin-top: var(--s-5); border-top: 1px solid var(--rule);">
     <div class="col-7" style="align-self: center;">
       <p class="t-micro" style="margin: 0px; color: var(--accent); letter-spacing: 0.1em;">Participant · at the end</p>
       <h3 class="t-h3" style="margin: var(--s-2) 0 0;">Summary at the kiosk, detail on their phone</h3>
-      <p class="t-small" style="margin: var(--s-3) 0 0; color: var(--ink-2);">The kiosk shows a one-line result and a unique QR code. Scanning it opens the detailed report on the participant's phone, so the iPad is free for the next person. Adding a phone number unlocks WhatsApp delivery and tracking over time.</p>
-      <p class="t-small" style="margin: var(--s-3) 0 0; color: var(--ink-3);">The full result logic is in <a href="/CogniSpeakResults">Case 3: the result</a>.</p>
+      <p class="t-small" style="margin: var(--s-3) 0 0; color: var(--ink-2);">A one-line result and a QR code; the full report opens on their own phone.</p>
+      <p class="t-small" style="margin: var(--s-3) 0 0; color: var(--ink-3);">Full result logic: <a href="/CogniSpeakResults">Case 3</a>.</p>
     </div>
-    <div class="col-5" style="align-self: center;"><div class="plate plate--wide"><div style="display: grid; grid-template-columns: 1fr 1fr; gap: var(--s-3); width: 100%; align-items: start;"><video loop muted class="mock mock--ipadp" src="assets/mock/csc-kiosk-summary.mp4" poster="assets/mock/csc-kiosk-summary-poster.webp" autoplay="" playsinline="" preload="metadata" aria-label="Kiosk summary with QR, scrolling through the full screen"></video><img class="mock mock--ipadp" src="assets/mock/csc-demographics.webp" alt="Demographics screen: gender, birth year, education and district, asked after the test" loading="lazy" data-zoom=""></div></div><span class="fig">kiosk summary with QR, and three demographic fields asked last</span></div>
+    <div class="col-5" style="align-self: center;"><div class="plate plate--wide"><div style="display: grid; grid-template-columns: 1.625fr 1fr; gap: var(--s-3); width: 100%; align-items: center;"><video autoplay muted loop playsinline class="mock mock--ipadp" src="assets/mock/csc-kiosk-summary.mp4" poster="assets/mock/csc-kiosk-summary-poster.webp" preload="metadata" aria-label="Kiosk summary with QR, scrolling through the full screen"></video><video autoplay muted loop playsinline class="mock mock--phone" src="assets/mock/report-above-r2.mp4" poster="assets/mock/report-above-poster-r2.webp" preload="metadata" aria-label="Community phone report, above the age-group average, scrolling through the full screen"></video></div></div><span class="fig">kiosk summary with QR, then the report on their phone</span></div>
   </div>
-  </section>
-<div><hr class="bleed-rule"></div><section class="wrap band" id="impact" aria-labelledby="imp-h" data-screen-label="Impact" style="padding-top: var(--s-6);">
+  </section><div><hr class="bleed-rule"></div><section class="wrap band" id="impact" aria-labelledby="imp-h" data-screen-label="Impact" style="padding-top: var(--s-6);">
   <div class="grid">
     <div class="col-12 reveal">
       <p class="cs-label">the impact</p>
@@ -556,7 +521,9 @@ html .v2 video.mock.mock[src*="mock/handsync-walkthrough"]{ clip-path:inset(1% 1
         <a class="btn btn--outline" href="/#work">Back to the work</a>
       </div>
     </div>
-  </div></section><div class="cs-col">
+  </div></section>
+
+<div class="cs-col">
     <section class="cs-next" id="see-next" aria-labelledby="sn-h">
       <p class="cs-label" id="sn-h">See next</p>
       <div class="cs-fan">
