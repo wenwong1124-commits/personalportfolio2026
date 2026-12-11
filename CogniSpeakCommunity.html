@@ -323,6 +323,12 @@ html .v2 video.mock.mock:is([src*="mock/csc-"],[src*="mock/hkllt-res-"]){ clip-p
 html .v2 video.mock.mock[src*="mock/hkllt-overview"]{ clip-path:inset(1% 1.1% 1.1% 1% round 5.4% / 7.1%) }
 html .v2 video.mock.mock[src*="mock/handsync-walkthrough"]{ clip-path:inset(1% 1.1% 1.1% 0.9% round 5.6% / 7.3%) }
 </style>
+<style data-from="edits">
+@media (min-width:900px){
+  #decisions .grid.dec-xl{ grid-template-columns:minmax(0,1fr) calc(1.25 * (5 * (100% - 11 * 24px) / 12 + 4 * 24px)) }
+  #decisions .grid.dec-xl > *{ grid-column:auto }
+}
+</style>
 </head>
 <body>
 <div id="dc-root"><div class="sc-host"><div class="v2" data-gx="cs"><a class="sr-only" href="#context">Skip to the case study</a><header class="lp-top">
@@ -403,10 +409,7 @@ html .v2 video.mock.mock[src*="mock/handsync-walkthrough"]{ clip-path:inset(1% 1
         <div class="uirow"><span class="uidot" aria-hidden="true" style="background: var(--tint-4);"></span><span><b>Comparisons with no basis</b><i>"You are ahead of people your age", without ever asking the participant's age</i></span></div>
       </div>
     </div>
-    <div class="col-5" style="align-self: center;">
-      <div class="plate plate--wide"><div class="shotslot" style="--ar: 4/3;"><div class="nda-lock" role="img" aria-label="Under NDA: Legacy report screen, with the peer verdict circled"><svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"></rect><path d="M8 11V7a4 4 0 0 1 8 0v4"></path><circle cx="12" cy="16" r="1.2" fill="currentColor" stroke="none"></circle></svg><b>Under NDA</b><span>Legacy report screen, with the peer verdict circled</span></div></div></div>
-      <span class="fig">3 of 14 testers noticed a peer comparison with no age asked</span>
-    </div>
+    
   </div></section><div><hr class="bleed-rule"></div><section class="wrap band" id="discovery" aria-labelledby="dis-h" data-screen-label="Discovery" style="padding-top: var(--s-6);">
   <p class="cs-label">the discovery</p>
   <div class="cs-st"><h2 id="dis-h">In a community setting, <em>trust breaks before usability does</em></h2><p>The top two problems were not about layout. An older adult who sees an error code or an unfounded verdict does not come back, however clean the UI is.</p></div>
@@ -430,7 +433,7 @@ html .v2 video.mock.mock[src*="mock/handsync-walkthrough"]{ clip-path:inset(1% 1
         <div class="chartrow"><div class="lab"><span class="t-small" style="color: var(--ink);">Analysis fails silently</span><span class="t-small" style="color: var(--accent-vivid); font-weight: 500;">15.0 · P0</span></div><div class="track" style="--fill: var(--accent-vivid);"><span style="--w: 60%;"></span></div></div>
         <div class="chartrow"><div class="lab"><span class="t-small" style="color: var(--ink);">Report claims more than the data supports</span><span class="t-small" style="color: var(--accent-vivid); font-weight: 500;">12.0 · P0</span></div><div class="track" style="--fill: var(--accent-vivid);"><span style="--w: 48%;"></span></div></div>
       </div>
-      <div style="margin-top: var(--s-4);"><div class="plate plate--wide"><div class="shotslot" style="--ar: 16/9;"><div class="nda-lock" role="img" aria-label="Under NDA: Affinity board and priority table from the Aug 2026 synthesis"><svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"></rect><path d="M8 11V7a4 4 0 0 1 8 0v4"></path><circle cx="12" cy="16" r="1.2" fill="currentColor" stroke="none"></circle></svg><b>Under NDA</b><span>Affinity board and priority table from the Aug 2026 synthesis</span></div></div></div></div>
+      
     </div>
   </div>
 
@@ -462,7 +465,7 @@ html .v2 video.mock.mock[src*="mock/handsync-walkthrough"]{ clip-path:inset(1% 1
       <div class="col-5" style="align-self: center;"><div class="plate plate--wide"><div style="width: 100%; max-width: 320px;"><img class="mock mock--ipadp" src="assets/mock/csc-staff-login.webp" alt="Staff login with 2-step verification" loading="lazy" data-zoom=""></div></div><span class="fig">login, then two ways in</span></div>
     </div>
     
-    <div class="grid" style="row-gap: var(--s-3); padding: var(--s-5) 0; border-top: 1px solid var(--rule);">
+    <div class="grid dec-xl" style="row-gap: var(--s-3); padding: var(--s-5) 0; border-top: 1px solid var(--rule);">
       <div class="col-7" style="align-self: center;">
         <p class="t-micro" style="margin: 0px; color: var(--accent); letter-spacing: 0.1em;">Decision 2 · staff · see who needs you</p>
         <h3 class="t-h3" style="margin: var(--s-2) 0 0;">An invitation and follow-up console</h3>
@@ -473,7 +476,7 @@ html .v2 video.mock.mock[src*="mock/handsync-walkthrough"]{ clip-path:inset(1% 1
       <div class="col-5" style="align-self: center;"><div class="plate plate--wide"><div style="display: grid; grid-template-columns: 1fr 1fr; gap: var(--s-3); width: 100%; align-items: start;"><video loop muted class="mock mock--ipadp" src="assets/mock/csc-send-links.mp4" poster="assets/mock/csc-send-links-poster.webp" autoplay="" playsinline="" preload="metadata" aria-label="Send test links form, scrolling through the full screen"></video><video loop muted class="mock mock--ipadp" src="assets/mock/csc-send-log.mp4" poster="assets/mock/csc-send-log-poster.webp" autoplay="" playsinline="" preload="metadata" aria-label="Sent test records with status and follow-up flags, scrolling through the full screen"></video></div></div><span class="fig">invite, then track</span></div>
     </div>
     
-    <div class="grid" style="row-gap: var(--s-3); padding: var(--s-5) 0; border-top: 1px solid var(--rule);">
+    <div class="grid dec-xl" style="row-gap: var(--s-3); padding: var(--s-5) 0; border-top: 1px solid var(--rule);">
       <div class="col-7" style="align-self: center;">
         <p class="t-micro" style="margin: 0px; color: var(--accent); letter-spacing: 0.1em;">Decision 3 · staff · catch failure early</p>
         <h3 class="t-h3" style="margin: var(--s-2) 0 0;">A system check before the first question</h3>
@@ -484,7 +487,7 @@ html .v2 video.mock.mock[src*="mock/handsync-walkthrough"]{ clip-path:inset(1% 1
       <div class="col-5" style="align-self: center;"><div class="plate plate--wide"><div style="display: grid; grid-template-columns: 1fr 1fr; gap: var(--s-3); width: 100%; align-items: start;"><video loop muted class="mock mock--ipadp" src="assets/mock/csc-system-check.mp4" poster="assets/mock/csc-system-check-poster.webp" autoplay="" playsinline="" preload="metadata" aria-label="System setup check, scrolling through the full screen"></video><video loop muted class="mock mock--ipadp" src="assets/mock/csc-audio-check.mp4" poster="assets/mock/csc-audio-check-poster.webp" autoplay="" playsinline="" preload="metadata" aria-label="Participant audio check, scrolling through the full screen"></video></div></div><span class="fig">staff system check, then the participant audio check</span></div>
     </div>
     
-    <div class="grid" style="row-gap: var(--s-3); padding: var(--s-5) 0; border-top: 1px solid var(--rule);">
+    <div class="grid dec-xl" style="row-gap: var(--s-3); padding: var(--s-5) 0; border-top: 1px solid var(--rule);">
       <div class="col-7" style="align-self: center;">
         <p class="t-micro" style="margin: 0px; color: var(--accent); letter-spacing: 0.1em;">Decision 4 · participant · ask at the moment of value</p>
         <h3 class="t-h3" style="margin: var(--s-2) 0 0;">Demographics after the test, and only what the comparison needs</h3>
@@ -492,10 +495,10 @@ html .v2 video.mock.mock[src*="mock/handsync-walkthrough"]{ clip-path:inset(1% 1
         <p class="t-small" style="margin: var(--s-3) 0 0; color: var(--ink-2);"><strong style="color: var(--ink); font-weight: 500;">Why:</strong> registration up front is the biggest drop-off point for older adults at an event. These three fields are exactly what age and education norms need, and they feed the research dataset.</p>
         <p class="t-small" style="margin: var(--s-3) 0 0; color: var(--ink-3);">Trade-off: skip demographics and you get a result without a peer comparison. An honest, less rich report beats an unfounded one.</p>
       </div>
-      <div class="col-5" style="align-self: center;"><div class="plate plate--wide"><div class="shotslot" style="--ar: 4/3;"><div class="nda-lock" role="img" aria-label="Under NDA: Demographics screen"><svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"></rect><path d="M8 11V7a4 4 0 0 1 8 0v4"></path><circle cx="12" cy="16" r="1.2" fill="currentColor" stroke="none"></circle></svg><b>Under NDA</b><span>Demographics screen</span></div></div></div><span class="fig">three fields, asked last</span></div>
+      <div class="col-5" style="align-self: center;"><div class="plate plate--wide"><div style="width: 100%; max-width: 400px;"><img class="mock mock--ipadp" src="assets/mock/csc-demographics.webp" alt="Demographics screen: gender, birth year, education and district, asked after the test" loading="lazy" data-zoom=""></div></div><span class="fig">three fields, asked last</span></div>
     </div>
     
-    <div class="grid" style="row-gap: var(--s-3); padding: var(--s-5) 0; border-top: 1px solid var(--rule);">
+    <div class="grid dec-xl" style="row-gap: var(--s-3); padding: var(--s-5) 0; border-top: 1px solid var(--rule);">
       <div class="col-7" style="align-self: center;">
         <p class="t-micro" style="margin: 0px; color: var(--accent); letter-spacing: 0.1em;">Decision 5 · participant · free the kiosk</p>
         <h3 class="t-h3" style="margin: var(--s-2) 0 0;">Summary at the kiosk, detail on your own phone</h3>
