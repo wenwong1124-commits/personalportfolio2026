@@ -1,0 +1,13 @@
+/* NDA banner: a full-width green band over a blurred backdrop, with a lock and a contact button */
+.nda-banner{ position:relative; overflow:hidden; isolation:isolate; display:grid; place-items:center; width:100%; min-height:clamp(320px, 42vw, 520px);
+  margin:var(--s-5, 32px) 0; padding:48px 24px; box-sizing:border-box; border-radius:var(--lp-card-r, 24px); background:#DCEBD8; text-align:center }
+.nda-banner .nda-bg{ position:absolute; inset:-40px; z-index:-2; background-size:cover; background-position:center; filter:blur(28px) saturate(.9); transform:scale(1.1) }
+.nda-banner::after{ content:""; position:absolute; inset:0; z-index:-1; background:linear-gradient(180deg, rgba(212,233,207,.72), rgba(190,222,183,.82)) }
+.nda-banner .nda-in{ display:flex; flex-direction:column; align-items:center; gap:12px; width:100% }
+.nda-banner svg{ color:var(--accent, #2E7A32) }
+.nda-banner b{ font-weight:500; font-size:14px; letter-spacing:.1em; text-transform:uppercase; color:var(--ink, #17181A) }
+.nda-banner p{ margin:0; font-size:17px; line-height:1.5; color:var(--ink, #17181A) }
+.nda-banner .btn{ margin-top:8px }
+/* device mockup videos carry a pale fill around the frame: clip them to the frame's rounded outline */
+.v2 video.mock.mock--phone{ clip-path:inset(0.87% 1.77% round 17.6% / 8.6%); background:transparent !important }
+.v2 video.mock.mock--ipadp{ clip-path:inset(1.09% 1.17% round 7.1% / 5.4%); background:transparent !important }
