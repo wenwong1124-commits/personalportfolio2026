@@ -92,7 +92,7 @@
 /* the card is 11:12 and the photo fills it by height (cover); the stage is shifted so
    both screens (photo x 465 to 1339) sit centred in the crop, 909px of the photo wide */
 .dv-stage{ position:absolute; left:0; top:0; width:1586px; height:992px; transform-origin:0 0;
-  transform:scale(tan(atan2(100cqw, 909.333px))) translateX(-447.333px) }
+  transform:scale(var(--k, tan(atan2(100cqw, 909.333px)))) translateX(-447.333px) }
 .dv-scr{ position:absolute; left:0; top:0; overflow:hidden; background:#fff; transform-origin:0 0; backface-visibility:hidden }
 .dv-scr img{ display:block; width:100%; height:auto }
 .dv-scr--tab{ width:768px; height:1127px;
@@ -172,14 +172,14 @@
 }
 @media (max-width:640px){ .lp-grid.lp-grid--feature{ grid-template-columns:1fr } }
 /* the device photo in a wide featured card: a 1280px crop that still holds both screens */
-.lp-grid--feature .lp-media--devices .dv-stage{ transform:scale(tan(atan2(100cqw, 1280px))) translateX(-262px) }
+.lp-grid--feature .lp-media--devices .dv-stage{ transform:scale(var(--k, tan(atan2(100cqw, 1280px)))) translateX(-262px) }
 @media (prefers-reduced-motion:no-preference){
   .lp-grid--feature .lp-card:hover .lp-media--devices .dv-stage{ scale:1.035; translate:-1.75cqw -1.09cqw }
 }
 
 /* landing card: the image agent loop, drawn on a 400x300 stage that scales with the card */
 .lp-media--loop{ container-type:inline-size; display:block }
-.lo-stage{ position:absolute; left:0; top:0; width:400px; height:300px; transform-origin:0 0; transform:scale(tan(atan2(100cqw, 400px)));
+.lo-stage{ position:absolute; left:0; top:0; width:400px; height:300px; transform-origin:0 0; transform:scale(var(--k, tan(atan2(100cqw, 400px))));
   font-family:"Figtree", var(--sans); color:#1F3A21 }
 .lo-wires{ position:absolute; inset:0; width:400px; height:300px; overflow:visible }
 .lo-wires path{ fill:none; stroke:#59AE5D; stroke-width:2; stroke-linecap:round; stroke-dasharray:5 5 }
@@ -307,7 +307,7 @@
    Phones get the original 4:3 loop. */
 .cs-cover.lo-cover{ position:relative; aspect-ratio:1875/839; container-type:inline-size; overflow:hidden }
 .lo-cover .lo-stage--narrow{ display:none }
-.lo-stage.lo-stage--wide{ width:960px; height:430px; transform:scale(tan(atan2(100cqw, 960px))) }
+.lo-stage.lo-stage--wide{ width:960px; height:430px; transform:scale(var(--k, tan(atan2(100cqw, 960px)))) }
 .lo-stage--wide .lo-wires{ width:960px; height:430px }
 .lo-stage--wide .lo-prompt{ left:28px; top:197px; height:36px; padding:0 16px; font-size:15px; box-sizing:border-box; min-width:136px; justify-content:center }
 .lo-stage--wide .lo-agent{ left:194px; top:180px; width:162px; height:70px; padding:0 14px; border-radius:16px }

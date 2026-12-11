@@ -42,10 +42,10 @@
         cx = xR - rx;
       } else {
         // narrow: the playing record (full artwork) on top, the others turn on a flat shelf below
-        Ds = Math.min(118, w * 0.27);
-        var Wf = Math.min(w - 16, (h - Ds - 24) / AR);
-        Db = Wf * DW;
-        xR = -Wf / 2 + DX * Wf; yR = -h / 2 + DY * AR * Wf + 4;
+        // the playing record is centred and fills most of the width; its sleeve may run off the right edge
+        Ds = Math.min(140, w * 0.34);
+        Db = Math.max(120, Math.min(w * 0.84, h - Ds * 0.95 - 16));
+        xR = 0; yR = -h / 2 + Db / 2 + 4;
         cx = 0; cy = h / 2 - Ds * 0.55; rx = Math.max(60, (w - Ds) / 2); ry = Ds * 0.2;
       }
       var W = Db / DW, H = W * AR;                          // every card is laid out at full-record size, then scaled

@@ -122,7 +122,7 @@
   .cs-rail:is(:hover, :focus-within) a{ gap:10px; font-size:12px; padding:4px 6px 4px 0 }
 }
 /* the device photo card uses the same wide crop as on the landing grid */
-.cs-fan .lp-media--devices .dv-stage{ transform:scale(tan(atan2(100cqw, 1280px))) translateX(-262px) }
+.cs-fan .lp-media--devices .dv-stage{ transform:scale(var(--k, tan(atan2(100cqw, 1280px)))) translateX(-262px) }
 
 /* no full-bleed divider lines between case study sections: the rule becomes extra white space */
 hr.bleed-rule, .v2 hr.bleed-rule{ display:block !important; height:clamp(40px, 5vw, 80px) !important; margin:0 !important;
