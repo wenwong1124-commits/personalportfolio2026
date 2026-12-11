@@ -14,6 +14,9 @@
   var DX = 0.341, DY = 0.486, DW = 0.6, AR = 0.75;
   // the handwritten label's box in the artwork: x 65.5% to 90.5%, y 27% to 49%
   var NX0 = 0.655, NX1 = 0.905, NY0 = 0.27, NY1 = 0.49, NAR = (NX1 - NX0) / ((NY1 - NY0) * AR);
+  var NLY = 0.36;                           // the label's pointer line meets its left edge at this height
+  var WSC = 1.2;                            // wide screens: the label at 120% of its size in the artwork
+  var HOLE = 'polygon(evenodd, 0 0, 100% 0, 100% 100%, 0 100%, 0 0, ' + NX0 * 100 + '% ' + NY0 * 100 + '%, ' + NX1 * 100 + '% ' + NY0 * 100 + '%, ' + NX1 * 100 + '% ' + NY1 * 100 + '%, ' + NX0 * 100 + '% ' + NY1 * 100 + '%, ' + NX0 * 100 + '% ' + NY0 * 100 + '%)';
   var NSC = 0.62;                           // label width beside the disc, as a share of the disc's width (about 1.5x its size in the artwork)
 
   function arm(stage) {
@@ -54,7 +57,7 @@
         ry = Ds * 0.2; cx = 0; cy = h / 2 - Ds / 2 - ry - 4; rx = Math.max(60, (w - Ds) / 2);
       }
       var W = Db / DW, H = W * AR;                          // every card is laid out at full-record size, then scaled
-      var base = t0(), bestE = 0, bestI = -1;
+      var base = t0(), bestE = 0, bestI = -1, bx = 0, by = 0, bsc = 1;
       for (var i = 0; i < n; i++) {
         var t = norm(angle + i * step);
         var d = Math.abs(norm(t - base));
@@ -68,17 +71,28 @@
         c.style.transform = 'translate(' + (x - DX * W).toFixed(1) + 'px,' + (y - DY * H).toFixed(1) + 'px) scale(' + sc.toFixed(4) + ')';
         c.style.zIndex = e > 0.02 ? 80 + Math.round(e * 10) : 10 + Math.round(depth * 40);
         if (fulls[i]) fulls[i].style.opacity = wide ? ease((e - 0.55) / 0.45).toFixed(3) : '0';
-        if (e > bestE) { bestE = e; bestI = i; }
+        if (e > bestE) { bestE = e; bestI = i; bx = x; by = y; bsc = sc; }
+        if (fulls[i]) fulls[i].style.clipPath = wide ? HOLE : '';
         c.setAttribute('aria-pressed', String(e > 0.5));
         c.tabIndex = 0;
       }
-      // narrow: the playing record's handwritten label, cut from its artwork and enlarged beside the disc
+      // the playing record's handwritten label, cut from its artwork and enlarged:
+      // narrow, beside the disc; wide, in its own place (cut out of the artwork) at WSC times its size
       if (!note) { note = document.createElement('div'); note.className = 'ho-note'; note.setAttribute('aria-hidden', 'true'); stage.appendChild(note); }
-      if (wide || bestI < 0) { note.style.opacity = '0'; }
+      if (bestI < 0) { note.style.opacity = '0'; }
       else {
-        var nl = xR + Db / 2 + 4, nw = Db * NSC, nh = nw / NAR;
-        note.style.width = nw.toFixed(1) + 'px'; note.style.height = nh.toFixed(1) + 'px';
-        note.style.transform = 'translate(' + nl.toFixed(1) + 'px,' + (yR - Db * 0.12 - nh / 2).toFixed(1) + 'px)';
+        if (wide) {
+          var nw = (NX1 - NX0) * W, nh = (NY1 - NY0) * H, oy = (NLY - NY0) / (NY1 - NY0);
+          var px = bx + (NX0 - DX) * W * bsc, py = by + (NLY - DY) * H * bsc;
+          note.style.width = nw.toFixed(1) + 'px'; note.style.height = nh.toFixed(1) + 'px';
+          note.style.transformOrigin = '0 ' + (oy * 100).toFixed(2) + '%';
+          note.style.transform = 'translate(' + px.toFixed(1) + 'px,' + (py - oy * nh).toFixed(1) + 'px) scale(' + (bsc * WSC).toFixed(4) + ')';
+        } else {
+          var nl = xR + Db / 2 + 4, nw = Db * NSC, nh = nw / NAR;
+          note.style.width = nw.toFixed(1) + 'px'; note.style.height = nh.toFixed(1) + 'px';
+          note.style.transformOrigin = '';
+          note.style.transform = 'translate(' + nl.toFixed(1) + 'px,' + (yR - Db * 0.12 - nh / 2).toFixed(1) + 'px)';
+        }
         var src = fulls[bestI] && (fulls[bestI].currentSrc || fulls[bestI].getAttribute('src'));
         if (src && note.getAttribute('data-src') !== src) { note.setAttribute('data-src', src); note.style.backgroundImage = 'url("' + src + '")'; }
         note.style.opacity = ease((bestE - 0.55) / 0.45).toFixed(3);

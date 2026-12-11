@@ -300,4 +300,3 @@
 
 /* phone: the playing record's handwritten label, enlarged beside the disc (set by hero-orbit.js) */
 .ho-note{ position:absolute; left:50%; top:50%; z-index:95; pointer-events:none; opacity:0; background-repeat:no-repeat; background-size:400% auto; background-position:87.33% 34.62% }
-@media (min-width:901px){ .ho-note{ display:none } }
