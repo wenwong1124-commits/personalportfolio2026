@@ -1,5 +1,9 @@
 /* Contact page: mail form, flip card and QR code (static rebuild of the canvas logic). */
 (function () {
+  function email() {
+    return window.__mailAddr ? window.__mailAddr() : ['wenwong1124', 'gmail.com'].join('@');
+  }
+
   function vcard() {
     return [
       'BEGIN:VCARD',
@@ -8,7 +12,7 @@
       'FN:Wendy Wong',
       'TITLE:Product & UX designer',
       'ORG:CPII',
-      'EMAIL:wenwong1124@gmail.com',
+      'EMAIL:' + email(),
       'URL:https://www.linkedin.com/in/wendy-wong-512918174/',
       'END:VCARD'
     ].join('\n') + '\n';
@@ -38,7 +42,7 @@
     var name = get('name');
     var body = get('message') + '\n\n' + name + (get('email') ? ' · ' + get('email') : '') +
       '\nSent from the contact form on Wendy Wong\'s portfolio';
-    window.location.href = 'mailto:wenwong1124@gmail.com?subject=' +
+    window.location.href = 'mailto:' + email() + '?subject=' +
       encodeURIComponent(topic + (name ? ': ' + name : '')) + '&body=' + encodeURIComponent(body);
   }
 
