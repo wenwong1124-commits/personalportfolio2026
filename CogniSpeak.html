@@ -138,6 +138,9 @@ html .v2 video.mock.mock[src*="mock/handsync-walkthrough"]{ clip-path:inset(1% 1
   <ul>
     <li><a href="#context" data-sec="context">Context</a></li>
     <li><a href="#problem" data-sec="problem">Problem</a></li>
+    <li><a href="#research" data-sec="research">Research</a></li>
+    <li><a href="#standards" data-sec="standards">What we learned</a></li>
+    <li><a href="#physical" data-sec="physical">Physical to digital</a></li>
     <li><a href="#flow" data-sec="flow">UX flow</a></li>
     <li><a href="#impact" data-sec="impact">Impact</a></li>
     <li><a href="#next-steps" data-sec="next-steps">What’s next</a></li>
@@ -224,6 +227,79 @@ html .v2 video.mock.mock[src*="mock/handsync-walkthrough"]{ clip-path:inset(1% 1
         <div><p class="k">Voice is the hardest channel</p><b>Older, hesitant Cantonese speech</b><p>Recognition is weakest for exactly the people the tests are for.</p></div>
       </div></div>
     </section>
+
+    <section class="cs-sec" id="research" aria-labelledby="r-h">
+      <p class="cs-label">Research · both sides of the table</p>
+      <div class="cs-st">
+        <h2 id="r-h">I watched the participant, <em>and the person testing them</em></h2>
+        <p>I observed paper sessions across cognitive profiles, from healthy to major neurocognitive disorder, recorded with near and far-field cameras. Then I coded what the rater did between one answer and the next item. The two views answer different questions: where people struggle, and what the clinician quietly does about it.</p>
+      </div>
+      <figure class="cs-scr" style="max-width:760px;margin-left:auto;margin-right:auto"><img src="assets/uploads/cefaba5c647df33ad9ac217ae6bbef5a.webp" alt="Session recording set-up: near-field and far-field cameras, microphone arrays, a clip mic and phones, with faces masked" loading="lazy" data-zoom=""><figcaption>The recording set-up for observed sessions. Faces masked.</figcaption></figure>
+
+      <p class="cs-label" style="margin-top:var(--s-8)">User observation</p>
+      <div class="cs-side">
+        <figure class="cs-scr" style="margin:0"><img src="assets/gsdt/empathy-maps.png" alt="Four empathy maps, one per observed shopping task session" data-zoom="" loading="lazy"></figure>
+        <div>
+          <h3>Shopping task: four people, four ways to get lost</h3>
+          <p>Healthy participants gave directions as moves plus counts. Nervous ones traced the route by finger and wanted praise. People with minor disorder rushed until slowed down. With major disorder, every question was asked twice.</p>
+          <p><b>So:</b> commands built on moves and counts, controls taught before anything counts, and pacing that does not reward rushing.</p>
+        </div>
+      </div>
+      <div class="cs-side flip" style="margin-top:var(--s-7)">
+        <figure class="cs-scr" style="margin:0"><img src="assets/uploads/b46aeda66809e82199981eabb95a5bc6.webp" alt="Four Rabbit Story empathy maps: participants 0147 and 0392 (healthy), 0511 (minor NCD) and 0492 (major NCD)" data-zoom="" loading="lazy"></figure>
+        <div>
+          <h3>Rabbit Story: worry, not ability, stopped people talking</h3>
+          <p>Person 0492 was confused by the characters, 0511 worried about talking too much, 0392 kept looking back at earlier pictures.</p>
+          <p><b>So:</b> introduce the characters first, say there are no right or wrong answers, and let people see the whole story before they speak.</p>
+        </div>
+      </div>
+
+      <p class="cs-label" style="margin-top:var(--s-8)">Clinician observation</p>
+      <div class="cs-panel"><div class="cs-cards" style="--n:4">
+        <div><p class="k">Shopping task</p><p>The nurse moved the paper figure, timed prompts, repeated, rephrased and pointed at the map, mostly unasked.</p></div>
+        <div><p class="k">Rabbit Story</p><p>Clinicians kept people talking with “uh-huh”, cued only after silence, and saved face when someone got upset, never commenting on correctness.</p></div>
+        <div><p class="k">Image description</p><p>Hints came in a fixed order: an open nudge, then category questions. Pointing at regions of the picture proved too hard to give consistently.</p></div>
+        <div><p class="k">HKLLT</p><p>The list is read the same way every trial, at a steady pace, and the protocol sets what happens when a trial stalls.</p></div>
+      </div></div>
+
+      <div class="cs-st" style="margin-top:var(--s-8)">
+        <h3>Which of the rater’s moves can become interface, and which would <em>change the score</em>?</h3>
+      </div>
+    </section>
+
+    <section class="cs-sec" id="standards" aria-labelledby="st-h">
+        <p class="cs-label">What we learned · interactions and standards</p>
+        <div class="cs-st">
+          <h2 id="st-h">Every move the rater makes is <em>a courtesy or a rule</em></h2>
+          <p>Laying the sessions against the four protocols sorted the rater’s behaviour into two kinds. Social moves keep the person comfortable and talking. Clinical standards keep scores comparable: the same words, the same timing, help in the same order, the same marking. The digital version has to carry both, and must never let the first leak into the second.</p>
+        </div>
+        <div class="cs-panel"><div class="cs-cards" style="--n:3">
+          <div><p class="k">Social interaction</p><b>Reassure, pace, keep them talking</b><p>Backchannels, permission to take time, face-saving when someone struggles. These become voice and interface behaviour.</p></div>
+          <div><p class="k">Clinical standard</p><b>Same words, same timing, same marking</b><p>Fixed instructions, fixed thresholds for help, written scoring rules. These become logic the app applies identically.</p></div>
+          <div><p class="k">The line between them</p><b>Help with the interface, never with the task</b><p>Any help that touches the answer is removed, or logged next to the score.</p></div>
+        </div></div>
+      </section>
+
+    <section class="cs-sec" id="physical" aria-labelledby="ph-h">
+        <p class="cs-label">Physical to digital set-up</p>
+        <div class="cs-st">
+          <h2 id="ph-h">A table, a rater and paper became <em>an iPad, headphones and an agent</em></h2>
+          <p>The paper session happens in a quiet room, one participant and one rater, with materials the rater handles. The digital session happens at a station in a community hall, several at once, with headphones and nobody across the table. Every material and every job the rater did by hand had to be given a new home.</p>
+        </div>
+        <div class="cs-scr-row" style="--n:2;--ar:16/10">
+          <figure class="cs-scr"><img src="assets/research/p7-3-blur.png" alt="A clinician-led session with the participant and administrator at a table" loading="lazy" data-zoom=""><figcaption>Paper: a rater across the table</figcaption></figure>
+          <figure class="cs-scr"><img src="assets/uploads/39e0c39d211c163ea0a3305f94a19960.webp" alt="A participant wearing headphones completes a CogniSpeak task at the Fo Tan screening event" loading="lazy" data-zoom=""><figcaption>Digital: a self-guided station at a community event</figcaption></figure>
+        </div>
+        <table class="cs-table">
+          <thead><tr><th>Test</th><th>Physical set-up</th><th>Digital set-up</th><th>The rater’s job now done by</th></tr></thead>
+          <tbody>
+            <tr><td>Shopping task</td><td>A paper map, a figure the nurse moves, an ingredient card</td><td class="win">A 7×6 grid on iPad, a cart with a facing light cone, shelves randomised per session</td><td>Spoken commands and an on-screen pad; the app moves the cart and logs every step</td></tr>
+            <tr><td>Rabbit Story</td><td>A picture book the clinician pages through beside the participant</td><td class="win">15 pictures on iPad, previewed first, then told picture by picture</td><td>The agent sets the stage, backchannels and cues</td></tr>
+            <tr><td>Image description</td><td>A picture card held up by the examiner</td><td class="win">A full-width scene on iPad Air 13", the agent in a right rail, pinch to zoom</td><td>A live coverage check that decides whether a hint is due</td></tr>
+            <tr><td>HKLLT</td><td>A word list read aloud across the table</td><td class="win">The agent reads the list; the screen shows only a listening cue</td><td>The same recording every trial, and a stop or continue choice</td></tr>
+          </tbody>
+        </table>
+      </section>
 
     <section class="cs-sec" id="flow" aria-labelledby="fl-h">
         <p class="cs-label">UX flow · the shared skeleton</p>
