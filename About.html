@@ -1,0 +1,580 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>About Wendy Wong</title>
+<style>html,body{height:100%;margin:0}#dc-root,#dc-root>.sc-host{height:100%}@media print{#dc-root,#dc-root>.sc-host{height:auto}}</style>
+<style>main .t-body,main .t-small,main .t-h1,main .t-h2,main .t-h3,main .t-display,main .t-hero,main p,main li{max-width:none}</style>
+<link rel="stylesheet" href="ds/designsystem_ec8527/styles.css">
+<link rel="stylesheet" href="assets/peach.css">
+<style>
+  /* About, v2: the landing page's header and footer, a pinboard in between.
+     Tapes match the matcha washi card: sakura, powder blue, matcha. */
+  .ab{ --tape-pink:rgba(246,190,205,.82); --tape-blue:rgba(196,212,236,.9); --tape-green:rgba(178,218,98,.62) }
+
+  /* scroll progress along the bottom of the top bar */
+  .scrollprog{ position:absolute; left:0; bottom:-1px; height:2px; width:100%;
+    transform:scaleX(var(--scrollprog,0)); transform-origin:left center;
+    background:var(--accent-vivid); pointer-events:none; transition:transform 90ms linear }
+
+  /* the photo swings out from under the wordmark on hover */
+  .brand-hook{ position:relative; display:inline-block }
+  .photo-flick{ position:absolute; top:calc(100% + 4px); left:2px; width:185px; transform-origin:88% 0%;
+    transform:rotate(-78deg) scale(.55); opacity:0; pointer-events:none;
+    filter:drop-shadow(0 8px 14px rgba(23,24,26,.18));
+    transition:transform 460ms cubic-bezier(.18,1.5,.4,1), opacity 160ms var(--ease) }
+  .brand-hook:hover .photo-flick, .brand-hook:focus-within .photo-flick{ transform:rotate(-6deg) scale(1); opacity:1 }
+
+  /* ---------- hero ---------- */
+  .ab-hero{ display:grid; grid-template-columns:minmax(0,7fr) minmax(0,5fr); gap:clamp(32px,5vw,80px);
+    align-items:start; padding-block:clamp(32px,4vw,56px) clamp(40px,5vw,72px) }
+  .ab-kicker{ margin:0; font-size:13px; letter-spacing:.14em; text-transform:uppercase; color:var(--ink-3) }
+  .ab-claim{ margin:var(--s-3) 0 0; font-family:var(--serif); font-weight:500; color:var(--ink);
+    font-size:clamp(40px,4.6vw,66px); line-height:1.04; letter-spacing:-.012em }
+  .ab-claim .hot{ color:var(--accent); font-style:italic }
+  .build-hook{ position:relative; display:inline-block }
+  .build-hook > span{ background:linear-gradient(transparent 62%, var(--tape-green) 62% 92%, transparent 92%);
+    transition:background-size var(--dur-enter) var(--ease) }
+
+  /* the story: each room gets a handwritten note in the margin */
+  .story-block{ display:grid; gap:var(--s-5); margin-top:var(--s-6); padding-left:132px }
+  .story-block > p{ position:relative; margin:0; font-size:1.0625rem; line-height:1.7; color:var(--ink-2);
+    transform-origin:0 50%; will-change:transform; max-width:calc(100% / 1.15);
+    transition:transform var(--dur-enter) var(--ease) }
+  .story-block > p:hover{ transform:scale(1.15) }
+  .story-block > p::before{ content:attr(data-note); position:absolute; left:-132px; top:-2px; width:112px;
+    font-family:var(--hand); font-size:22px; line-height:1.05; color:var(--accent); transform:rotate(-4deg) }
+  .story-block > p.say{ color:var(--accent) }
+  .ab-ctas{ display:flex; gap:12px; flex-wrap:wrap; margin-top:var(--s-5); padding-left:132px }
+
+  /* the taped photo, drifting with the cursor */
+  .ab-side{ display:flex; flex-direction:column; align-items:center; gap:var(--s-4); padding-top:var(--s-4) }
+  .photo-card{ position:relative; width:min(100%,320px); transform:rotate(1.6deg); transition:transform var(--dur-enter) var(--ease) }
+  .photo-card:hover{ transform:rotate(-1.4deg) }
+  .tape{ position:absolute; z-index:2; width:96px; height:26px; background:var(--tape-blue);
+    box-shadow:0 1px 0 rgba(23,24,26,.06) inset;
+    -webkit-mask:linear-gradient(90deg, transparent 0 2px, #000 2px calc(100% - 2px), transparent calc(100% - 2px)) }
+  .tape--pink{ background:var(--tape-pink) } .tape--green{ background:var(--tape-green) }
+  .fact{ margin:0; min-height:2.4em; max-width:360px; text-align:center; font-family:var(--hand);
+    font-size:28px; line-height:1.1; color:var(--accent); transition:opacity var(--dur-reveal) var(--ease) }
+
+  /* ---------- the pinboard: three notes ---------- */
+  .ab-board.ab-board--side{ grid-template-columns:1fr; width:min(100%,400px); gap:28px; padding-block:var(--s-5) 0 }
+  .ab-board{ display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); gap:clamp(24px,3vw,44px);
+    padding-block:clamp(24px,3vw,40px) clamp(56px,6vw,88px) }
+  .pin{ position:relative; padding:var(--s-5) var(--s-4) var(--s-4); background:var(--paper);
+    border:1px solid var(--rule-strong); border-radius:4px; box-shadow:0 10px 24px -18px rgba(23,24,26,.35);
+    transition:transform var(--dur-enter) var(--ease), box-shadow var(--dur-enter) var(--ease) }
+  .pin:nth-child(1){ transform:rotate(-1.2deg) } .pin:nth-child(2){ transform:rotate(.8deg) translateY(10px) } .pin:nth-child(3){ transform:rotate(-.5deg) }
+  .pin:hover{ transform:rotate(0) translateY(-4px); box-shadow:0 18px 30px -20px rgba(23,24,26,.4) }
+  .pin > .tape{ top:-13px; left:50%; margin-left:-48px; transform:rotate(-3deg) }
+  .pin h3{ margin:0 0 var(--s-3); font-family:var(--sans); font-weight:500; font-size:13px; letter-spacing:.14em; text-transform:uppercase; color:var(--accent) }
+  .pin ul{ list-style:none; margin:0; padding:0; font-size:14px; letter-spacing:.06em; text-transform:uppercase; color:var(--ink-2) }
+  .sketch ul{ background-image:repeating-linear-gradient(to bottom, transparent 0 27px, var(--rule) 27px 28px) }
+  .facts-list{ display:grid; gap:var(--s-3) }
+  .facts-list li, .sketch li{ position:relative; cursor:default;
+    transition:transform var(--dur-reveal) var(--ease), color var(--dur-reveal) var(--ease) }
+  .sketch li{ line-height:28px }
+  .facts-list li:hover, .sketch li:hover{ color:var(--accent-vivid); transform:rotate(-1deg) translateX(3px) }
+  .facts-list li::after, .sketch li::after{ content:""; position:absolute; top:-6px; right:2%;
+    width:20px; height:20px; background:var(--spark) center/contain no-repeat;
+    opacity:0; transform:scale(.5) rotate(-25deg); pointer-events:none;
+    transition:opacity var(--dur-confirm) var(--ease), transform var(--dur-reveal) var(--ease) }
+  .facts-list li:hover::after, .sketch li:hover::after{ opacity:1; transform:scale(1) rotate(0deg) }
+  .pin .mark{ color:var(--accent-vivid) }
+
+  /* ---------- section heads ---------- */
+  .ab-sec{ padding-block:clamp(56px,6vw,96px) }
+  .ab-sec + .ab-sec{ border-top:1px solid var(--rule) }
+  .ab-head{ display:flex; align-items:baseline; justify-content:space-between; gap:var(--s-4); flex-wrap:wrap; margin-bottom:var(--s-6) }
+  .ab-h2{ margin:var(--s-2) 0 0; font-family:var(--serif); font-weight:500; font-size:clamp(34px,3.4vw,52px);
+    line-height:1.05; letter-spacing:-.01em; color:var(--ink) }
+  .ab-h2 em{ font-style:italic; color:var(--accent) }
+  .ab-hint{ margin:0; font-family:var(--hand); font-size:24px; color:var(--ink-3) }
+
+  /* ---------- experience: a dated timeline ---------- */
+  .ab-time{ list-style:none; margin:0; padding:0; display:grid; gap:var(--s-6) }
+  .ab-time > li{ position:relative; display:grid; grid-template-columns:150px minmax(0,1fr); gap:clamp(20px,3vw,48px) }
+  .ab-time > li::before{ content:""; position:absolute; left:118px; top:14px; bottom:calc(-1 * var(--s-6)); width:1px; background:var(--rule-strong) }
+  .ab-time > li:last-child::before{ bottom:0 }
+  .ab-year{ position:relative; font-family:var(--serif); font-weight:500; font-size:clamp(40px,3.6vw,56px); line-height:1;
+    color:var(--ink); font-variant-numeric:lining-nums }
+  .ab-year small{ display:block; margin-top:8px; font-family:var(--sans); font-size:13px; letter-spacing:.12em; text-transform:uppercase; color:var(--ink-3) }
+  .ab-year::after{ content:""; position:absolute; left:112px; top:10px; width:13px; height:13px; border-radius:50%;
+    background:var(--paper); border:2px solid var(--accent) }
+  .ab-time > li:first-child .ab-year::after{ background:var(--accent-vivid); border-color:var(--accent-vivid) }
+
+  .role{ position:relative; display:grid; gap:var(--s-4); padding:var(--s-5) !important; border-radius:6px !important;
+    transition:transform var(--dur-reveal) var(--ease), border-color var(--dur-reveal) var(--ease), box-shadow var(--dur-reveal) var(--ease) }
+  .role:hover, .role:focus-within{ transform:translateY(-3px); border-color:var(--rule-strong); box-shadow:0 18px 30px -24px rgba(23,24,26,.35) }
+  .role .did{ max-height:0; opacity:0; overflow:hidden;
+    transition:max-height var(--dur-enter) var(--ease), opacity var(--dur-reveal) var(--ease) }
+  .role:hover .did, .role:focus-within .did{ max-height:160px; opacity:1 }
+  .role .did-cue{ transition:opacity var(--dur-reveal) var(--ease) }
+  .role .did-cue{ max-height:40px; overflow:hidden; transition:opacity var(--dur-reveal) var(--ease), max-height var(--dur-enter) var(--ease), margin var(--dur-enter) var(--ease) }
+  .role:hover .did-cue, .role:focus-within .did-cue{ opacity:0; max-height:0; margin-top:0 }
+  .role-sticker{ position:absolute; top:-46px; right:var(--s-4); display:flex; align-items:center; gap:10px; pointer-events:none;
+    opacity:0; transform:translateY(14px) scale(.72) rotate(-12deg); filter:drop-shadow(0 3px 3px rgba(23,24,26,.22));
+    transition:opacity var(--dur-confirm) var(--ease), transform var(--dur-enter) var(--ease) }
+  .role-sticker img{ display:block; width:77px; height:77px; object-fit:contain; border-radius:var(--radius-card); background:var(--paper) }
+  .role-sticker::after{ content:""; width:31px; height:31px; background:var(--spark) center/contain no-repeat }
+  .role:hover .role-sticker, .role:focus-within .role-sticker{ opacity:1; transform:translateY(0) scale(1) rotate(-7deg) }
+  .role .row{ display:flex; justify-content:space-between; gap:var(--s-3); flex-wrap:wrap; align-items:baseline }
+  .role h3, .role h4{ margin:0 }
+  .role .t-h2{ color:var(--accent) }
+  .role p{ margin:var(--s-3) 0 0 }
+  .role .meta{ margin:var(--s-1) 0 0; color:var(--ink-2) }
+
+  /* one card per employer: roles sit on a ladder, the promotion on the rail */
+  .co-head{ padding-bottom:var(--s-3); border-bottom:1px solid var(--rule) }
+  .rung, .promo{ position:relative; margin-left:6px; padding-left:var(--s-4); border-left:2px solid var(--rule-strong) }
+  .rung{ padding-block:var(--s-1) }
+  .rung::before{ content:""; position:absolute; left:-8px; top:calc(var(--s-1) + .5em); width:14px; height:14px;
+    box-sizing:border-box; border-radius:50%; background:var(--paper); border:2px solid var(--accent) }
+  .rung--now::before, .rung--top::before{ background:var(--accent-vivid); border-color:var(--accent-vivid) }
+  .promo{ margin-block:0 !important; padding-block:var(--s-2); color:var(--accent-vivid); letter-spacing:.08em; text-transform:uppercase;
+    border-left-style:dashed; border-left-color:var(--accent-vivid) }
+  .promo span{ display:inline-block; margin-right:4px; font-weight:600 }
+
+  /* ---------- education ---------- */
+  .ab-edu{ display:grid; grid-template-columns:minmax(0,5fr) minmax(0,7fr); gap:clamp(32px,5vw,80px) }
+  .ab-edu .lede{ margin:var(--s-3) 0 0; font-size:1.0625rem; line-height:1.65; color:var(--ink-2) }
+  .edu-list{ display:grid; gap:var(--s-5) }
+  .edu-row{ position:relative; padding-top:var(--s-4) }
+  .edu-row::before{ content:""; position:absolute; top:-1px; left:0; right:0; height:1px; background:var(--rule-strong);
+    transform-origin:0 50%; transition:transform var(--dur-enter) var(--ease), background var(--dur-reveal) var(--ease) }
+  .edu-row:hover::before{ background:var(--accent-vivid); transform:rotate(-.35deg) scaleX(1.02) }
+  .edu-row .edu-h{ display:inline-block; margin:0; max-width:calc(100% / 1.045); transform-origin:0 60%;
+    font-family:var(--serif); font-weight:500; font-size:clamp(24px,2vw,30px); line-height:1.15;
+    transition:transform var(--dur-reveal) var(--ease), color var(--dur-reveal) var(--ease) }
+  .edu-row:hover .edu-h{ color:var(--accent-vivid); transform:rotate(-1.6deg) scale(1.045) }
+  .edu-row::after{ content:""; position:absolute; top:-2px; left:-30px; width:26px; height:26px;
+    background:var(--spark) center/contain no-repeat; opacity:0; transform:scale(.5) rotate(-25deg); pointer-events:none;
+    transition:opacity var(--dur-confirm) var(--ease), transform var(--dur-reveal) var(--ease) }
+  .edu-row:hover::after{ opacity:1; transform:scale(1) rotate(0deg) }
+  .edu-row .row{ display:grid; grid-template-columns:minmax(0,1fr) auto; gap:var(--s-3); align-items:baseline }
+  .edu-row p{ margin:var(--s-1) 0 0; font-size:1rem; line-height:1.6; color:var(--ink-2) }
+
+  /* ---------- tools: labelled tape strips ---------- */
+  .ab-skills{ display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); gap:clamp(28px,4vw,56px) }
+  .ab-skills h3{ margin:0 0 var(--s-3); font-family:var(--sans); font-weight:500; font-size:13px; letter-spacing:.14em; text-transform:uppercase; color:var(--ink-3) }
+  .ab-skills h3 + .strips + h3{ margin-top:var(--s-5) }
+  .strips{ display:flex; flex-wrap:wrap; gap:10px 8px }
+  .strips .chip{ position:relative; border:0; border-radius:1px; padding:6px 12px 6px 10px; font-size:.9375rem; color:var(--ink);
+    background:color-mix(in srgb, var(--tint, var(--tint-1)) 55%, transparent);
+    -webkit-mask:linear-gradient(90deg, transparent 0 2px, #000 2px calc(100% - 2px), transparent calc(100% - 2px));
+    transform:rotate(var(--r, -1deg)); transition:transform var(--dur-reveal) var(--ease), background var(--dur-reveal) var(--ease) }
+  .strips .chip:nth-child(3n+2){ --r:1.2deg } .strips .chip:nth-child(3n){ --r:-.4deg }
+  .strips .chip:hover{ transform:rotate(0) translateY(-2px); background:color-mix(in srgb, var(--tint, var(--tint-1)) 85%, transparent) }
+  .strips .chip:has(.tint-1){ --tint:var(--tint-1) } .strips .chip:has(.tint-2){ --tint:var(--tint-2) }
+  .strips .chip:has(.tint-3){ --tint:var(--tint-3) } .strips .chip:has(.tint-4){ --tint:var(--tint-4) }
+  .strips .chip:has(.tint-5){ --tint:var(--tint-5) }
+  .strips .dot{ display:none }
+
+  @media (max-width:900px){
+    .ab-hero, .ab-edu{ grid-template-columns:1fr }
+    .ab-board, .ab-skills{ grid-template-columns:1fr }
+    .story-block, .ab-ctas{ padding-left:0 }
+    .story-block > p::before{ position:static; display:block; width:auto; margin-bottom:4px; transform:rotate(-2deg) }
+    .ab-time > li{ grid-template-columns:1fr; gap:var(--s-3) }
+    .ab-time > li::before, .ab-year::after{ display:none }
+    .ab-board .pin{ transform:none }
+  }
+  @media (prefers-reduced-motion:reduce){
+    .scrollprog, .story-block > p, .pin, .role, .photo-flick, .strips .chip{ transition:none }
+  }
+</style>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;500&amp;display=swap">
+<link rel="stylesheet" href="assets/matcha-peek.css">
+</head>
+<body>
+<div id="dc-root"><div class="sc-host"><div class="v2" data-theme="peach"><a class="sr-only" href="#story">Skip to the story</a><header class="lp-top">
+  <span class="scrollprog" aria-hidden="true"></span>
+  <div class="lp-wrap lp-top-in">
+    <span class="brand-hook">
+      <a class="lp-mark" href="index.html" aria-label="Wendy Wong, home">wendy · wong</a>
+      <span class="photo-flick" aria-hidden="true">
+        <img src="assets/photo-frame.svg" alt="" style="display: block; width: 100%; height: auto;">
+        <img src="assets/wendy-photo.png" alt="" style="position: absolute; left: 18.6%; top: 18.9%; width: 65.7%; height: 63.5%; object-fit: cover;">
+      </span>
+    </span>
+    <nav class="lp-nav" aria-label="Primary">
+      <ul>
+        <li><a href="index.html#work">work</a></li>
+        <li><a href="About.html" aria-current="page">about</a></li>
+        <li class="hide-sm"><a href="https://drive.google.com/file/d/1AveoptPHp1-q52pO3ydA9Q-p1F_3DOo4/view?usp=sharing" target="_blank" rel="noopener">resume <span class="ext" aria-hidden="true">↗</span></a></li>
+        <li><a href="Contact.html">contact</a></li>
+      </ul>
+    </nav>
+  </div></header><main id="story" class="ab">
+
+  <section class="lp-wrap ab-hero" aria-labelledby="claim">
+    <div class="reveal">
+      <p class="ab-kicker">ABOUT</p>
+      <h1 class="ab-claim" id="claim">I spent <span class="hi-name">years</span> watching people&nbsp;<span class="hot">fail at systems</span>, then went learning how to&nbsp;<span class="build-hook"><span>build them</span></span></h1>
+
+      <div class="story-block">
+        <p data-note="HKFYG, 2021 to 2024">
+          For three years I ran wellness programmes at the Hong Kong Federation of Youth Groups:
+          400+ of them, around 20,000 young people. The person in front of me was usually fine. The
+          thing around them wasn't: the form too long, the referral going nowhere, the help arriving
+          after the crisis.
+        </p>
+        <p data-note="UCL, 2024 to 2025">So I kept redesigning the digital channel and paperwork instead of the poster. Someone told me that had a name, and I went to UCL for an MSc in HCI. Distinction, a place on the 2024/25 Postgraduate Dean's List, and a thesis on showing a person an AI-generated dementia risk score without frightening them.</p>
+        <p data-note="CPII, now">
+          Now I'm a product designer and strategist at CPII in Hong Kong. I designed
+          <strong style="font-weight: 500; color: var(--ink);">AI CogniSpeak</strong>, a speech-based tool that
+          flags early cognitive decline from a few minutes of talking, and I now own the roadmap for its
+          community edition, taking it out to NGOs and community centres, starting in Hong Kong and Macau. The hard
+          part was never the model. It's whether an 80-year-old finishes the test alone, and whether a
+          clinician trusts the number at the end.
+        </p>
+        <p class="say" data-note="say hi">
+          Say hi if you want to talk digital health, explainable AI, or where to find decent matcha.
+        </p>
+      </div>
+
+      <div class="ab-ctas">
+        <a class="btn" href="index.html#work">See the work <span aria-hidden="true">→</span></a>
+        <a class="btn btn--outline" href="https://drive.google.com/file/d/1AveoptPHp1-q52pO3ydA9Q-p1F_3DOo4/view?usp=sharing" target="_blank" rel="noopener">Download the CV (PDF)</a>
+      </div>
+    </div>
+
+    <div class="ab-side reveal" style="position: relative;">
+      <div class="photo-card">
+        
+        
+        <img src="assets/wendy-about.jpg" alt="Wendy on a rocky shoreline, looking out at the sea" style="display: block; width: 100%; aspect-ratio: 4 / 5; height: auto; object-fit: cover; object-position: 50% 38%; border-radius: 4px; box-shadow: rgba(43, 36, 34, 0.45) 0px 18px 36px -22px;">
+      </div>
+      <p class="fact" title="a fact, changing its mind"></p>
+      <div class="ab-board ab-board--side reveal-stagger" aria-label="Notes pinned to the board">
+        <div class="pin">
+          <span class="tape tape--green" aria-hidden="true"></span>
+          <h3>Off the clock</h3>
+          <ul class="facts-list">
+            <li style="display: grid; grid-template-columns: 14px 1fr; gap: 10px;"><span class="mark" aria-hidden="true">◆</span>PAINTER: OILS, AND A DIPLOMA IN WESTERN ART</li>
+            <li style="display: grid; grid-template-columns: 14px 1fr; gap: 10px;"><span class="mark" aria-hidden="true">◆</span>MATCHA, ORDERED SERIOUSLY</li>
+            <li style="display: grid; grid-template-columns: 14px 1fr; gap: 10px;"><span class="mark" aria-hidden="true">◆</span>DRESSES FOR THE DAY SHE WANTS</li>
+            <li style="display: grid; grid-template-columns: 14px 1fr; gap: 10px;"><span class="mark" aria-hidden="true">◆</span>TRAVELS, THEN COMES BACK WITH IDEAS</li>
+          </ul>
+        </div>
+        <div class="pin sketch">
+          <span class="tape tape--pink" aria-hidden="true"></span>
+          <h3>Right now, I keep thinking about</h3>
+          <ul>
+            <li style="display: grid; grid-template-columns: 26px 1fr; gap: 8px;"><span class="mark">01</span>A COMPANION APP FOR THE FIRST TWO WEEKS AFTER A CANCER DIAGNOSIS</li>
+            <li style="display: grid; grid-template-columns: 26px 1fr; gap: 8px;"><span class="mark">02</span>AGENTIC MODELS THAT MOVE REAL HOSPITAL DATA INTO CLINICAL USE</li>
+            <li style="display: grid; grid-template-columns: 26px 1fr; gap: 8px;"><span class="mark">03</span>MAKING ART SOMETHING YOU DO, NOT SOMETHING YOU'RE SHOWN</li>
+          </ul>
+        </div>
+      </div>
+    <span class="tape" aria-hidden="true" style="top: 3px; left: 226px; transform: rotate(-4deg); position: absolute;"></span></div>
+  </section>
+
+  <section class="lp-wrap ab-sec" id="experience" aria-labelledby="exp-h">
+    <div class="ab-head reveal">
+      <div>
+        <p class="cs-label">experience</p>
+        <h2 class="ab-h2" id="exp-h">From service to&nbsp;&nbsp;<em>product</em></h2>
+      </div>
+      
+    </div>
+
+    <ol class="ab-time reveal-stagger">
+      <li>
+        <p class="ab-year">2025<small>to now</small></p>
+        <article class="role card" tabindex="0">
+          <span class="role-sticker" aria-hidden="true"><img src="assets/logo-cpii.png" alt=""></span>
+          <div class="co-head">
+            <div class="row">
+              <h3 class="t-h3">Centre for Perceptual and Interactive Intelligence (CPII)</h3>
+              <span class="t-micro ink3">Sep 2025 – present</span>
+            </div>
+            <p class="t-small meta">Hong Kong · two roles, one promotion</p>
+          </div>
+          <div class="rung rung--now">
+            <div class="row">
+              <h4 class="t-h2">Product designer &amp; strategist</h4>
+              <span class="t-micro ink3">Sep 2026 – present</span>
+            </div>
+            <p class="t-body" style="color: var(--ink-2);">
+              Own the roadmap for the CogniSpeak community edition and lead liaison with NGOs and community
+              centres, then plan and run the field testing and rollouts across community sites.
+            </p>
+            <p class="t-micro did-cue" style="color: var(--ink-3);">What I actually did ↓</p>
+            <p class="did t-body" style="color: var(--ink);">
+              Moved from designing the screens to deciding what ships, where and for whom: turning what
+              partners need into product requirements and rollout plans, taking it into the field, starting
+              in Macau with more sites under way, and changing the product on what we learn there.
+            </p>
+          </div>
+          <p class="promo t-micro"><span aria-hidden="true">↑</span> promoted · Sep 2026</p>
+          <div class="rung">
+            <div class="row">
+              <h4 class="t-h2">Product &amp; UX/UI designer</h4>
+              <span class="t-micro ink3">Sep 2025 – Aug 2026</span>
+            </div>
+            <p class="t-body" style="color: var(--ink-2);">
+              Research-led design for speech-based AI in neurocognitive health, working across medicine,
+              psychology and linguistics: moving traditional cognitive assessments into scalable digital
+              formats, explainable to patients and clinicians alike. Plus an AI financial-advice agent
+              built on RAG over curated economic sources.
+            </p>
+            <p class="t-micro did-cue" style="color: var(--ink-3);">What I actually did ↓</p>
+            <p class="did t-body" style="color: var(--ink);">
+              Took a test that needed a trained rater in the room and made it something a person can
+              finish alone, then argued, screen by screen, for showing the clinician why the model said
+              what it said.
+            </p>
+          </div>
+        </article>
+      </li>
+
+      <li>
+        <p class="ab-year">2024<small>to 2025</small></p>
+        <article class="role card" tabindex="0">
+          <div>
+            <div class="row">
+              <h3 class="t-h2">Graphic designer &amp; content writer</h3>
+              <span class="t-micro ink3">Aug 2024 – Sep 2025</span>
+            </div>
+            <p class="t-small meta">Freelance, self-employed · London and Hong Kong</p>
+            <p class="t-body" style="color: var(--ink-2);">
+              Built and rebuilt small sites on WIX and WordPress, and wrote the words and made the
+              visuals that went on them. Alongside the MSc, mostly at night.
+            </p>
+            <p class="t-micro did-cue" style="color: var(--ink-3);">What I actually did ↓</p>
+            <p class="did t-body" style="color: var(--ink);">
+              Learnt what it costs to own the whole thing: scope, price, deadline, and the awkward
+              conversation when a client wants the logo bigger. Nothing sharpens a design decision like
+              being the person who has to build it by Friday.
+            </p>
+          </div>
+        </article>
+      </li>
+
+      <li>
+        <p class="ab-year">2021<small>to 2024</small></p>
+        <article class="role card" tabindex="0">
+          <span class="role-sticker" aria-hidden="true"><img src="assets/logo-hkfyg.png" alt=""></span>
+          <div class="co-head">
+            <div class="row">
+              <h3 class="t-h3">Hong Kong Federation of Youth Groups</h3>
+              <span class="t-micro ink3">Mar 2021 – Jul 2024</span>
+            </div>
+            <p class="t-small meta">Hong Kong · two roles, one promotion</p>
+          </div>
+          <div class="rung rung--top">
+            <div class="row">
+              <h4 class="t-h2">Team leader, developmental officer</h4>
+              <span class="t-micro ink3">Jul 2023 – Jul 2024</span>
+            </div>
+            <p class="t-body" style="color: var(--ink-2);">
+              Led UX research and service design for a three-tier youth wellness service (promotion,
+              screening, care management), and a team that trained 1,500+ young people through wellness
+              certificate courses: budgets, funding, corporate partners, events, and the marketing that filled them.
+            </p>
+            <p class="t-micro did-cue" style="color: var(--ink-3);">What I actually did ↓</p>
+            <p class="did t-body" style="color: var(--ink);">
+              Learnt the macro view: a service is a business model with people inside it. Designed tiered,
+              ESG-reportable corporate wellness packages that brought in HSBC, Swire and Maybelline
+              (HKD 1.2M+), and grew Instagram from 1.8K to 12K+.
+            </p>
+          </div>
+          <p class="promo t-micro"><span aria-hidden="true">↑</span> promoted · Jul 2023</p>
+          <div class="rung">
+            <div class="row">
+              <h4 class="t-h2">Youth worker, programme development</h4>
+              <span class="t-micro ink3">Mar 2021 – Jun 2023</span>
+            </div>
+            <p class="t-body" style="color: var(--ink-2);">
+              400+ wellness programmes, 20,000+ young people, and a long argument for social prescription
+              inside the Hong Kong public health system, including co-designing a localised youth social
+              prescription pathway.
+            </p>
+            <p class="t-micro did-cue" style="color: var(--ink-3);">What I actually did ↓</p>
+            <p class="did t-body" style="color: var(--ink);">
+              Interviewed the people the programmes were for, found out which ones actually worked, and
+              stopped running the ones that didn't. This is where I learnt to design from a user story
+              rather than a brief.
+            </p>
+          </div>
+        </article>
+      </li>
+
+      <li>
+        <p class="ab-year">2019<small>to 2020</small></p>
+        <article class="role card" tabindex="0">
+          <span class="role-sticker" aria-hidden="true"><img src="assets/logo-hkbu.png" alt=""></span>
+          <div>
+            <div class="row">
+              <h3 class="t-h2">Research assistant, social work</h3>
+              <span class="t-micro ink3">Sep 2019 – Aug 2020</span>
+            </div>
+            <p class="t-small meta">Hong Kong Baptist University · Hong Kong</p>
+            <p class="t-body" style="color: var(--ink-2);">
+              Psychosocial research in art therapy and mental health, and the training protocols social
+              workers used afterwards.
+            </p>
+            <p class="t-micro did-cue" style="color: var(--ink-3);">What I actually did ↓</p>
+            <p class="did t-body" style="color: var(--ink);">
+              My first job was sitting with people and writing down exactly what they said. It is still
+              the part of research I trust most, and the reason I get uncomfortable when a decision is
+              made from a chart alone.
+            </p>
+          </div>
+        </article>
+      </li>
+    </ol>
+  </section>
+
+  <section class="lp-wrap ab-sec" id="education" aria-labelledby="edu-h">
+    <div class="ab-edu">
+      <div class="reveal">
+        <p class="cs-label">education</p>
+        <h2 class="ab-h2" id="edu-h" style="line-height: 1.2;">Expertise in&nbsp;<em>human needs</em></h2>
+        <p class="lede">Psychology first, art in the middle, HCI at the end. None of it was a plan; all of it gets used.</p>
+      </div>
+      <div class="edu-list reveal-stagger">
+        <div class="edu-row">
+          <div class="row">
+            <h3 class="edu-h">MSc Human-Computer Interaction, Distinction</h3>
+            <span class="t-micro ink3">2024 – 2025</span>
+          </div>
+          <p>University College London</p>
+          <p>Thesis: Beyond Explainable AI, multidisciplinary approaches to visualising AI-based dementia risk.</p>
+          <p style="color: var(--accent);">2024/25 Postgraduate Dean's List</p>
+        </div>
+        <div class="edu-row">
+          <div class="row">
+            <h3 class="edu-h">BSSc Psychology</h3>
+            <span class="t-micro ink3">2015 – 2019</span>
+          </div>
+          <p>The Chinese University of Hong Kong · exchange semester at the University of Adelaide, 2018</p>
+        </div>
+        <div class="edu-row">
+          <div class="row">
+            <h3 class="edu-h">Postgrad Diploma in Western Art</h3>
+            <span class="t-micro ink3">2021 – 2023</span>
+          </div>
+          <p>CUHK School of Continuing and Professional Studies, taken on evenings, for no reason but wanting to</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="lp-wrap ab-sec" id="skills" aria-labelledby="skills-h">
+    <div class="ab-head reveal">
+      <div>
+        <p class="cs-label">What I work with</p>
+        <h2 class="ab-h2" id="skills-h">Skills and <em>tools</em></h2>
+      </div>
+    </div>
+    <div class="ab-skills reveal-stagger">
+      <div>
+        <h3>Design &amp; research</h3>
+        <div class="strips">
+          <span class="chip"><span class="dot tint-1" aria-hidden="true"></span>User research</span>
+          <span class="chip"><span class="dot tint-2" aria-hidden="true"></span>Usability testing</span>
+          <span class="chip"><span class="dot tint-5" aria-hidden="true"></span>AI product design</span>
+          <span class="chip"><span class="dot tint-3" aria-hidden="true"></span>Interaction design</span>
+          <span class="chip"><span class="dot tint-2" aria-hidden="true"></span>UI design</span>
+          <span class="chip"><span class="dot tint-1" aria-hidden="true"></span>Wireframing</span>
+          <span class="chip"><span class="dot tint-4" aria-hidden="true"></span>Prototyping</span>
+          <span class="chip"><span class="dot tint-5" aria-hidden="true"></span>Information architecture</span>
+          <span class="chip"><span class="dot tint-1" aria-hidden="true"></span>UX writing</span>
+          <span class="chip"><span class="dot tint-3" aria-hidden="true"></span>Explainable AI</span>
+          <span class="chip"><span class="dot tint-4" aria-hidden="true"></span>Accessibility</span>
+        </div>
+      </div>
+      <div>
+        <h3>Tools</h3>
+        <div class="strips">
+          <span class="chip"><span class="dot tint-2" aria-hidden="true"></span>Figma</span>
+          <span class="chip"><span class="dot tint-4" aria-hidden="true"></span>Figma Make</span>
+          <span class="chip"><span class="dot tint-3" aria-hidden="true"></span>Adobe XD</span>
+          <span class="chip"><span class="dot tint-1" aria-hidden="true"></span>Illustrator</span>
+          <span class="chip"><span class="dot tint-5" aria-hidden="true"></span>Photoshop</span>
+          <span class="chip"><span class="dot tint-2" aria-hidden="true"></span>WIX &amp; WordPress</span>
+          <span class="chip"><span class="dot tint-4" aria-hidden="true"></span>Google Analytics &amp; Ads</span>
+          <span class="chip"><span class="dot tint-5" aria-hidden="true"></span>SPSS / JASP</span>
+          <span class="chip"><span class="dot tint-1" aria-hidden="true"></span>Python (basic)</span>
+        </div>
+        <h3>AI tools</h3>
+        <div class="strips">
+          <span class="chip"><span class="dot tint-3" aria-hidden="true"></span>Claude Code</span>
+          <span class="chip"><span class="dot tint-1" aria-hidden="true"></span>Claude Cowork</span>
+          <span class="chip"><span class="dot tint-4" aria-hidden="true"></span>Cursor</span>
+          <span class="chip"><span class="dot tint-5" aria-hidden="true"></span>Gemini</span>
+          <span class="chip"><span class="dot tint-1" aria-hidden="true"></span>NotebookLM</span>
+          <span class="chip"><span class="dot tint-3" aria-hidden="true"></span>ChatGPT</span>
+          <span class="chip"><span class="dot tint-5" aria-hidden="true"></span>Codex</span>
+          <span class="chip"><span class="dot tint-2" aria-hidden="true"></span>ElevenLabs</span>
+          <span class="chip"><span class="dot tint-4" aria-hidden="true"></span>Lovable</span>
+        </div>
+      </div>
+      <div>
+        <h3>And the rest of the job</h3>
+        <div class="strips">
+          <span class="chip"><span class="dot tint-3" aria-hidden="true"></span>Product strategy</span>
+          <span class="chip"><span class="dot tint-4" aria-hidden="true"></span>Stakeholder management</span>
+          <span class="chip"><span class="dot tint-1" aria-hidden="true"></span>B2B partnerships</span>
+          <span class="chip"><span class="dot tint-2" aria-hidden="true"></span>Programme management</span>
+          <span class="chip"><span class="dot tint-5" aria-hidden="true"></span>SEO &amp; campaigns</span>
+          <span class="chip"><span class="dot tint-4" aria-hidden="true"></span>Content strategy</span>
+          <span class="chip"><span class="dot tint-1" aria-hidden="true"></span>Event management</span>
+          <span class="chip"><span class="dot tint-2" aria-hidden="true"></span>Data analysis</span>
+          <span class="chip"><span class="dot tint-5" aria-hidden="true"></span>Agile</span>
+          <span class="chip"><span class="dot tint-3" aria-hidden="true"></span>Cantonese · English · Mandarin</span>
+        </div>
+      </div>
+    </div>
+  </section></main><footer class="lp-foot">
+  <div class="lp-wrap">
+    <div class="lp-foot-grid">
+      <div>
+        <h2><span class="hi-name">Design</span> is better <br>when it <span class="hi-name">listens</span></h2>
+        <p>Researched in clinics and community centres, prototyped with AI in the loop, and tested with the people it is for.</p>
+        <p class="clock" data-clock="">© Wendy Wong | Hong Kong</p>
+      </div>
+      <div class="lp-foot-cta">
+        <p class="k">Say hi</p>
+        <a class="big" href="mailto:wenwong1124@gmail.com">Let’s talk digital health →</a>
+      </div>
+    </div>
+    <ul class="lp-foot-links">
+      <li class="k">Elsewhere</li>
+      <li><a href="https://www.linkedin.com/in/wendy-wong-512918174/" rel="me noopener" target="_blank">LinkedIn ↗</a></li>
+      <li><a href="https://github.com/wenwong1124-commits" rel="me noopener" target="_blank">GitHub ↗</a></li>
+      <li><a href="https://drive.google.com/file/d/1AveoptPHp1-q52pO3ydA9Q-p1F_3DOo4/view?usp=sharing" target="_blank" rel="noopener">Resume ↗</a></li>
+      <li><a href="mailto:wenwong1124@gmail.com">Email ↗</a></li>
+    </ul>
+    <a class="mt-peek" href="mailto:wenwong1124@gmail.com?subject=Let%E2%80%99s%20matcha" aria-label="Let’s matcha: email me">
+      <span class="mt-note" aria-hidden="true">Let’s matcha!<svg class="mt-arrow" viewBox="0 0 70 64" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6 C 30 2, 52 14, 54 50"></path><path d="M44 42 L54 54 L62 41"></path></svg></span>
+      <img src="assets/matcha-heart.webp" alt="" draggable="false">
+    </a>
+  </div></footer></div></div></div>
+<script src="assets/site-v2.js"></script>
+<script src="assets/boot-about.js"></script>
+<script src="./image-slot.js"></script>
+<script src="assets/cursor.js"></script>
+<script>
+(function(){
+  var raf=0;
+  function set(){
+    raf=0;
+    var d=document.documentElement;
+    var max=(d.scrollHeight-window.innerHeight)||1;
+    var p=Math.min(1,Math.max(0,window.scrollY/max));
+    d.style.setProperty('--scrollprog',p.toFixed(4));
+  }
+  function onScroll(){ if(!raf) raf=requestAnimationFrame(set); }
+  addEventListener('scroll',onScroll,{passive:true});
+  addEventListener('resize',onScroll);
+  set();
+})();
+</script>
+<script src="assets/static-about.js"></script>
+</body>
+</html>

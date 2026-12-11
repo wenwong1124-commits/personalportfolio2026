@@ -1,0 +1,29 @@
+/* Footer easter egg on every page: an iced matcha in a heart cup, half tucked below the footer's
+   bottom edge, with a handwritten "Let's matcha!" and an arrow. Hover or focus lifts it out. */
+.lp-foot:has(.mt-peek){ padding-bottom:0 }
+.lp-foot > .lp-wrap:has(.mt-peek){ position:relative; overflow:hidden; padding-bottom:clamp(40px, 4vw, 56px) }
+.v2[data-theme] .lp-foot > .lp-wrap:has(.mt-peek){ padding-bottom:clamp(28px, 4vw, 56px) }
+.mt-peek{ position:absolute; right:clamp(24px,6vw,96px); bottom:0; width:clamp(175px,18.75vw,275px); z-index:1;
+  display:block; color:inherit; text-decoration:none; transform:translateY(50%); transition:transform .7s cubic-bezier(.2,.8,.25,1.15) }
+.mt-peek img{ display:block; width:100%; height:auto; transform:rotate(-6deg); transition:transform .7s cubic-bezier(.2,.8,.25,1.15) }
+.mt-note{ position:absolute; right:62%; bottom:calc(100% - 14px); display:flex; flex-direction:column; align-items:flex-end;
+  font-family:"Caveat", "Segoe Print", cursive; font-weight:400; font-size:clamp(24px,2.3vw,32px); line-height:1; letter-spacing:0;
+  text-transform:none; white-space:nowrap; color:inherit; transform:rotate(-5deg); pointer-events:none }
+.mt-arrow{ width:clamp(44px,4vw,60px); height:auto; margin:4px -40px 0 0; opacity:.7 }
+.mt-peek:is(:hover, :focus-visible){ transform:translateY(-6%) }
+.mt-peek:is(:hover, :focus-visible) img{ transform:rotate(4deg) scale(1.04) }
+.mt-peek:focus-visible{ outline:none }
+@media (max-width:640px){ .lp-foot > .lp-wrap:has(.mt-peek){ padding-bottom:180px !important } }
+@media (prefers-reduced-motion:reduce){ .mt-peek, .mt-peek img{ transition:none } }
+
+/* footer CTA hover, every page: the link turns the page accent green, the same as the footer links (LinkedIn, GitHub...) */
+html body .lp-foot .lp-foot-cta a.big{ transition:color .25s ease, border-color .25s ease }
+html body .lp-foot .lp-foot-cta a.big:is(:hover, :focus-visible){ color:var(--accent-vivid) !important; -webkit-text-fill-color:var(--accent-vivid);
+  border-color:var(--accent-vivid) !important }
+
+/* side gutters scale with the screen on every page: 20px on a phone, about 5% of the width
+   on a tablet, 40px on a desktop. Full-width sections get the same gutter, so text never
+   touches the screen edge, while their content stays as wide as before on a desktop. */
+html:root{ --lp-pad:clamp(20px, 5vw, 40px) }
+html .v2 main section.wrap{ box-sizing:border-box; padding-inline:var(--lp-pad) !important;
+  max-width:calc(1120px + 2 * var(--lp-pad)) }

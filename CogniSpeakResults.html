@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CogniSpeak Results case study · Wendy Wong</title>
+<style>html,body{height:100%;margin:0}#dc-root,#dc-root>.sc-host{height:100%}@media print{#dc-root,#dc-root>.sc-host{height:auto}}</style>
+<link rel="stylesheet" href="ds/designsystem_ec8527/styles.css">
+<link rel="stylesheet" href="assets/gx.css">
+<style>
+  /* CogniSpeak product colours, sampled from the app: green #59AE5D, its deep text green, the pale panel ground */
+  .v2{ --accent:#2E7A32; --accent-vivid:#59AE5D; --prod-pale:#F2F8F2; --prod-panel:#E4F1E4; --prod-on-dark:#9FD6A2 }
+  /* CogniSpeak banner, built from the product's own parts: its logo, the
+     shopping grid and ingredient tiles, the cart and its light cone, the
+     command buttons and the listening mic. Product colours are scoped here. */
+  .csb{ --g:#59AE5D; --g-ink:#2E7A32; --g-pale:#C7E4C9; --g-panel:#F2F8F2; --b:#4672B7; --c:clamp(40px, 4.4vw, 54px);
+    position:relative; display:grid; grid-template-columns:minmax(0,1fr) auto; gap:clamp(20px,3vw,40px); align-items:center;
+    aspect-ratio:auto; padding:clamp(24px,3.4vw,44px); background:var(--g-panel); border-radius:var(--lp-card-r); overflow:hidden }
+  .csb-copy img.logo{ display:block; mix-blend-mode:multiply; height:clamp(20px,2.1vw,26px); width:auto }
+  .csb-copy h2{ margin:clamp(16px,2vw,24px) 0 0; font-family:var(--serif); font-weight:500; font-size:clamp(30px,3.2vw,44px); line-height:1.02; letter-spacing:-.012em; color:var(--ink) }
+  .csb-copy h2 em{ font-style:italic; color:var(--g-ink) }
+  .csb-copy p{ margin:12px 0 0; font-size:16px; line-height:1.55; color:var(--ink); max-width:34ch }
+  .csb-time{ display:inline-flex; align-items:center; gap:7px; margin-top:18px; padding:7px 14px; border-radius:999px; background:var(--g-pale); color:var(--g-ink); font-size:14.5px; font-weight:500 }
+  .csb-cmds{ display:flex; flex-wrap:wrap; gap:8px; margin:14px 0 0; padding:0; list-style:none }
+  .csb-cmds li{ display:inline-flex; align-items:center; gap:5px; padding:6px 10px; white-space:nowrap; border:1.5px solid var(--g); border-radius:10px; background:#fff; color:var(--g-ink); font-size:13.5px; font-weight:500 }
+  .csb-scene{ display:flex; gap:clamp(10px,1.4vw,16px); align-items:stretch }
+  .csb-grid{ position:relative; display:grid; grid-template-columns:repeat(6,var(--c)); grid-template-rows:repeat(4,var(--c));
+    background:#F5F5F5; border:2px solid #3A3B3E; border-radius:6px; overflow:hidden;
+    background-image:linear-gradient(#E6E8EB 1px,transparent 1px),linear-gradient(90deg,#E6E8EB 1px,transparent 1px); background-size:var(--c) var(--c) }
+  .csb-grid > img{ width:calc(var(--c) - 4px); height:auto; margin:2px; border-radius:4px; position:relative; z-index:2 }
+  .csb-grid > .cart{ width:calc(var(--c) * .96); margin:0 0 0 2px; align-self:end; z-index:3; border-radius:0 }
+  .csb-path{ position:absolute; inset:0; width:100%; height:100%; z-index:1; pointer-events:none }
+  .csb-path path{ fill:none; stroke:var(--g); stroke-width:2.5; stroke-dasharray:6 6; stroke-linecap:round; animation:csb-walk 1.6s linear infinite }
+  @keyframes csb-walk{ to{ stroke-dashoffset:-24 } }
+  .csb-panel{ width:clamp(118px,12vw,150px); display:flex; flex-direction:column; gap:8px }
+  .csb-ask{ padding:8px 10px; border-radius:999px; background:#fff; text-align:center; font-size:13px; font-weight:600; color:#333; box-shadow:0 0 0 1px #E2EDE2 }
+  .csb-bar{ display:flex; align-items:center; gap:8px; padding:8px 12px; border-radius:8px; background:var(--b); color:#fff; font-size:13px; font-weight:600 }
+  .csb-mic{ flex:1; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:8px; padding:12px 8px; border-radius:12px; background:#fff; box-shadow:0 0 0 1px #E2EDE2 }
+  .csb-mic b{ font-size:13px; font-weight:600; color:var(--g-ink) }
+  .csb-ring{ position:relative; display:grid; place-items:center; width:clamp(64px,7vw,92px); aspect-ratio:1; border-radius:50%; border:clamp(6px,.7vw,9px) solid var(--g-pale); background:#fff }
+  .csb-ring::after{ content:""; position:absolute; inset:-9px; border-radius:50%; border:2px solid var(--g); opacity:0; animation:csb-listen 1.8s var(--ease) infinite }
+  @keyframes csb-listen{ 0%{ opacity:.7; transform:scale(.86) } 100%{ opacity:0; transform:scale(1.18) } }
+  .csb-ring svg{ width:38%; height:auto }
+  @media (max-width:900px){
+    .csb{ grid-template-columns:1fr } .csb-scene{ justify-content:flex-start }
+    .csb{ --c:clamp(34px, 9vw, 52px) }
+  }
+  @media (max-width:520px){ .csb-panel{ display:none } }
+  @media (prefers-reduced-motion:reduce){ .csb-path path, .csb-ring::after{ animation:none } }
+
+  /* NDA gate */
+  .cs-gate{ display:grid; gap:var(--s-4); justify-items:center; text-align:center; padding:var(--s-7) var(--s-5);
+    border:1px solid var(--rule-strong); border-radius:var(--lp-card-r); background:var(--paper-sunk) }
+  .cs-gate h2{ margin:0 }
+  .cs-gate p{ margin:0; max-width:52ch; font-size:17px; line-height:1.65; color:var(--ink-2) }
+  .cs-gate form{ display:flex; gap:var(--s-2); flex-wrap:wrap; justify-content:center; align-items:center }
+  .cs-gate input{ font:inherit; font-size:1rem; padding:11px 16px; min-width:220px; border:1px solid var(--rule-strong);
+    border-radius:var(--radius-pill); background:var(--paper); color:var(--ink) }
+  .cs-gate .err{ margin:0; min-height:1.5em; font-size:15px; color:var(--accent) }
+
+  /* small comparison table (2D vs 3D) */
+  .cs-table{ width:100%; margin-top:var(--s-4); border-collapse:collapse; font-size:16px }
+  .cs-table th, .cs-table td{ padding:12px 10px; border-bottom:1px solid var(--rule); text-align:left; vertical-align:top; line-height:1.5 }
+  .cs-table th{ font-weight:500; font-size:13px; letter-spacing:.12em; text-transform:uppercase; color:var(--ink-3) }
+  .cs-table td:first-child{ color:var(--ink-2) }
+  .cs-table td.win{ color:var(--ink); font-weight:500 }
+
+  /* the UAT board is tall: it scrolls inside its own frame */
+  .cs-scrollbox{ max-height:720px; overflow:auto; border:1px solid var(--rule); border-radius:var(--lp-card-r); background:var(--paper-sunk) }
+  .cs-scrollbox img{ display:block; width:100%; height:auto }
+
+  /* voice rules, mic states and the support ladder */
+  .cs-card{ padding:var(--s-4); border:1px solid var(--rule); border-radius:var(--lp-card-r); background:var(--paper) }
+  .cs-card .cs-label{ margin-bottom:var(--s-2) }
+  .cs-card ul{ margin:0; padding:0; list-style:none; display:grid; gap:10px }
+  .cs-card li{ font-size:16px; line-height:1.55; color:var(--ink-2) }
+  .cs-card li b{ color:var(--ink); font-weight:500 }
+  .cs-quote{ margin:var(--s-3) 0 0; padding:var(--s-3); border-radius:var(--lp-card-r); background:var(--paper-sunk) }
+  .cs-quote q{ display:block; font-size:18px; line-height:1.5; color:var(--ink); quotes:none }
+  .cs-quote span{ display:block; margin-top:6px; font-size:15px; color:var(--ink-3) }
+  .cs-ladder{ display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:var(--lp-gap); margin-top:var(--s-5) }
+  .cs-ladder .n{ font-family:var(--serif); font-style:italic; font-size:34px; line-height:1; color:var(--accent) }
+  .cs-ladder b{ display:block; margin-top:10px; font-weight:500; font-size:17px; color:var(--ink) }
+  .cs-ladder small{ display:block; margin-top:2px; font-size:14px; color:var(--ink-3) }
+  .cs-ladder p{ margin:10px 0 0; font-size:15.5px; line-height:1.6; color:var(--ink-2) }
+  @media (max-width:860px){ .cs-ladder{ grid-template-columns:1fr } }
+  .cs-bullets{ margin:var(--s-3) 0 0; padding:0; list-style:none; display:grid; gap:8px }
+  .cs-bullets li{ position:relative; padding-left:20px; font-size:16px; line-height:1.6; color:var(--ink-2) }
+  .cs-bullets li::before{ content:""; position:absolute; left:2px; top:.72em; width:8px; height:1.5px; background:var(--accent-vivid) }
+  .cs-slot{ position:relative; width:100%; aspect-ratio:4/3; border-radius:var(--lp-card-r); overflow:hidden; background:var(--paper-sunk) }
+  .cs-note{ margin-top:var(--s-5); padding-top:var(--s-3); border-top:1px solid var(--rule); font-size:14px; line-height:1.6; color:var(--ink-3) }
+  .cs-links{ display:flex; flex-wrap:wrap; gap:12px 28px; margin:var(--s-3) 0 0; padding:0; list-style:none }
+  .cs-links a{ display:inline-flex; align-items:center; gap:8px; font-size:17px; text-decoration:none; color:var(--ink) }
+  .cs-links a::before{ content:""; width:16px; height:16px; background:var(--spark) center/contain no-repeat; flex:none }
+  .cs-links a:hover{ color:var(--accent) }
+  /* NDA lock: stands in for screens that cannot be shown */
+  .nda-lock{ position:absolute; inset:0; display:grid; place-content:center; justify-items:center; gap:6px; padding:16px; text-align:center; border-radius:inherit;
+    background:repeating-linear-gradient(135deg, #F3F5F3 0 12px, #ECEFEC 12px 24px); color:var(--ink-3, #6B7078) }
+  .nda-lock svg{ color:var(--accent, #2E7A32); margin-bottom:2px }
+  .nda-lock b{ font-weight:500; font-size:14px; letter-spacing:.1em; text-transform:uppercase; color:var(--ink, #17181A) }
+  .nda-lock span{ font-size:13.5px; line-height:1.45; max-width:30ch }
+</style>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;500&amp;display=swap">
+<link rel="stylesheet" href="assets/matcha-peek.css">
+<link rel="stylesheet" href="assets/chrome.css">
+<link rel="stylesheet" href="assets/csb.css">
+</head>
+<body>
+<div id="dc-root"><div class="sc-host"><div class="v2" data-gx="cs"><a class="sr-only" href="#context">Skip to the case study</a><header class="lp-top">
+  <div class="lp-wrap lp-top-in">
+    <a class="lp-mark" href="index.html" aria-label="Wendy Wong, home">wendy · wong</a>
+    <nav class="lp-nav" aria-label="Primary">
+      <ul>
+        <li><a href="index.html#work" aria-current="page">work</a></li>
+        <li><a href="About.html">about</a></li>
+        <li class="hide-sm"><a href="https://drive.google.com/file/d/1AveoptPHp1-q52pO3ydA9Q-p1F_3DOo4/view?usp=sharing" target="_blank" rel="noopener">resume <span class="ext" aria-hidden="true">↗</span></a></li>
+        <li><a href="Contact.html">contact</a></li>
+      </ul>
+    </nav>
+  </div></header><nav class="cs-rail" id="cs-rail" aria-label="Case study sections">
+  <ul>
+    <li><a href="#context" data-sec="context">Context</a></li>
+    <li><a href="#inherited" data-sec="inherited">The page I inherited</a></li>
+    <li><a href="#rules" data-sec="rules">Rules</a></li>
+    <li><a href="#norms" data-sec="norms">The comparison</a></li>
+    <li><a href="#labels" data-sec="labels">Two labels</a></li>
+    <li><a href="#evidence" data-sec="evidence">Why not diagnose</a></li>
+    <li><a href="#scoring" data-sec="scoring">Scoring before hints</a></li>
+    <li><a href="#layers" data-sec="layers">Layered result</a></li>
+    <li><a href="#takeaway" data-sec="takeaway">Takeaway</a></li>
+    <li><a href="#learn-more" data-sec="learn-more">Learn more</a></li>
+    <li><a href="#see-next" data-sec="see-next">See next</a></li>
+  </ul></nav><main class="cs" id="top">
+  <div class="cs-col">
+
+    <div class="sc-host"><div class="" data-gx="cs" style="display: contents;"><div class="" style="display: contents;"><div class="" style="display: contents;"><div class="cs-cover cs-hero cs-hero--plain" style="background-color: transparent; background-image: none;">
+      <img src="assets/cs-hero-results.webp" alt="At a table, a helper sits beside an older man: the iPad on its stand shows the CogniSpeak result screen, and his phone shows the detailed report" width="1875" height="839" style="object-position: 62% 50%;">
+    </div>
+
+    <div class="cs-head">
+      <div>
+        <p class="cs-flag">CPII · AI CogniSpeak · case 3 of 3 · the result</p>
+        <h1 class="cs-title">A cognitive score is only useful if the person can read it right in seconds</h1>
+        <dl class="cs-meta">
+          <div><dt>Role</dt><dd>Product designer and strategist: result logic, report design, event data analysis</dd></div>
+          <div><dt>Duration</dt><dd>2026</dd></div>
+          <div class="wide"><dt>Scope</dt><dd>The community report, image description and HKLLT results, and the analysis after each event.</dd></div>
+        </dl>
+      </div>
+      <div>
+        <p class="cs-summary">The results pages I inherited contradicted themselves and compared people against norms nobody had checked. I rebuilt the result from the comparison up: who you are compared with, what the product is allowed to claim, and what you should do next.</p>
+        <ul class="cs-pills" aria-label="Topics">
+          <li>Results design</li><li>Age-band norms</li><li>Data analysis</li><li>Plain language</li>
+        </ul>
+        <a class="cs-skip" href="#labels"><i aria-hidden="true">↓</i>Skip to the labels</a>
+      </div>
+    </div>
+
+    <div class="cs-two" id="context">
+      <div>
+        <h2>The problem</h2>
+        <p>One results page could say two things at once. Comparisons had no stated group behind them. A four-level scale read as a school grade, while participants were asking one question: am I normal for my age?</p>
+      </div>
+      <div>
+        <h2>What I did</h2>
+        <p>Set the comparison rules with the age-band norms, cut the verdict to two labels with a next step each, and checked them against event and study data before they went on any screen.</p>
+      </div>
+    </div>
+
+    <section class="cs-sec" aria-labelledby="imp-h" style="margin-top: var(--s-7);">
+      <p class="cs-label" id="imp-h">Impact</p>
+      <div class="cs-impact">
+        <div><b>4 → 2</b><span>a graded four-level scale became two plain labels, each with a next step</span></div>
+        <div><b>624</b><span>healthy adults in the age-band norms behind every comparison</span></div>
+        <div><b>70/70</b><span>event participants read their result against their own age group</span></div>
+      </div>
+    </section>
+
+    <section class="cs-sec" id="inherited" aria-labelledby="in-h">
+      <p class="cs-label">The page I inherited</p>
+      <div class="cs-st">
+        <h2 id="in-h">One page, <em>two verdicts</em></h2>
+        <p>A critique of the existing results pages found five problems. None of them were about layout. Each one let the page claim more than the data could support.</p>
+      </div>
+      <div class="cs-panel"><div class="cs-cards" style="--n: 3;">
+        <div><p class="k">01</p><b>Contradictory verdicts</b><p>Two parts of the same page could disagree about the same person.</p></div>
+        <div><p class="k">02</p><b>Comparisons with no basis</b><p>“Above people your age” before any age was asked.</p></div>
+        <div><p class="k">03</p><b>True or false, no baseline</b><p>A true/false score without a chance baseline cannot be read.</p></div>
+        <div><p class="k">04</p><b>Unscored intrusions</b><p>Wrong words in recall were captured and then ignored.</p></div>
+        <div><p class="k">05</p><b>The wrong axis in colour</b><p>A multi-colour legend encoded the wrong meaning.</p></div>
+        <div><p class="k">Direction</p><b>Layered disclosure</b><p>A short verdict first, detail on demand, over a record of repeat tests.</p></div>
+      </div></div>
+    </section>
+
+    <section class="cs-sec" id="rules" aria-labelledby="ru-h">
+      <p class="cs-label">Rules before layout</p>
+      <div class="cs-st">
+        <h2 id="ru-h">Decide what the product may claim, <em>then draw it</em></h2>
+      </div>
+      <div class="cs-panel"><div class="cs-cards" style="--n: 2;">
+        <div><p class="k">Rule 01</p><b>Design the low score first</b><p>The needs-attention state sets the layout. A page that only works for good news is unfinished.</p></div>
+        <div><p class="k">Rule 02</p><b>No grading words on a verdict</b><p>Labels like 表現卓越 carry stigma for older participants in a health context.</p></div>
+        <div><p class="k">Rule 03</p><b>Never show what can be practised</b><p>No story text or answer keys on a results page, so repeat tests stay valid.</p></div>
+        <div><p class="k">Rule 04</p><b>Not a diagnosis</b><p>Every result says it is for reference only and gives a path to healthcare staff.</p></div>
+      </div></div>
+    </section>
+
+    <section class="cs-sec" id="norms" aria-labelledby="no-h">
+      <p class="cs-label">Building the comparison</p>
+      <div class="cs-st">
+        <h2 id="no-h">Every comparison names <em>who you are compared with</em></h2>
+        <p>The community version scores three parts of one short game. These are the rules I set for turning those scores into a result.</p>
+      </div>
+      <table class="cs-table">
+        <thead><tr><th style="width: 30%;">Question</th><th>Rule</th></tr></thead>
+        <tbody>
+          <tr><td><b>Who are you compared with?</b></td><td>Healthy adults in your age band: 60–64, 65–69, 70–74, 75–79, 80–89. Under 60 uses 60–64; 90 and over uses 80–89.</td></tr>
+          <tr><td><b>Where do the norms come from?</b></td><td>The CU-MARVEL healthy baseline group, n=624. Fruit and vegetable fluency are adjusted by the difference between band means, not an all-age average.</td></tr>
+          <tr><td><b>How do the parts add up?</b></td><td>Immediate recall + one-minute fluency points + delayed recall. Fluency points = correct words × 0.5, capped at 9.</td></tr>
+          <tr><td><b>When does it say needs attention?</b></td><td>When the total falls to 6.0 or below: the sum of the three parts’ cutoffs.</td></tr>
+          <tr><td><b>What can a single part say?</b></td><td>Only “similar to same-age average” or “slightly below”. Off-category words are counted and shown, never scored.</td></tr>
+          <tr><td><b>What is never said?</b></td><td>No MCI flags or watch-lists. The team are not clinicians.</td></tr>
+        </tbody>
+      </table>
+      <figure class="cs-scr" style="margin-top: var(--s-5);"><div class="cs-slot" style="background: none;"><div class="nda-lock" role="img" aria-label="Under NDA: Cognitive Report Chart: where users sit across the three game parts, by age band"><svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"></rect><path d="M8 11V7a4 4 0 0 1 8 0v4"></path><circle cx="12" cy="16" r="1.2" fill="currentColor" stroke="none"></circle></svg><b>Under NDA</b><span>Cognitive Report Chart: where users sit across the three game parts, by age band</span></div></div><figcaption>The Cognitive Report Chart, built from the event data to check the cutoffs against real performance.</figcaption></figure>
+    </section></div></div></div></div>
+
+    <div class="sc-host"><div class="" data-gx="cs" style="display: contents;"><div class="" style="display: contents;"><div class="" style="display: contents;"><section class="cs-sec" id="labels" aria-labelledby="la-h">
+      <p class="cs-label">Two labels</p>
+      <div class="cs-st">
+        <h2 id="la-h">“Am I normal for my age?” <em>Answered in two labels</em>.</h2>
+        <p>An earlier four-level scale, from needs improvement to excellent, read as a grade. The result now says one of two things, names the comparison group, and gives one next step.</p>
+      </div>
+      <div class="cs-cmp" style="--ar: 4/3; margin-top: var(--s-5);">
+        <div class="cs-cmp-a"><img class="mock mock--ipadl" src="assets/mock/idt-res-similar.webp" alt="Result: similar to the same-age average, compared with healthy adults aged 80 to 89, with a suggestion to keep testing regularly" loading="lazy" data-zoom=""></div>
+        <div class="cs-cmp-b"><img class="mock mock--ipadl" src="assets/mock/idt-res-attention.webp" alt="Result: needs attention, compared with healthy adults aged 80 to 89, with a suggestion to check with healthcare staff and test again" loading="lazy" data-zoom=""></div>
+        <span class="cs-cmp-tag a">與同年齡人士相約 · similar</span><span class="cs-cmp-tag b">需要關注 · needs attention</span>
+        <span class="cs-cmp-line" aria-hidden="true"></span>
+        <input class="cs-cmp-range" type="range" min="0" max="100" aria-label="Drag to compare the two result labels" value="50">
+        <span class="cs-cmp-knob" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l-6 6 6 6M15 6l6 6-6 6"></path></svg></span>
+      </div>
+      <p class="cs-note" style="text-align: center;">Image description task, iPad. Drag to compare. The needs-attention copy names a cause that is not the person, and a next step.</p>
+      <div class="cs-scr-row" style="--n: 2;">
+        <figure class="cs-scr"><video class="mock mock--phone" src="assets/mock/report-above-r2.mp4" poster="assets/mock/report-above-poster-r2.webp" autoplay="" playsinline="" preload="metadata" aria-label="Community phone report, above the age-group average, scrolling through the full screen"></video><figcaption>Community report · phone</figcaption></figure>
+        <figure class="cs-scr"><video class="mock mock--phone" src="assets/mock/report-attention-r2.mp4" poster="assets/mock/report-attention-poster-r2.webp" autoplay="" playsinline="" preload="metadata" aria-label="Community phone report, needs attention, scrolling through the full screen"></video><figcaption>Community report · needs attention</figcaption></figure>
+      </div>
+      <div class="cs-scr-row" style="--n: 2;">
+        <figure class="cs-scr"><video class="mock mock--ipadp" src="assets/mock/hkllt-res-above.mp4" poster="assets/mock/hkllt-res-above-poster.webp" autoplay="" playsinline="" preload="metadata" aria-label="HKLLT result, similar to the same-age average, with a QR code to the detailed report, scrolling through the full screen"></video><figcaption>HKLLT · similar</figcaption></figure>
+        <figure class="cs-scr"><video class="mock mock--ipadp" src="assets/mock/hkllt-res-attention.mp4" poster="assets/mock/hkllt-res-attention-poster.webp" autoplay="" playsinline="" preload="metadata" aria-label="HKLLT result, needs attention, with a QR code to the detailed report, scrolling through the full screen"></video><figcaption>HKLLT · needs attention</figcaption></figure>
+      </div>
+      <p class="cs-note" style="text-align: center;">One result pattern across three tests: the label, the named comparison group, one next step, then a QR code to the detail.</p>
+    </section>
+
+    <section class="cs-sec" id="evidence" aria-labelledby="ev-h">
+      <p class="cs-label">Why the product will not diagnose</p>
+      <div class="cs-st">
+        <h2 id="ev-h">Even the strongest signal <em>overlaps between groups</em></h2>
+        <p>In the HKLLT study data, average recall of the target words after ten minutes falls with cognitive condition, from 44.9% in the healthy group to 4.9% in Alzheimer’s disease. But the “with risk” and mild NCD groups sit 1.4 points apart. Classifying a person from one score would be unstable, so the product describes and never labels a condition.</p>
+      </div>
+      <figure class="cs-wall"><img src="assets/cpii/hkllt-recall.png" alt="Average target-word recall at the 10-minute test: normal 44.9%, with risk 38.8%, mild NCD 37.4%, MCI 23.9%, AD 4.9%" data-zoom=""><figcaption>Average target-word recall at the 10-minute test, by cognitive condition.</figcaption></figure>
+      <figure class="cs-wall"><img src="assets/cpii/hkllt-implications.png" alt="Collect, infer, communicate: keep the evidence traceable, build a memory profile, explain without labelling; avoid public condition bars, single pass or fail, raw z-scores and red or green alone" data-zoom=""><figcaption>From data to feedback: collect, infer, communicate. And what to avoid.</figcaption></figure>
+    </section></div></div></div></div>
+
+    <div class="sc-host"><div class="" data-gx="cs" style="display: contents;"><div class="" style="display: contents;"><div class="" style="display: contents;"><section class="cs-sec" id="scoring" aria-labelledby="sc-h">
+      <p class="cs-label">Scoring before hints · image description</p>
+      <div class="cs-st">
+        <h2 id="sc-h">The status counts only <em>what was said before any hint</em></h2>
+        <p>Each scene has 14 target keywords. The result label is decided by keywords said unaided. Everything after a hint, plus detail, order and speaking efficiency, is reported as supporting evidence, not as the verdict.</p>
+      </div>
+      <div class="cs-side">
+        <figure class="cs-scr"><img src="assets/cpii/idt-keymap.png" alt="The wet market scene with its 14 coded keywords placed on the picture" data-zoom=""></figure>
+        <div>
+          <p><b>The keywords sit on the picture.</b> Coding and image design are checked against each other, so every target is visible and every visible event is a target.</p>
+          <p>Keyword states separate said, missed, hinted and re-mentioned, so the report can show what support was needed without letting it raise the label.</p>
+        </div>
+      </div>
+      <figure class="cs-wall"><img src="assets/cpii/idt-scoring-summary.png" alt="Scoring overall summary: the measures, what decides the status and what is supplementary" data-zoom=""><figcaption>The scoring summary. Click to enlarge.</figcaption></figure>
+      <figure class="cs-wall"><img src="assets/cpii/idt-decision.png" alt="Scaffolding decision table: what triggers each level and how each response is recorded" data-zoom=""><figcaption>The decision table behind the hints, so the score and the support are logged separately.</figcaption></figure>
+    </section>
+
+    <section class="cs-sec" id="layers" aria-labelledby="ly-h">
+      <p class="cs-label">The layered result</p>
+      <div class="cs-st">
+        <h2 id="ly-h">A short verdict at the kiosk, <em>the detail in your own hands</em></h2>
+      </div>
+      <div class="cs-side flip">
+        <figure class="cs-scr"><video class="mock mock--ipadp" src="assets/mock/csc-kiosk-summary.mp4" poster="assets/mock/csc-kiosk-summary-poster.webp" autoplay="" playsinline="" preload="metadata" aria-label="Kiosk summary with the one-line result and a QR code to the detailed report, scrolling through the full screen"></video></figure>
+        <div>
+          <p><b>Layer 1, the kiosk.</b> One label and a QR code. The queue keeps moving, and the detail stays private.</p>
+          <p><b>Layer 2, the phone.</b> Each part against the same-age average, one plain reading per part, a path to healthcare staff.</p>
+          <p><b>Layer 3, over time.</b> A three-month retest reminder, so the next result can be read against your own last one.</p>
+          <p><b>Still open:</b> what the low-score state should look like when nobody is beside the person reading it.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="cs-sec" id="takeaway" aria-labelledby="t-h">
+      <p class="cs-label">Takeaway</p>
+      <div class="cs-st">
+        <h2 id="t-h">A result has to be right before it can be explained, <em>and the low score decides the layout</em></h2>
+        <p>The research behind these rules is my UCL thesis: people did not want the model explained. They wanted to know what to do next.</p>
+      </div>
+    </section>
+
+    <section class="cs-sec" id="learn-more" aria-labelledby="lm-h">
+      <p class="cs-label" id="lm-h">Learn more</p>
+      <ul class="cs-links">
+        <li><a href="Dementia.html">The research behind the rules: dementia risk, explained</a></li>
+        <li><a href="CogniSpeak.html">Case 1: the test</a></li>
+        <li><a href="CogniSpeakCommunity.html">Case 2: the service</a></li>
+        <li><a href="Contact.html">Tell me where this breaks</a></li>
+      </ul>
+    </section>
+
+    <section class="cs-next" id="see-next" aria-labelledby="sn-h">
+      <p class="cs-label" id="sn-h">See next</p>
+      <div class="cs-fan">
+        <a class="lp-card" tabindex="-1" aria-hidden="true" data-gx="de" href="Dementia.html">
+          <div class="lp-media lp-media--photo" style="aspect-ratio: 16 / 10;">
+            <img src="assets/uploads/794692d5300ab34ff1c378b3a7ba57da.webp" alt="The dementia risk visualisation for an AI screening tool">
+            <span class="lp-tags" aria-hidden="true"><span>Explainable AI</span><span>UCL MSc thesis</span><span>Dean’s List</span></span>
+          </div>
+          <h3 class="lp-cap">Beyond explainable AI in dementia risk visualisation for an AI screening tool</h3>
+        </a>
+        <a class="lp-card" data-gx="cs" href="CogniSpeak.html">
+          <div class="lp-media lp-media--csb gx gx-bloom" style="aspect-ratio: 16 / 10;">
+      <div class="csb-scene" role="img" aria-label="AI CogniSpeak: the shopping grid with ingredient tiles, the cart walking a route to the till, and the listening microphone">
+      <div class="csb-grid">
+      <svg class="csb-path" viewBox="0 0 600 400" preserveAspectRatio="none"><path d="M50 350 L50 250 L350 250 L350 50 L520 50"></path></svg>
+      <img src="assets/csb/tile-orange.png" alt="" style="grid-area: 1 / 2;"><img src="assets/csb/tile-apple.png" alt="" style="grid-area: 1 / 3;"><img src="assets/csb/tile-till.png" alt="" style="grid-area: 1 / 6;"><img src="assets/csb/tile-tomato.png" alt="" style="grid-area: 2 / 1;"><img src="assets/csb/tile-carrot.png" alt="" style="grid-area: 2 / 2;"><img src="assets/csb/tile-beef.png" alt="" style="grid-area: 2 / 4;"><img src="assets/csb/tile-chicken.png" alt="" style="grid-area: 2 / 5;"><img src="assets/csb/tile-egg.png" alt="" style="grid-area: 3 / 5;"><img src="assets/csb/tile-cheese.png" alt="" style="grid-area: 3 / 6;"><img src="assets/csb/tile-salt.png" alt="" style="grid-area: 4 / 3;"><img src="assets/csb/tile-fish.png" alt="" style="grid-area: 4 / 5;"><img src="assets/csb/tile-shrimp.png" alt="" style="grid-area: 4 / 6;">
+      <img class="cart" src="assets/csb/cart.png" alt="" style="grid-area: 4 / 1;">
+      </div>
+      <div class="csb-panel">
+      <span class="csb-ask">請收集所需食材</span>
+      <span class="csb-bar"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="20" r="1.5"></circle><circle cx="18" cy="20" r="1.5"></circle><path d="M2 3h3l2.6 12.4a1.6 1.6 0 0 0 1.6 1.3h8.6a1.6 1.6 0 0 0 1.6-1.2L22 7H6"></path></svg>購物車</span>
+      <div class="csb-mic"><b>聆聽中</b><span class="csb-ring"><svg viewBox="0 0 24 24" fill="none" stroke="#59AE5D" stroke-width="2.2" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3" fill="#59AE5D"></rect><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21"></path></svg></span></div>
+      </div>
+      </div>
+            
+            <span class="lp-tags" aria-hidden="true"><span>Voice UI</span><span>Cognitive screening</span><span>Product &amp; UX</span></span>
+          </div>
+          <h3 class="lp-cap">CogniSpeak Test: running clinician’s tests without the clinician</h3>
+        </a>
+      </div>
+    </section></div></div></div></div>
+
+  </div></main><footer class="lp-foot">
+  <div class="lp-wrap">
+    <div class="lp-foot-grid">
+      <div>
+        <h2><span class="hi-name">Design</span> is better <br>when it <span class="hi-name">listens</span></h2>
+        <p>Researched in clinics and community centres, prototyped with AI in the loop, and tested with the people it is for.</p>
+        <p class="clock" data-clock="">© Wendy Wong | Hong Kong</p>
+      </div>
+      <div class="lp-foot-cta">
+        <p class="k">Say hi</p>
+        <a class="big" href="mailto:wenwong1124@gmail.com">Let’s talk digital health →</a>
+      </div>
+    </div>
+    <ul class="lp-foot-links">
+      <li class="k">Elsewhere</li>
+      <li><a href="https://www.linkedin.com/in/wendy-wong-512918174/" rel="me noopener" target="_blank">LinkedIn ↗</a></li>
+      <li><a href="https://github.com/wenwong1124-commits" rel="me noopener" target="_blank">GitHub ↗</a></li>
+      <li><a href="https://drive.google.com/file/d/1AveoptPHp1-q52pO3ydA9Q-p1F_3DOo4/view?usp=sharing" target="_blank" rel="noopener">Resume ↗</a></li>
+      <li><a href="mailto:wenwong1124@gmail.com">Email ↗</a></li>
+    </ul>
+    <a class="mt-peek" href="mailto:wenwong1124@gmail.com?subject=Let%E2%80%99s%20matcha" aria-label="Let’s matcha: email me">
+      <span class="mt-note" aria-hidden="true">Let’s matcha!<svg class="mt-arrow" viewBox="0 0 70 64" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6 C 30 2, 52 14, 54 50"></path><path d="M44 42 L54 54 L62 41"></path></svg></span>
+      <img src="assets/matcha-heart.webp" alt="" draggable="false">
+    </a>
+  </div></footer></div></div></div>
+<script src="image-slot.js"></script>
+<script src="assets/site-v2.js"></script>
+<script src="assets/hero-orbit.js"></script>
+</body>
+</html>

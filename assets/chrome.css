@@ -1,0 +1,236 @@
+/* Case study chrome: the landing page's floating icon menu (with the progressive blur band)
+   and the white rounded footer card, applied to the case study pages (.v2[data-gx]).
+   Generated from the header and footer rules of peach.css; the case study body keeps its own look. */
+.v2[data-gx]{ --au-lilac:#CDB9F7; --au-peach:#F9C69B; --au-mint:#BCE7C3; --au-pink:#F7C3D3; --au-sky:#C3DDF8;
+  --lp-foot-bg:transparent; --lp-foot-ink:#1D1D22; --lp-foot-ink-2:#55555E; --lp-foot-ink-3:#74747D }
+.v2[data-gx] .lp-foot{ font-family:var(--sans) }
+.v2[data-gx] .lp-foot h2{ font-family:"Figtree", var(--sans); letter-spacing:-.015em }
+.v2[data-gx] .lp-foot > .lp-wrap:has(.mt-peek){ padding-bottom:clamp(28px, 4vw, 56px) }
+.v2[data-gx] .lp-top{background:transparent; border-bottom:0; pointer-events:none; padding-top:14px}
+.v2[data-gx] .lp-top-in{justify-content:center; height:auto; gap:6px; width:max-content; margin:0 auto; padding:6px;
+  pointer-events:auto; border-radius:20px; background:rgba(255,255,255,.72);
+  -webkit-backdrop-filter:blur(14px) saturate(1.3); backdrop-filter:blur(14px) saturate(1.3);
+  box-shadow:0 0 0 1px rgba(255,255,255,.9), 0 10px 30px -14px rgba(60,40,80,.35)}
+.v2[data-gx] .lp-nav ul{gap:6px}
+.v2[data-gx] :is(.lp-mark, .lp-nav a){position:relative; display:flex; align-items:center; justify-content:center; gap:0; line-height:0; width:42px; height:42px; padding:0;
+  border-radius:12px; background:#fff; box-shadow:0 0 0 1px var(--rule), 0 1px 2px rgba(0,0,0,.05);
+  font-size:0; color:var(--ink); text-decoration:none; transition:background-color .2s, transform .2s}
+.v2[data-gx] :is(.lp-mark, .lp-nav a)::before{content:""; display:block; flex:none; margin:0; width:20px; height:20px; transform:none; background:currentColor;
+  -webkit-mask:var(--ico) center / contain no-repeat; mask:var(--ico) center / contain no-repeat}
+.v2[data-gx] :is(.lp-mark, .lp-nav a):hover{background:#FFF5EC; transform:translateY(-2px); opacity:1}
+.v2[data-gx] .lp-nav a[aria-current="page"]{background:var(--au-peach); box-shadow:0 0 0 1px rgba(0,0,0,.04)}
+.v2[data-gx] .lp-nav a[aria-current="page"]::after{content:none}
+.v2[data-gx] .lp-nav .ext{display:none}
+.v2[data-gx] .lp-nav li + li.hide-sm, .v2[data-gx] .lp-nav li:nth-child(3){margin-right:8px; padding-right:8px; border-right:1px solid var(--rule)}
+.v2[data-gx] .lp-mark{--ico:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.8%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M3%2010.5%2012%203l9%207.5V20a1%201%200%200%201-1%201h-5v-6h-6v6H4a1%201%200%200%201-1-1z%22/%3E%3C/svg%3E")}
+.v2[data-gx] .lp-nav a[href*="#work"]{--ico:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.8%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Crect%20x%3D%223%22%20y%3D%223%22%20width%3D%227.5%22%20height%3D%227.5%22%20rx%3D%221.5%22/%3E%3Crect%20x%3D%2213.5%22%20y%3D%223%22%20width%3D%227.5%22%20height%3D%227.5%22%20rx%3D%221.5%22/%3E%3Crect%20x%3D%223%22%20y%3D%2213.5%22%20width%3D%227.5%22%20height%3D%227.5%22%20rx%3D%221.5%22/%3E%3Crect%20x%3D%2213.5%22%20y%3D%2213.5%22%20width%3D%227.5%22%20height%3D%227.5%22%20rx%3D%221.5%22/%3E%3C/svg%3E")}
+.v2[data-gx] .lp-nav a[href="About.html"]{--ico:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.8%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Ccircle%20cx%3D%2212%22%20cy%3D%2212%22%20r%3D%229%22/%3E%3Ccircle%20cx%3D%2212%22%20cy%3D%2210%22%20r%3D%223%22/%3E%3Cpath%20d%3D%22M6.6%2018.4a6.5%206.5%200%200%201%2010.8%200%22/%3E%3C/svg%3E")}
+.v2[data-gx] .lp-nav :is(a[href*=".pdf"], a[href*="drive.google.com"]){--ico:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.8%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M14%203H6a1%201%200%200%200-1%201v16a1%201%200%200%200%201%201h12a1%201%200%200%200%201-1V8z%22/%3E%3Cpath%20d%3D%22M14%203v5h5M9%2013h6M9%2017h6%22/%3E%3C/svg%3E")}
+.v2[data-gx] .lp-nav a[href="Contact.html"]{--ico:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.8%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Crect%20x%3D%223%22%20y%3D%225%22%20width%3D%2218%22%20height%3D%2214%22%20rx%3D%222%22/%3E%3Cpath%20d%3D%22m3.5%206.5%208.5%206.5%208.5-6.5%22/%3E%3C/svg%3E")}
+.v2[data-gx] :is(.lp-mark, .lp-nav a)::after{position:absolute; top:calc(100% + 8px); left:50%; translate:-50% 0; padding:4px 9px; border-radius:8px;
+  background:var(--ink); color:#fff; font:500 12px/1 var(--sans); letter-spacing:.02em; white-space:nowrap;
+  opacity:0; pointer-events:none; transition:opacity .15s}
+.v2[data-gx] :is(.lp-mark, .lp-nav a):hover::after, .v2[data-gx] :is(.lp-mark, .lp-nav a):focus-visible::after{opacity:1}
+.v2[data-gx] .lp-mark::after{content:"home"}
+.v2[data-gx] .lp-nav a[href*="#work"]::after{content:"work"}
+.v2[data-gx] .lp-nav a[href="About.html"]::after{content:"about"}
+.v2[data-gx] .lp-nav :is(a[href*=".pdf"], a[href*="drive.google.com"])::after{content:"resume"}
+.v2[data-gx] .lp-nav a[href="Contact.html"]::after{content:"contact"}
+.v2[data-gx] .scrollprog{display:none}
+.v2[data-gx] .lp-foot #contact-h > span:not(.hi-name):not(.hi-emo), .v2[data-gx] .lp-foot h2 em{font-style:normal; color:var(--ink);
+  background:var(--au-peach); padding:.02em .28em .06em; border-radius:.32em; margin:0 .02em;
+  -webkit-box-decoration-break:clone; box-decoration-break:clone}
+.v2[data-gx] .lp-foot #contact-h > span:not(.hi-name):not(.hi-emo){background:var(--au-mint)}
+.v2[data-gx] .lp-foot h2 em{background:var(--au-pink)}
+.v2[data-gx] .lp-foot{background:transparent; color:var(--ink); padding-top:clamp(40px, 5vw, 72px)}
+.v2[data-gx] .lp-foot > .lp-wrap{padding:clamp(28px, 4vw, 56px); border-radius:40px; background:#FFFFFF; box-shadow:0 24px 60px -40px rgba(80,50,90,.3)}
+.v2[data-gx] .lp-foot-cta a.big{color:var(--ink); border-bottom-color:var(--ink)}
+.v2[data-gx] .lp-foot-cta a.big:hover{color:var(--ink); border-color:var(--ink)}
+.v2[data-gx] .lp-foot-links a:hover{color:var(--accent-vivid)}
+@media (prefers-reduced-motion:reduce){
+  .v2[data-gx] :is(.lp-mark, .lp-nav a){transition:none}
+}
+.v2[data-gx] .lp-foot h2{line-height:1.46}
+.v2[data-gx] .lp-foot > .lp-wrap{box-sizing:border-box; max-width:none; margin-inline:auto;
+  width:min(calc(var(--lp-max) - 2 * var(--lp-pad)), calc(100% - 2 * var(--lp-pad)))}
+.v2[data-gx] .lp-foot #contact-h > span:not(.hi-name):not(.hi-emo), .v2[data-gx] .lp-foot h2 em{font-weight:inherit}
+.v2[data-gx] .lp-foot{padding-bottom:0}
+.v2[data-gx] .lp-foot > .lp-wrap{border-bottom-left-radius:0; border-bottom-right-radius:0}
+.v2[data-gx] .lp-foot #contact-h > span:not(.hi-name):not(.hi-emo){white-space:nowrap}
+.v2[data-gx] .lp-foot .hi-name{background:linear-gradient(100deg,#EE8546 0%,#E0679A 52%,#8E6BE8 100%); -webkit-background-clip:text; background-clip:text; color:transparent; -webkit-text-fill-color:transparent}
+.v2[data-gx] .lp-foot .hi-name{display:inline-block; background-image:linear-gradient(100deg,#EE8546 0%,#E0679A 25%,#8E6BE8 50%,#E0679A 75%,#EE8546 100%); background-size:200% 100%; background-position:0% 50%}
+.v2[data-gx] .lp-foot #contact-h > span:not(.hi-name):not(.hi-emo), .v2[data-gx] .lp-foot h2 em{display:inline-block}
+@media (hover:hover) and (prefers-reduced-motion:no-preference){
+  .v2[data-gx] .lp-foot .hi-name{transition:background-position .9s cubic-bezier(.2,.7,.2,1), transform .35s cubic-bezier(.2,.8,.25,1.4)}
+  .v2[data-gx] .lp-foot .hi-name:hover{background-position:100% 50%; transform:translateY(-3px)}
+  .v2[data-gx] .lp-foot .hi-name:hover + .hi-ava{transform:scale(1.15) rotate(-6deg)}
+  .v2[data-gx] .lp-foot .hi-name:hover + .hi-emo, .v2[data-gx] .lp-foot .hi-name:hover ~ .hi-emo{animation:hi-wiggle .6s ease-in-out}
+  .v2[data-gx] .lp-foot #contact-h > span:not(.hi-name):not(.hi-emo), .v2[data-gx] .lp-foot h2 em{transition:transform .35s cubic-bezier(.2,.8,.25,1.4), box-shadow .35s ease, filter .35s ease}
+  .v2[data-gx] :is(.ab-claim .hot, #contact-h > span:not(.hi-name):not(.hi-emo), .lp-foot h2 em, .build-hook > span, .lp-org):hover{transform:translateY(-3px) rotate(-1.5deg); box-shadow:0 10px 22px -8px rgba(70,50,110,.28); filter:saturate(1.15)}
+}
+.v2[data-gx] .lp-foot .hi-name, .v2[data-gx] .lp-foot #contact-h > span:not(.hi-name):not(.hi-emo){display:inline-block; color:var(--ink); -webkit-text-fill-color:currentColor; background:transparent; background-image:none;
+  -webkit-background-clip:border-box; background-clip:border-box; border:1.5px solid currentColor; border-radius:999px;
+  padding:0 .36em .03em; line-height:1.14; font-style:normal; box-shadow:none}
+@media (hover:hover) and (prefers-reduced-motion:no-preference){
+  .v2[data-gx] .lp-foot .hi-name, .v2[data-gx] .lp-foot #contact-h > span:not(.hi-name):not(.hi-emo){transition:transform .35s cubic-bezier(.2,.8,.25,1.4), background-color .25s ease, color .25s ease, box-shadow .35s ease}
+  .v2[data-gx] .lp-foot .hi-name:hover, .v2[data-gx] .lp-foot #contact-h > span:not(.hi-name):not(.hi-emo):hover{background:var(--ink); color:#fff; -webkit-text-fill-color:#fff; transform:translateY(-3px) rotate(-1.5deg); box-shadow:0 10px 22px -8px rgba(29,29,34,.35)}
+}
+.v2[data-gx] .lp-top::before{content:""; position:absolute; left:0; right:0; top:0; bottom:0; z-index:-1; pointer-events:none;
+  background:linear-gradient(180deg, rgba(255,250,246,.78) 0%, rgba(255,250,246,.42) 45%, rgba(255,250,246,0) 100%);
+  -webkit-backdrop-filter:blur(14px) saturate(1.2); backdrop-filter:blur(14px) saturate(1.2);
+  -webkit-mask-image:linear-gradient(180deg, #000 0%, #000 35%, rgba(0,0,0,.55) 65%, transparent 100%);
+  mask-image:linear-gradient(180deg, #000 0%, #000 35%, rgba(0,0,0,.55) 65%, transparent 100%)}
+.v2[data-gx] .lp-top{padding-bottom:36px; margin-bottom:-36px; -webkit-backdrop-filter:none; backdrop-filter:none}
+/* the landing page wash sits behind the footer card, so the white card reads on the white case page */
+.v2[data-gx] .lp-foot{ background:radial-gradient(70% 60% at 100% 0%, rgba(247,190,205,.246), transparent 70%),
+  radial-gradient(60% 55% at 0% 30%, rgba(214,232,250,.246), transparent 70%),
+  radial-gradient(60% 55% at 0% 100%, rgba(232,214,247,.224), transparent 70%), #FCFBFC }
+
+
+/* ---------- See next: the same cards as the landing page, fanned as a pair ---------- */
+.cs-fan{ position:relative; display:grid; width:min(100%, 440px); margin:var(--s-5) auto 0 }
+.cs-fan > .lp-card{ grid-area:1 / 1; align-self:start; background:#fff; border:1px solid var(--rule-strong);
+  transition:transform 420ms var(--ease), box-shadow 420ms var(--ease), border-color .2s ease }
+.cs-fan > .lp-card:nth-child(1){ transform:translateX(-56px) rotate(-3deg) scale(.96) }
+.cs-fan > .lp-card:nth-child(2){ z-index:2; transform:translateX(18px) }
+.cs-fan:hover > .lp-card:nth-child(1){ transform:translateX(-120px) rotate(-6deg) scale(.96) }
+.cs-fan:hover > .lp-card:nth-child(2){ transform:translateX(48px) rotate(1.5deg) }
+.cs-fan > .lp-card:hover{ box-shadow:0 18px 40px rgba(23,24,26,.14) }
+/* the card under the pointer comes to the front; the back card also straightens and grows to full size */
+.cs-fan > .lp-card:is(:hover, :focus-visible){ z-index:3 }
+.cs-fan > .lp-card:nth-child(1):is(:hover, :focus-visible){ transform:translateX(-120px) rotate(-2deg) scale(1) }
+@media (max-width:560px){
+  .cs-fan > .lp-card:nth-child(1){ transform:translateX(-18px) rotate(-3deg) scale(.96) }
+  .cs-fan:hover > .lp-card:nth-child(1){ transform:translateX(-24px) rotate(-4deg) scale(.96) }
+  .cs-fan:hover > .lp-card:nth-child(2){ transform:translateX(18px) }
+  .cs-fan > .lp-card:nth-child(1):is(:hover, :focus-visible){ transform:translateX(-24px) rotate(-2deg) scale(1) }
+}
+
+/* ---------- section rail ---------- */
+/* on a page drawn at full height (a design canvas) the script pins it beside the case study top */
+.cs-rail[data-tall="1"]{ position:absolute; transform:none }
+/* between 1000 and 1399px there is no room for the labelled rail: show it as short dashes at the
+   left edge, and open the labels on hover */
+@media (min-width:1000px) and (max-width:1399px){
+  .cs-rail{ display:block; left:14px; width:auto; padding:10px 8px; border-radius:14px;
+    transition:opacity var(--dur-enter) var(--ease), background-color .2s ease, box-shadow .2s ease }
+  .cs-rail a{ gap:0; font-size:0; letter-spacing:.12em; padding:5px 0 }
+  .cs-rail a::before{ width:12px; background:var(--ink-3); opacity:.55 }
+  .cs-rail a[data-active="1"]::before{ width:22px; background:var(--accent-vivid); opacity:1 }
+  .cs-rail:is(:hover, :focus-within){ background:rgba(255,255,255,.94); box-shadow:0 0 0 1px var(--rule), 0 14px 32px -16px rgba(40,30,60,.35);
+    -webkit-backdrop-filter:blur(10px); backdrop-filter:blur(10px) }
+  .cs-rail:is(:hover, :focus-within) a{ gap:10px; font-size:12px; padding:4px 6px 4px 0 }
+}
+/* the device photo card uses the same wide crop as on the landing grid */
+.cs-fan .lp-media--devices .dv-stage{ transform:scale(tan(atan2(100cqw, 1280px))) translateX(-262px) }
+
+/* no full-bleed divider lines between case study sections: the rule becomes extra white space */
+hr.bleed-rule, .v2 hr.bleed-rule{ display:block !important; height:clamp(40px, 5vw, 80px) !important; margin:0 !important;
+  border:0 !important; background:none !important; visibility:hidden }
+
+/* ---------- image hover: every case study image lifts with a soft shadow ----------
+   Uses the separate `translate` property and a drop-shadow filter, so it follows the
+   outline of transparent device mockups and does not fight the pages' transform resets.
+   Banners, landing cards, the compare slider and the CogniSpeak tile art keep their own behaviour. */
+html .v2[data-gx] main img:not(.gx-art):not(.logo):not(.cart):not(:where(.cs-cover, .lp-card, .cs-fan, .csb, .csb-grid, .cs-cmp, .lp-foot) img){
+  translate:0 0; transition:translate .35s cubic-bezier(.2,.7,.2,1), filter .35s ease !important }
+@media (hover:hover){
+  html .v2[data-gx] main img:not(.gx-art):not(.logo):not(.cart):not(:where(.cs-cover, .lp-card, .cs-fan, .csb, .csb-grid, .cs-cmp, .lp-foot) img):hover{
+    translate:0 -4px; filter:drop-shadow(0 14px 22px rgba(23,24,26,.16)) drop-shadow(0 3px 6px rgba(23,24,26,.08)) !important }
+}
+@media (prefers-reduced-motion:reduce){
+  html .v2[data-gx] main img:hover{ translate:none !important }
+}
+
+/* hover on every remaining image block: hero banners zoom gently inside their frame;
+   background-image slots, compare sliders and flow charts lift with a soft shadow */
+html .v2[data-gx] .cs-cover.cs-hero > img{ transition:scale .7s cubic-bezier(.2,.7,.2,1) }
+html .v2[data-gx] main :is(.cs-slot, .cs-cmp, figure.fc){ transition:translate .35s cubic-bezier(.2,.7,.2,1), box-shadow .35s ease }
+@media (hover:hover){
+  html .v2[data-gx] .cs-cover.cs-hero:hover > img{ scale:1.03 }
+  html .v2[data-gx] main :is(.cs-slot, .cs-cmp, figure.fc):hover{ translate:0 -4px; box-shadow:0 18px 32px -16px rgba(23,24,26,.22), 0 3px 8px rgba(23,24,26,.06) }
+}
+@media (prefers-reduced-motion:reduce){
+  html .v2[data-gx] .cs-cover.cs-hero:hover > img{ scale:1 }
+  html .v2[data-gx] main :is(.cs-slot, .cs-cmp, figure.fc):hover{ translate:none }
+}
+
+/* image popups are off: no zoom cursor on images or zoom plates */
+img[data-zoom], .cs-wall img, a.plate.zoom, a.plate.zoom *{ cursor:default !important }
+
+/* table rows: tint and accent the row under the pointer */
+.v2[data-gx] .cs-table tbody tr{ transition:background-color .2s ease }
+.v2[data-gx] .cs-table tbody td{ transition:color .2s ease }
+@media (hover:hover){
+  .v2[data-gx] .cs-table tbody tr:hover{ background:var(--prod-pale, #F4F6F4) }
+  .v2[data-gx] .cs-table tbody tr:hover td:first-child{ color:var(--accent) }
+}
+/* text cards: lift with a soft shadow, like the images */
+html .v2[data-gx] main :is(.cs-cards > div, .quotecard){ transition:translate .35s cubic-bezier(.2,.7,.2,1), box-shadow .35s ease }
+@media (hover:hover){
+  html .v2[data-gx] main :is(.cs-cards > div, .quotecard):hover{ translate:0 -4px; box-shadow:0 18px 32px -16px rgba(23,24,26,.22), 0 3px 8px rgba(23,24,26,.06) }
+}
+@media (prefers-reduced-motion:reduce){
+  html .v2[data-gx] main :is(.cs-cards > div, .quotecard):hover{ translate:none }
+}
+/* topic pills: lift and take the product accent under the pointer */
+.v2[data-gx] .cs-pills li{ transition:translate .25s cubic-bezier(.2,.7,.2,1), background-color .2s ease, color .2s ease, border-color .2s ease }
+@media (hover:hover){
+  .v2[data-gx] .cs-pills li:hover{ translate:0 -2px; background:var(--prod-pale, #F4F6F4); border-color:var(--accent); color:var(--accent) }
+}
+@media (prefers-reduced-motion:reduce){
+  .v2[data-gx] .cs-pills li:hover{ translate:none }
+}
+/* hover magnifier (plates marked data-magnify): the image zooms 1.5x toward the pointer, clipped to its plate */
+html .v2[data-gx] main [data-magnify]{ overflow:hidden; cursor:zoom-in !important }
+html .v2[data-gx] main [data-magnify] img{ transition:scale .3s cubic-bezier(.2,.7,.2,1) !important; cursor:zoom-in !important }
+@media (hover:hover){
+  html .v2[data-gx] main [data-magnify]:hover img{ scale:1.5; translate:none !important; filter:none !important }
+}
+@media (prefers-reduced-motion:reduce){
+  html .v2[data-gx] main [data-magnify] img{ transition:none !important }
+}
+/* impact numbers: every big number block lifts and its figure takes the product accent */
+html .v2[data-gx] main :is(.cs-impact > div, .metric, .stat, .figrow > *, .vslist > li){ transition:translate .3s cubic-bezier(.2,.7,.2,1) }
+html .v2[data-gx] main :is(.cs-impact > div > b, .metric .t-metric, .stat .statmult, .figrow .bignum, .vslist .vsnum){ transition:color .2s ease }
+@media (hover:hover){
+  html .v2[data-gx] main :is(.cs-impact > div, .metric, .stat, .figrow > *, .vslist > li):hover{ translate:0 -4px }
+  html .v2[data-gx] main :is(.cs-impact > div:hover > b, .metric:hover .t-metric, .stat:hover .statmult, .figrow > *:hover .bignum, .vslist > li:hover .vsnum){ color:var(--accent) !important }
+}
+@media (prefers-reduced-motion:reduce){
+  html .v2[data-gx] main :is(.cs-impact > div, .metric, .stat, .figrow > *, .vslist > li):hover{ translate:none }
+}
+
+/* ---------- responsive: tablet and phone ---------- */
+@media (max-width:760px){
+  /* long words and numbers never push the page sideways */
+  html .v2[data-gx] main :is(h1, h2, h3, p, li, td, th){ overflow-wrap:break-word }
+  /* tables: tighter cells, smaller type */
+  html .v2[data-gx] main .cs-table{ font-size:14.5px }
+  html .v2[data-gx] main .cs-table :is(th, td){ padding:10px 6px }
+  html .v2[data-gx] main .cs-table th{ font-size:11.5px; letter-spacing:.08em }
+  /* side-by-side screenshot rows stack, so each screen is readable */
+  html .v2[data-gx] main .cs-scr-row{ grid-template-columns:1fr !important }
+  /* step strips: two per row instead of a squeezed row of three or more */
+  html .v2[data-gx] main .flowstrip{ grid-template-columns:repeat(2, minmax(0,1fr)) !important; row-gap:var(--s-3) }
+  html .v2[data-gx] main .flowstep:nth-child(2n){ border-right:0 }
+  /* the five splits: the two ends sit closer, smaller */
+  html .v2[data-gx] main .splitrow{ gap:8px; font-size:15px }
+  /* topic pills and the skip button sit comfortably */
+  html .v2[data-gx] .cs-pills li{ font-size:13px; padding:7px 11px }
+  /* hover-only extras are pointless on touch */
+  html .v2[data-gx] main [data-magnify]{ cursor:default !important }
+}
+@media (max-width:600px){
+  /* three-screen sets: one screen per row, centred, at a readable size */
+  html .v2[data-gx] main .plate .trio{ grid-template-columns:1fr !important; justify-items:center; row-gap:var(--s-4) }
+  html .v2[data-gx] main .plate .trio .shot{ width:min(100%, 340px) !important; max-width:100% !important }
+  /* plates and panels lose some padding, so their content gets the width */
+  html .v2[data-gx] main :is(.plate, .cs-panel, .cs-scr){ padding:12px !important }
+  html .v2[data-gx] main .cs-cards > div{ padding:16px }
+  /* big impact figures scale down a step */
+  html .v2[data-gx] main .cs-impact{ gap:var(--s-4) }
+  html .v2[data-gx] main .cs-impact b{ font-size:clamp(36px, 11vw, 48px) }
+  /* see next: the back card peeks less, so nothing hangs off the screen */
+  .cs-fan{ width:min(100%, 320px) }
+}

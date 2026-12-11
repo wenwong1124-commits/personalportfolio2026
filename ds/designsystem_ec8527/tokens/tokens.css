@@ -1,0 +1,80 @@
+/* Wendy Wong — design tokens. Colours, spacing and radii now live in
+   tokens.json (compiled to tokens.css); this sheet keeps the rest.
+   Generated from design-system.html.
+   Colour, type scale, spacing, radius, motion. Everything else builds
+   on these; nothing in this system hard-codes a value one of these holds. */
+
+:root{
+  /* ground — pure white, ruled with a faint notebook grid.
+     the header and the hero banner both sit on plain white. */
+
+  /* ink — three weights, all AA on both grounds */
+
+  /* accent — one warm hue, used for vector marks and emphasis only.
+     never for body prose, never as a mood wash. */
+
+  /* card tints — identity, not state. One per case, carried by the cover
+     panel and reused by the hero collage and tool chips. Text on a tint is
+     ALWAYS --ink (>=9.07:1); --ink-2 fails AA on four of the five. */
+
+  /* sticker palette — scoped to hero sticker artwork ONLY. Decorative,
+     never information. Two new hues; orange and ink are already ours. */
+
+  /* radius — 2px everywhere by default. Cards and chips are the documented
+     exception, taken from the reference set. */
+
+  /* metric families — pattern is the primary channel, colour is redundant.
+     worst simulated CVD separation across the trio is dE 38. */
+
+  /* hairlines — warmer and lighter than any ink weight, so they never
+     read as text. 1px rules do all the structural work. */
+
+  /* NO gradient token. NO metric hues. NO status hues.
+     The brand gradient is retired from the system — see §01.
+     Reinstating it is one line:
+     --aurora: linear-gradient(262deg,#3C7A5E 0%,#335E96 50%,#6A4E93 100%);  */
+
+  /* type — an editorial serif/grotesk pairing after Athletics (Feature + Söhne).
+     --serif sets every hero and heading; --sans sets body, labels and UI.
+     Cormorant Garamond sets the headings, Jost sets body text and UI:
+     both free, both embedded in fonts.css. Figtree stays as the sans fallback. */
+  --serif: 'Cormorant Garamond', Garamond, 'EB Garamond', Georgia, 'Times New Roman', serif; /* @kind font */
+  --sans: 'Jost', 'Figtree', 'Helvetica Neue', Helvetica, Arial, system-ui, sans-serif; /* @kind font */
+  --hand: 'Caveat', 'Segoe Script', 'Bradley Hand', cursive; /* @kind font */
+
+  /* grid + space — base unit 8px, half-step 4px */
+
+  --gutter: 24px; /* @kind spacing */
+  --margin: 80px; /* @kind spacing */
+  /* prose measure: 53ch ≈ 68 rendered characters, measured in-browser.
+     1ch is the advance of '0', ~30% wider than Figtree's average lowercase
+     glyph, so the token is set from measurement, not arithmetic. */
+  --prose: 46ch; /* @kind spacing */
+
+  /* interaction transform inputs — no-op defaults, overridden by :hover/:active */
+  --tilt:0deg; /* @kind other */
+  --press:1; /* @kind other */
+  --mx:0px; /* @kind spacing */
+  --my:0px; /* @kind spacing */
+
+  /* motion */
+  --dur-confirm: 120ms; /* @kind other */ /* state change */
+  --dur-reveal:  200ms; /* @kind other */ /* small reveal */
+  --dur-enter:   320ms; /* @kind other */ /* section reveal */
+  --ease: cubic-bezier(.2,0,0,1); /* @kind other */
+
+  /* rebus pictogram: cap-height × 1.6. Figtree cap-height ≈ .70em */
+  --pict-h: 1.12em; /* @kind spacing */
+  --pict-bearing: .12em; /* @kind spacing */
+}
+
+:root{
+  --spark:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cg stroke='%23C2531F' stroke-width='2.4' stroke-linecap='round'%3E%3Cline x1='16' y1='1' x2='16' y2='8'/%3E%3Cline x1='27.6' y1='4.4' x2='22.6' y2='9.4'/%3E%3Cline x1='31' y1='16' x2='24' y2='16'/%3E%3Cline x1='27.6' y1='27.6' x2='22.6' y2='22.6'/%3E%3Cline x1='16' y1='31' x2='16' y2='24'/%3E%3Cline x1='4.4' y1='27.6' x2='9.4' y2='22.6'/%3E%3Cline x1='1' y1='16' x2='8' y2='16'/%3E%3Cline x1='4.4' y1='4.4' x2='9.4' y2='9.4'/%3E%3C/g%3E%3C/svg%3E"); /* @kind other */
+}
+
+:root{
+  --mk-under:  url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 16' preserveAspectRatio='none'%3E%3Cpath d='M3 11 Q40 2.5 88 7.5 T150 6 T197 10' fill='none' stroke='%23C2531F' stroke-width='3.6' stroke-linecap='round'/%3E%3C/svg%3E"); /* @kind other */
+  --mk-ring:   url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 80' preserveAspectRatio='none'%3E%3Cellipse cx='100' cy='40' rx='96' ry='35' fill='none' stroke='%23C2531F' stroke-width='3'/%3E%3C/svg%3E"); /* @kind other */
+  --mk-arrow:  url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cg fill='none' stroke='%23C2531F' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3.5 4 C10 14 14 18.5 20 20.5'/%3E%3Cpath d='M20.5 13 L20.5 20.5 L13 20.5'/%3E%3C/g%3E%3C/svg%3E"); /* @kind other */
+  --mk-star:   url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cg stroke='%23C2531F' stroke-width='2.2' stroke-linecap='round'%3E%3Cline x1='12' y1='3' x2='12' y2='21'/%3E%3Cline x1='4' y1='7.5' x2='20' y2='16.5'/%3E%3Cline x1='20' y1='7.5' x2='4' y2='16.5'/%3E%3C/g%3E%3C/svg%3E"); /* @kind other */
+}

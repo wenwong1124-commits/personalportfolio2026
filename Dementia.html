@@ -1,0 +1,1092 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dementia risk case study · Wendy Wong</title>
+<style>html,body{height:100%;margin:0}#dc-root,#dc-root>.sc-host{height:100%}@media print{#dc-root,#dc-root>.sc-host{height:auto}}</style>
+<style>main .t-body,main .t-small,main .t-h1,main .t-h2,main .t-h3,main .t-display,main .t-hero,main p,main li{max-width:none}</style>
+<link rel="stylesheet" href="ds/designsystem_ec8527/styles.css">
+<link rel="stylesheet" href="assets/gx.css">
+<style>
+  /* scroll progress on the top bar */
+  .scrollprog{ position:absolute; left:0; bottom:-1px; height:2px; width:100%;
+    transform:scaleX(var(--scrollprog,0)); transform-origin:left center;
+    background:var(--accent-vivid); pointer-events:none;
+    transition:transform 90ms linear }
+  @media (prefers-reduced-motion:reduce){ .scrollprog{ transition:none } }
+
+  /* section labels read larger than the system default */
+  main .t-micro, .t-micro{ font-size:.9rem }
+  main .sec-head .kicker, .sec-head .kicker{ font-size:1.0625rem }
+
+  html, body { margin: 0; background-color: var(--paper);
+    background-image:linear-gradient(var(--grid-line) 1px, transparent 1px),linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
+    background-size: var(--grid-size) var(--grid-size); }
+  .photo-flick{ transform-origin:88% 0%;
+    transform:rotate(-78deg) scale(.55); opacity:0; pointer-events:none;
+    filter:drop-shadow(0 8px 14px rgba(23,24,26,.18));
+    transition:transform 460ms cubic-bezier(.18,1.5,.4,1), opacity 160ms var(--ease) }
+  .brand-hook:hover .photo-flick, .brand-hook:focus-within .photo-flick{
+    transform:rotate(-6deg) scale(1); opacity:1 }
+  .sec-head .kicker::before{ content:"– " }
+  .metrics{ transition:border-color var(--dur-reveal) var(--ease) }
+  .metrics:hover{ border-top-color:var(--accent-vivid) }
+  .metrics .metric{ position:relative;
+    transition:transform var(--dur-reveal) var(--ease), color var(--dur-reveal) var(--ease) }
+  .metrics .metric:hover{ transform:rotate(-1deg) translateY(-3px) }
+  .metrics .metric:hover .t-metric{ color:var(--accent-vivid) }
+  .metrics .metric::after{ content:""; position:absolute; top:2px; right:12%;
+    width:22px; height:22px; background:var(--spark) center/contain no-repeat;
+    opacity:0; transform:scale(.5) rotate(-25deg); pointer-events:none;
+    transition:opacity var(--dur-confirm) var(--ease), transform var(--dur-reveal) var(--ease) }
+  .metrics .metric:hover::after{ opacity:1; transform:scale(1) rotate(0deg) }
+  .plate{ position:relative; margin-top:var(--s-3); padding:var(--s-6) var(--s-5);
+    border-radius:var(--radius-card); background-color:var(--accent-vivid);
+    background-image:linear-gradient(rgba(255,255,255,.4) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,255,255,.4) 1px, transparent 1px);
+    background-size:132px 132px; background-position:center;
+    display:flex; align-items:center; justify-content:center; overflow:visible }
+  .plate::before, .plate::after{ content:""; position:absolute; width:26px; height:26px;
+    background:var(--spark) center/contain no-repeat; filter:brightness(0) invert(1); opacity:.9 }
+  .plate::before{ top:calc(50% - 79px); left:calc(50% - 145px) }
+  .plate::after{ bottom:calc(50% - 79px); right:calc(50% - 145px) }
+  .plate .shot{ width:auto; max-width:100%; border:0; background:#fff;
+    border-radius:var(--radius-card); filter:drop-shadow(0 22px 34px rgba(23,24,26,.45));
+    transform:rotate(-1.4deg) translateY(var(--drift, 0px)); position:relative; z-index:1 }
+  .plate .shot:hover{ transform:rotate(0deg) scale(1.14) translateY(calc(var(--drift, 0px) - 6px));
+    filter:drop-shadow(0 30px 46px rgba(23,24,26,.5)); z-index:4 }
+  .plate--quiet .shot{ border-radius:var(--radius-card); transform:translateY(var(--drift, 0px)) }
+  .plate--quiet .shot:hover{ transform:scale(1.06) translateY(calc(var(--drift, 0px) - 6px)) }
+  .plate--wide{ padding:var(--s-5) var(--s-4) }
+  .plate--wide:has(.scatter){ padding:var(--s-5) 12px }
+  .plate--wide::before{ top:calc(50% - 79px); left:var(--s-3) }
+  .plate--wide::after{ bottom:calc(50% - 79px); right:var(--s-3) }
+  .plate .trio{ display:grid; grid-template-columns:repeat(3,1fr); gap:var(--s-3); width:100% }
+  .plate .trio .shot{ width:100%; transform:translateY(var(--drift, 0px));
+    filter:drop-shadow(0 14px 22px rgba(23,24,26,.34)); border-radius:var(--radius-card) }
+  .plate .trio .shot:hover{ transform:scale(1.1) translateY(calc(var(--drift, 0px) - 6px)); z-index:4 }
+
+  .chart{ display:grid; gap:10px }
+  .chartrow{ display:grid; grid-template-columns:1fr; gap:4px }
+  .chartrow .lab{ display:flex; justify-content:space-between; align-items:baseline; gap:var(--s-2) }
+  .track{ height:16px; border-radius:var(--radius-pill); background:var(--paper-sunk); overflow:hidden }
+  .track > span{ display:block; height:100%; border-radius:var(--radius-pill);
+    background:var(--fill, var(--tint-2)); width:var(--w, 0%);
+    transition:width 720ms cubic-bezier(.2,.7,.2,1) }
+  .cols{ display:grid; grid-template-columns:repeat(3,1fr); gap:var(--s-4); align-items:end }
+  .colgroup{ display:flex; gap:10px; align-items:flex-end; height:150px;
+    border-bottom:1px solid var(--rule-strong); padding-bottom:0 }
+  .colgroup .col{ flex:1; display:flex; flex-direction:column; justify-content:flex-end; height:100%; gap:6px }
+  .colgroup .col > b{ display:block; border-radius:2px 2px 0 0; background:var(--fill, var(--tint-2));
+    height:var(--h, 0%); transition:height 720ms cubic-bezier(.2,.7,.2,1) }
+  .colgroup .col > span{ text-align:center }
+  .legend{ display:flex; flex-wrap:wrap; gap:var(--s-3); align-items:center }
+  .legend i{ width:12px; height:12px; border-radius:2px; display:inline-block; margin-right:6px;
+    background:var(--fill, var(--tint-2)); vertical-align:-1px }
+  .cmp{ display:grid; gap:0 }
+  .cmprow{ display:grid; grid-template-columns:1.1fr 1.6fr 1.6fr; gap:var(--s-4);
+    padding:var(--s-4) 0; border-top:1px solid var(--rule); align-items:start }
+  .cmprow .who{ display:flex; flex-direction:column; gap:6px }
+  .cmprow .swatch{ width:36px; height:6px; border-radius:var(--radius-pill); background:var(--fill, var(--tint-2)) }
+  @media (max-width: 780px){
+    .cmprow{ grid-template-columns:1fr }
+    .cols{ grid-template-columns:1fr }
+  }
+  #log .t-small, #approaches figcaption, #survey .t-small{ font-size:1.0625rem; line-height:1.6 }
+  p.t-body{ line-height:1.65 }
+  section p + p{ margin-top:var(--s-3) }
+  section.band{ padding-block:var(--s-7) }
+  .ovcard p + p{ margin-top:0 }
+  .ovcard{ position:relative; background:var(--paper); border-radius:var(--radius-card);
+    padding:var(--s-6) var(--s-5); box-shadow:0 18px 40px -22px rgba(23,24,26,.4);
+    transition:transform var(--dur-enter) var(--ease), box-shadow var(--dur-enter) var(--ease) }
+  .ovcard:hover{ transform:translateY(-6px); box-shadow:0 26px 50px -24px rgba(23,24,26,.5) }
+  .ovcard::before{ content:""; position:absolute; top:-9px; left:50%; width:86px; height:18px;
+    transform:translateX(-50%) rotate(-1.5deg); background:var(--tape, var(--tint-2)) }
+  .ovlabel{ display:block; text-align:center; font-family:var(--hand); font-size:1.25rem;
+    color:var(--accent); margin-bottom:var(--s-3) }
+  .ovcard p{ margin:0; text-align:center }
+  .ovcard em{ font-style:normal; color:var(--accent-vivid); font-weight:500 }
+  .fig{ display:block; margin-top:var(--s-2); text-align:center;
+    font-family:var(--hand); font-size:1.0625rem; color:var(--ink-3) }
+  .quoteplate{ padding:var(--s-6) var(--s-5); border-radius:var(--radius-card);
+    background-color:var(--accent-vivid);
+    background-image:linear-gradient(rgba(255,255,255,.4) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,255,255,.4) 1px, transparent 1px);
+    background-size:132px 132px; background-position:center }
+  .quotecard{ background:var(--paper-sunk); border-radius:var(--radius-card);
+    padding:var(--s-5); box-shadow:0 22px 44px -18px rgba(23,24,26,.45) }
+  .shot{ display:block; width:100%; height:auto; border-radius:var(--radius-card); background:#fff;
+    transform:translateY(var(--drift, 0px));
+    transition:transform 420ms cubic-bezier(.2,.7,.2,1) }
+  figure, .shotwrap{ position:relative }
+  .shot:hover{ transform:translateY(calc(var(--drift, 0px) - 6px)) }
+  .shot--raw{ border:1px solid var(--rule) }
+
+  #readbar{ position:fixed; inset:0 0 auto 0; height:2px; z-index:60;
+    background:var(--accent-vivid); transform:scaleX(0); transform-origin:0 50%;
+    will-change:transform }
+
+  .sec-head .kicker{ display:inline-block; overflow:hidden;
+    clip-path:inset(0 100% 0 0); transition:clip-path 520ms cubic-bezier(.2,.7,.2,1) }
+  .sec-head .kicker[data-in="1"]{ clip-path:inset(0 0 0 0) }
+
+  h1.t-display[data-wait], h2.t-h2[data-wait], h3.t-h3[data-wait]{
+    opacity:0; transform:translateY(14px) }
+  h1.t-display, h2.t-h2, h3.t-h3{
+    transition:opacity 520ms var(--ease), transform 620ms cubic-bezier(.2,.7,.2,1) }
+  @media (prefers-reduced-motion: reduce){
+    h1.t-display, h2.t-h2, h3.t-h3{ opacity:1; transform:none; transition:none }
+  }
+
+  .chip{ transition:transform var(--dur-reveal) var(--ease), border-color var(--dur-reveal) var(--ease), color var(--dur-reveal) var(--ease) }
+  .chip:hover{ transform:translateY(-2px); border-color:var(--accent); color:var(--accent) }
+  .btn{ transition:transform var(--dur-reveal) var(--ease) }
+  .btn:hover{ transform:translateY(-2px) }
+  @media (prefers-reduced-motion: reduce){
+    .shot, .sec-head .kicker, .chip, .btn{ transition:none }
+  }
+  .shot + .spark, .shotwrap > .spark{ position:absolute; top:-18px; right:-14px;
+    width:26px; height:26px; background:var(--spark) center/contain no-repeat;
+    opacity:0; transform:scale(.5) rotate(-25deg); pointer-events:none; z-index:3;
+    transition:opacity var(--dur-confirm) var(--ease), transform var(--dur-reveal) var(--ease) }
+  .shot:hover + .spark, .shotwrap:hover > .spark{ opacity:1; transform:scale(1) rotate(0deg) }
+
+  .splitrow{ display:grid; grid-template-columns:1fr auto 1fr; gap:var(--s-3);
+    align-items:center; padding:var(--s-3) 0; border-top:1px solid var(--rule) }
+  .splitrow .axis{ font-family:var(--hand); color:var(--accent); font-size:1.125rem;
+    white-space:nowrap; text-align:center }
+  .splitrow .end{ color:var(--ink-2) }
+  .splitrow .end--right{ text-align:right }
+
+  .aicard{ border-top:2px solid var(--ink); padding-top:var(--s-3); height:100% }
+  .aicard .tool{ display:inline-block; font-family:var(--hand); font-size:1.125rem;
+    color:var(--accent); margin-bottom:6px }
+  .handrule{ border:0; border-top:1px solid var(--rule); margin:0 }
+  .feat{ display:block; height:100%; text-decoration:none; color:inherit;
+    border-top:2px solid var(--ink); padding-top:var(--s-3);
+    transition:transform var(--dur-enter) var(--ease), border-top-color var(--dur-reveal) var(--ease) }
+  .feat:hover{ transform:translateY(-4px); border-top-color:var(--accent-vivid) }
+  .featnum{ font-family:var(--hand); font-size:1.375rem; color:var(--accent) }
+  .feat:hover .featnum{ color:var(--accent-vivid) }
+  a.plate.crop{ padding:var(--s-4) }
+  .cropbox{ display:block; width:100%; aspect-ratio:var(--ar, 4/3); overflow:hidden;
+    border-radius:var(--radius-card); background:#fff; position:relative; z-index:1 }
+  .cropbox img{ display:block; width:100%; height:100%; background:#fff;
+    object-fit:cover; object-position:50% var(--y, 50%);
+    transition:transform 420ms cubic-bezier(.2,.7,.2,1) }
+  a.plate.crop:hover .cropbox img{ transform:scale(1.06) }
+  #lightbox{ position:fixed; inset:0; z-index:200; display:flex; align-items:center;
+    justify-content:center; padding:var(--s-5); background:rgba(23,24,26,.88);
+    opacity:0; transition:opacity 200ms var(--ease) }
+  #lightbox[data-in="1"]{ opacity:1 }
+  #lightbox .lb-fig{ margin:0; display:flex; flex-direction:column; align-items:center;
+    gap:var(--s-3); max-height:100%; transform:scale(.97);
+    transition:transform 260ms cubic-bezier(.2,.7,.2,1) }
+  #lightbox[data-in="1"] .lb-fig{ transform:scale(1) }
+  #lightbox img, #lightbox video{ display:block; max-width:min(92vw, 1100px); max-height:82vh;
+    width:auto; height:auto; background:#fafafa; border-radius:var(--radius-card) }
+  #lightbox [hidden]{ display:none }
+  #lightbox .lb-cap{ font-family:var(--hand); font-size:1.0625rem; color:rgba(255,255,255,.8) }
+  #lightbox .lb-close{ position:absolute; top:var(--s-4); right:var(--s-4);
+    font-family:var(--sans); font-size:14px; letter-spacing:.06em; color:#fff;
+    background:none; border:1px solid rgba(255,255,255,.45); border-radius:var(--radius-pill);
+    padding:8px 14px; cursor:pointer; transition:border-color var(--dur-reveal) var(--ease) }
+  #lightbox .lb-close:hover{ border-color:#fff }
+  a.plate.zoom{ cursor:zoom-in }
+  .vidbox{ display:flex; align-items:center; justify-content:center; width:100%;
+    aspect-ratio:var(--ar, 4/3); border-radius:var(--radius-card); background:#fafafa;
+    position:relative; z-index:1; overflow:hidden; cursor:zoom-in }
+  .vidinner{ display:block; position:relative; width:100%; height:auto;
+    max-height:100%; aspect-ratio:var(--ar, 4/3) }
+  .vidinner{ overflow:hidden }
+  /* the clip's bottom strip carries the recorder badge and dead space, so it is cropped away */
+  .vidbox video{ position:absolute; top:0; left:0; width:100%; height:113.64%;
+    object-fit:cover; object-position:center top; background:#fafafa; display:block }
+  .uicard{ width:100%; background:#fff; border-radius:var(--radius-card);
+    padding:var(--s-5) var(--s-4); position:relative; z-index:1;
+    transition:transform var(--dur-enter) var(--ease) }
+
+  .scatter{ display:flex; flex-wrap:wrap; gap:10px; align-items:center;
+    justify-content:center; width:100% }
+  .plate .uicard--sm{ width:auto; flex:0 0 var(--w, 185px); max-width:var(--w, 185px);
+    padding:14px; transform:rotate(var(--rot, 0deg));
+    box-shadow:0 12px 26px -14px rgba(23,24,26,.45) }
+  .plate .uicard--sm:hover{ transform:rotate(0deg) translateY(-4px); z-index:3 }
+  .plate .uicard--sm .uilabel{ margin-bottom:6px }
+  .uiline{ margin:0; font-size:12.5px; line-height:1.45; color:var(--ink-2) }
+  .uiline b{ font-weight:500; color:var(--ink) }
+  .uilabel{ margin:0 0 var(--s-3); font-size:12px; letter-spacing:.1em;
+    text-transform:uppercase; color:var(--ink-3) }
+  .dial{ width:138px; height:138px; margin:0 auto; border-radius:50%;
+    background:conic-gradient(var(--accent-vivid) calc(var(--pct) * 1%), var(--rule) 0);
+    display:flex; align-items:center; justify-content:center }
+  .dialface{ width:108px; height:108px; border-radius:50%; background:#fff;
+    display:flex; flex-direction:column; align-items:center; justify-content:center; gap:2px }
+  .dialnum{ font-size:30px; line-height:1; color:var(--accent-vivid) }
+  .dialnum small{ font-size:16px }
+  .dialsub{ font-size:11px; line-height:1.3; color:var(--ink-3); text-align:center }
+  .uichip{ display:inline-block; margin-top:var(--s-3); padding:5px 12px;
+    border-radius:var(--radius-pill); background:var(--paper-sunk);
+    font-size:12px; color:var(--ink) }
+  .uinote{ margin:var(--s-3) 0 0; font-size:11px; color:var(--ink-3) }
+  .uirow{ display:grid; grid-template-columns:auto 1fr auto; align-items:center;
+    gap:12px; padding:12px 0; border-top:1px solid var(--rule) }
+  .uirow[data-lead="1"]{ border-top:0 }
+  .uirow b{ display:block; font-weight:500; font-size:14px; color:var(--ink) }
+  .uirow i{ display:block; font-style:normal; font-size:11px; color:var(--ink-3); margin-top:2px }
+  .uidot{ width:26px; height:26px; border-radius:8px; background:var(--paper-sunk) }
+  .uidelta{ font-size:14px; color:var(--accent-vivid) }
+  .uidelta[data-down="1"]{ color:var(--ink) }
+  .uibig{ margin:0 0 var(--s-3); font-size:24px; line-height:1; color:var(--ink) }
+  .uibig em{ font-style:normal; color:var(--accent-vivid) }
+  .uibar{ height:8px; border-radius:var(--radius-pill); background:var(--paper-sunk);
+    overflow:hidden; margin-bottom:var(--s-3) }
+  .uibar > span{ display:block; height:100%; width:64%; border-radius:var(--radius-pill);
+    background:var(--accent-vivid) }
+  .device{ display:block; position:relative; width:min(100%,320px); margin:0 auto;
+    padding:12px; border-radius:26px; background:var(--ink); z-index:1 }
+  .device-bar{ position:absolute; top:5px; left:50%; transform:translateX(-50%);
+    width:64px; height:4px; border-radius:var(--radius-pill); background:rgba(255,255,255,.35) }
+  .device .shot{ width:100%; border-radius:16px; background:#fff }
+  a.plate.zoom:hover .device .shot{ transform:none }
+  .heroshot{ position:relative }
+  .keys{ position:absolute; inset:0; pointer-events:none; z-index:4 }
+  .key{ position:absolute; left:var(--x); top:var(--y);
+    font-family:var(--sans); font-size:12px; letter-spacing:.02em; color:var(--ink);
+    background:var(--paper); border-radius:var(--radius-pill); padding:6px 12px;
+    white-space:nowrap; opacity:0;
+    transform:translateY(10px) scale(.9) rotate(var(--rot));
+    transition:opacity var(--dur-reveal) var(--ease) var(--d),
+      transform var(--dur-enter) cubic-bezier(.18,1.4,.4,1) var(--d) }
+  .heroshot:hover .key, .heroshot:focus-within .key{ opacity:1;
+    transform:translateY(0) scale(1) rotate(var(--rot)) }
+  .heroshot .key:nth-child(2n){ background:var(--tint-2) }
+  .heroshot .key:nth-child(3n){ background:var(--tint-4) }
+  @media (prefers-reduced-motion: reduce){ .key{ transition:none } }
+
+  .shot--zoom{ width:min(100%,340px); margin:0 auto; border-radius:16px; background:#fff;
+    display:block; transform-origin:center;
+    transition:transform 320ms cubic-bezier(.2,.7,.2,1), box-shadow 320ms var(--ease) }
+  a.plate.zoom{ overflow:visible }
+  a.plate.zoom:hover .shot--zoom{ transform:scale(1.5); z-index:20; position:relative;
+    box-shadow:0 30px 60px -20px rgba(23,24,26,.55) }
+  @media (prefers-reduced-motion: reduce){ .shot--zoom{ transition:none } }
+  .bigshot{ width:100% !important; max-width:none !important }
+  a.plate.zoom{ display:block; text-decoration:none; padding:var(--s-5) var(--s-4) }
+  a.plate.zoom::before{ top:var(--s-3); left:var(--s-3) }
+  a.plate.zoom::after{ bottom:var(--s-3); right:var(--s-3) }
+  .zoomhint{ position:absolute; right:var(--s-4); bottom:var(--s-4); color:#fff;
+    opacity:0; transition:opacity var(--dur-reveal) var(--ease); letter-spacing:.08em; z-index:5 }
+  a.plate.zoom:hover .zoomhint{ opacity:1 }
+  a.plate.zoom:hover .shot{ transform:scale(1.02) }
+  /* hover life on cards, rows and charts */
+  .aicard{ transition:transform var(--dur-enter) var(--ease), border-top-color var(--dur-reveal) var(--ease) }
+  .aicard:hover{ transform:translateY(-4px); border-top-color:var(--accent-vivid) }
+  .cmprow{ transition:background-color var(--dur-reveal) var(--ease) }
+  .cmprow:hover{ background-color:var(--paper-sunk) }
+  .cmprow .swatch{ transition:width var(--dur-reveal) var(--ease) }
+  .cmprow:hover .swatch{ width:56px }
+  .chartrow{ transition:transform var(--dur-reveal) var(--ease) }
+  .chartrow:hover{ transform:translateX(4px) }
+  .chartrow:hover .track > span{ filter:saturate(1.25) }
+  .colgroup .col{ transition:transform var(--dur-reveal) var(--ease) }
+  .colgroup .col:hover{ transform:translateY(-4px) }
+  .colgroup .col > b{ transition:height 720ms cubic-bezier(.2,.7,.2,1), filter var(--dur-reveal) var(--ease) }
+  .colgroup .col:hover > b{ filter:saturate(1.25) }
+  .splitrow{ transition:border-top-color var(--dur-reveal) var(--ease) }
+  .splitrow:hover{ border-top-color:var(--accent) }
+  .splitrow .axis{ transition:transform var(--dur-reveal) var(--ease) }
+  .splitrow:hover .axis{ transform:scale(1.2) }
+  .ucl{ display:inline-flex; align-items:center; justify-content:center; flex:none;
+    width:34px; height:34px; border-radius:8px; background:var(--ink); color:var(--paper);
+    font-size:12px; font-weight:600; letter-spacing:.06em; line-height:1 }
+  @media (prefers-reduced-motion: reduce){
+    .aicard, .cmprow, .chartrow, .colgroup .col, .splitrow .axis{ transition:none }
+    .track > span, .colgroup .col > b{ transition:none }
+  }
+  #lightbox{ position:fixed; inset:0; z-index:200; display:flex; align-items:center;
+    justify-content:center; padding:var(--s-5); background:rgba(23,24,26,.88);
+    opacity:0; transition:opacity 200ms var(--ease) }
+  #lightbox[data-in="1"]{ opacity:1 }
+  #lightbox .lb-fig{ margin:0; display:flex; flex-direction:column; align-items:center;
+    gap:var(--s-3); max-height:100%; transform:scale(.97);
+    transition:transform 260ms cubic-bezier(.2,.7,.2,1) }
+  #lightbox[data-in="1"] .lb-fig{ transform:scale(1) }
+  #lightbox img, #lightbox video{ display:block; max-width:min(92vw, 1100px); max-height:82vh;
+    width:auto; height:auto; background:#fafafa; border-radius:var(--radius-card) }
+  #lightbox [hidden]{ display:none }
+  #lightbox .lb-cap{ font-family:var(--hand); font-size:1.0625rem; color:rgba(255,255,255,.8) }
+  #lightbox .lb-close{ position:absolute; top:var(--s-4); right:var(--s-4);
+    font-family:var(--sans); font-size:14px; letter-spacing:.06em; color:#fff;
+    background:none; border:1px solid rgba(255,255,255,.45); border-radius:var(--radius-pill);
+    padding:8px 14px; cursor:pointer; transition:border-color var(--dur-reveal) var(--ease) }
+  #lightbox .lb-close:hover{ border-color:#fff }
+  a.plate.zoom{ cursor:zoom-in }
+  .vidbox{ display:flex; align-items:center; justify-content:center; width:100%;
+    aspect-ratio:var(--ar, 4/3); border-radius:var(--radius-card); background:#fafafa;
+    position:relative; z-index:1; overflow:hidden; cursor:zoom-in }
+  .vidinner{ display:block; position:relative; width:100%; height:auto;
+    max-height:100%; aspect-ratio:var(--ar, 4/3) }
+  .vidinner{ overflow:hidden }
+  /* the clip's bottom strip carries the recorder badge and dead space, so it is cropped away */
+  .vidbox video{ position:absolute; top:0; left:0; width:100%; height:113.64%;
+    object-fit:cover; object-position:center top; background:#fafafa; display:block }
+  .uicard{ width:100%; background:#fff; border-radius:var(--radius-card);
+    padding:var(--s-5) var(--s-4); position:relative; z-index:1;
+    transition:transform var(--dur-enter) var(--ease) }
+
+  .scatter{ display:flex; flex-wrap:wrap; gap:10px; align-items:center;
+    justify-content:center; width:100% }
+  .plate .uicard--sm{ width:auto; flex:0 0 var(--w, 185px); max-width:var(--w, 185px);
+    padding:14px; transform:rotate(var(--rot, 0deg));
+    box-shadow:0 12px 26px -14px rgba(23,24,26,.45) }
+  .plate .uicard--sm:hover{ transform:rotate(0deg) translateY(-4px); z-index:3 }
+  .plate .uicard--sm .uilabel{ margin-bottom:6px }
+  .uiline{ margin:0; font-size:12.5px; line-height:1.45; color:var(--ink-2) }
+  .uiline b{ font-weight:500; color:var(--ink) }
+  .uilabel{ margin:0 0 var(--s-3); font-size:12px; letter-spacing:.1em;
+    text-transform:uppercase; color:var(--ink-3) }
+  .dial{ width:138px; height:138px; margin:0 auto; border-radius:50%;
+    background:conic-gradient(var(--accent-vivid) calc(var(--pct) * 1%), var(--rule) 0);
+    display:flex; align-items:center; justify-content:center }
+  .dialface{ width:108px; height:108px; border-radius:50%; background:#fff;
+    display:flex; flex-direction:column; align-items:center; justify-content:center; gap:2px }
+  .dialnum{ font-size:30px; line-height:1; color:var(--accent-vivid) }
+  .dialnum small{ font-size:16px }
+  .dialsub{ font-size:11px; line-height:1.3; color:var(--ink-3); text-align:center }
+  .uichip{ display:inline-block; margin-top:var(--s-3); padding:5px 12px;
+    border-radius:var(--radius-pill); background:var(--paper-sunk);
+    font-size:12px; color:var(--ink) }
+  .uinote{ margin:var(--s-3) 0 0; font-size:11px; color:var(--ink-3) }
+  .uirow{ display:grid; grid-template-columns:auto 1fr auto; align-items:center;
+    gap:12px; padding:12px 0; border-top:1px solid var(--rule) }
+  .uirow[data-lead="1"]{ border-top:0 }
+  .uirow b{ display:block; font-weight:500; font-size:14px; color:var(--ink) }
+  .uirow i{ display:block; font-style:normal; font-size:11px; color:var(--ink-3); margin-top:2px }
+  .uidot{ width:26px; height:26px; border-radius:8px; background:var(--paper-sunk) }
+  .uidelta{ font-size:14px; color:var(--accent-vivid) }
+  .uidelta[data-down="1"]{ color:var(--ink) }
+  .uibig{ margin:0 0 var(--s-3); font-size:24px; line-height:1; color:var(--ink) }
+  .uibig em{ font-style:normal; color:var(--accent-vivid) }
+  .uibar{ height:8px; border-radius:var(--radius-pill); background:var(--paper-sunk);
+    overflow:hidden; margin-bottom:var(--s-3) }
+  .uibar > span{ display:block; height:100%; width:64%; border-radius:var(--radius-pill);
+    background:var(--accent-vivid) }
+  .device{ display:block; position:relative; width:min(100%,320px); margin:0 auto;
+    padding:12px; border-radius:26px; background:var(--ink); z-index:1 }
+  .device-bar{ position:absolute; top:5px; left:50%; transform:translateX(-50%);
+    width:64px; height:4px; border-radius:var(--radius-pill); background:rgba(255,255,255,.35) }
+  .device .shot{ width:100%; border-radius:16px; background:#fff }
+  a.plate.zoom:hover .device .shot{ transform:none }
+  .bigshot{ width:100% !important; max-width:none !important }
+
+  section.band{ position:relative }
+  .stik{ position:absolute; width:var(--w,88px); height:auto; pointer-events:none;
+    transform:rotate(var(--rot,-7deg)); z-index:3;
+    filter:drop-shadow(0 10px 18px rgba(23,24,26,.16)) }
+  @media (max-width:900px){ .stik{ display:none } }
+
+  /* synchronised type sizes across every page: no body copy under 16px */
+  main .t-body, main p.t-body, main .ovcard p.t-body{ font-size:1.0625rem; line-height:1.65 }
+  main .t-small, main li.t-small, #log .t-small, #survey .t-small,
+  #approaches figcaption{ font-size:1rem; line-height:1.6 }
+  main .t-micro, main .fig, main .uirow i{ font-size:1rem }
+  main .uirow b{ font-size:1.0625rem }
+  main .sec-head .kicker{ font-size:1.0625rem }
+  main .metrics .metric .t-micro{ font-size:.9375rem; letter-spacing:.06em }
+  main .chip, main .tag{ font-size:.9375rem }
+</style>
+<style>
+  /* hover zooms stay inside their own space: every enlarging element reserves
+     the room its zoom needs, so nothing grows over the parts around it */
+  .log .logrow .decision{ transform-origin:0 50%; max-width:calc(100% / 1.06) }
+  .plate .shot{ max-width:calc(100% / 1.14) }
+  .plate--quiet .shot{ max-width:calc(100% / 1.06) }
+  .plate .trio .shot{ width:calc(100% / 1.1); max-width:none; justify-self:center }
+  a.plate.zoom .shot{ max-width:calc(100% / 1.02) }
+  /* magnified screens grow in place inside their panel instead of
+     ballooning 1.5x over the text beside them */
+  a.plate.zoom .shot--zoom{ transition:width 320ms cubic-bezier(.2,.7,.2,1), box-shadow 320ms var(--ease) }
+  a.plate.zoom:hover .shot--zoom{ transform:none; width:min(100%, 510px) }
+</style>
+<style>
+  /* Dementia product colours: the risk-scale amber #E89B1C from the risk screens */
+  .v2{ --accent:#8A5300; --accent-vivid:#E89B1C; --prod-pale:#FDF5E6; --prod-panel:#F9E8C8; --prod-on-dark:#F2C46B }
+
+  /* case tints follow the product palette too */
+  .v2{ --tint-1:#FBE7C2; --tint-2:#F9D9A6; --tint-3:#FDEFD6; --tint-4:#F6E2C9; --tint-5:#FCE9B9; --accent-wash:color-mix(in srgb, var(--accent-vivid) 16%, transparent) }
+  /* v3 holders: every screen sits flat on the product's pale ground; no bezel, tape, tilt, spark or shadow */
+  .v2 .plate, .v2 .hs-plate, .v2 a.plate.zoom, .v2 a.plate.crop{ background:var(--prod-pale) !important; background-image:none !important;
+    border:0 !important; box-shadow:none !important; border-radius:8px !important; padding:clamp(16px, 3vw, 40px) !important }
+  .v2 .plate::before, .v2 .plate::after, .v2 .hs-plate::before, .v2 .hs-plate::after,
+  .v2 .ovcard::before, .v2 .spark, .v2 .zoomhint, .v2 .ipad-cam, .v2 .keys{ display:none !important }
+  .v2 .shot, .v2 .plate .shot, .v2 .plate .trio .shot, .v2 .plate--quiet .shot, .v2 .device .shot{ transform:none !important; rotate:0deg !important;
+    filter:none !important; border:0 !important; border-radius:6px !important; box-shadow:0 0 0 1px rgba(23,24,26,.06) !important; background:#fff }
+  .v2 .shot:hover, .v2 .plate .shot:hover, .v2 a.plate.zoom:hover .shot{ transform:none !important; filter:none !important }
+  .v2 .ipad{ background:none !important; padding:0 !important; border-radius:0 !important; transform:none !important }
+  .v2 .ipad .shotslot, .v2 .shotslot{ border-radius:6px; box-shadow:none !important; transform:none !important }
+  .v2 .uicard--sm{ transform:none !important; box-shadow:0 0 0 1px var(--rule) !important }
+  .v2 .ovcard{ box-shadow:none !important; transform:none !important; background:var(--paper) !important; border-radius:6px !important }
+  .v2 .vidbox{ background:var(--prod-pale) !important; border-radius:8px !important }
+  .v2 .shotwrap, .v2 .heroshot{ box-shadow:none !important; transform:none !important }
+  .v2 .chip:hover, .v2 .tag:hover{ rotate:0deg }
+</style>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;500&amp;display=swap">
+<link rel="stylesheet" href="assets/matcha-peek.css">
+<link rel="stylesheet" href="assets/chrome.css">
+<link rel="stylesheet" href="assets/csb.css">
+</head>
+<body>
+<div id="dc-root"><div class="sc-host"><div class="v2" data-gx="de"><a class="sr-only" href="#context">Skip to the case study</a><header class="lp-top">
+  <div class="lp-wrap lp-top-in">
+    <a class="lp-mark" href="index.html" aria-label="Wendy Wong, home">wendy · wong</a>
+    <nav class="lp-nav" aria-label="Primary">
+      <ul>
+        <li><a href="index.html#work" aria-current="page">work</a></li>
+        <li><a href="About.html">about</a></li>
+        <li class="hide-sm"><a href="https://drive.google.com/file/d/1AveoptPHp1-q52pO3ydA9Q-p1F_3DOo4/view?usp=sharing" target="_blank" rel="noopener">resume <span class="ext" aria-hidden="true">↗</span></a></li>
+        <li><a href="Contact.html">contact</a></li>
+      </ul>
+    </nav>
+  </div></header><nav class="cs-rail" id="cs-rail" aria-label="Case study sections">
+  <ul>
+    <li><a href="#context" data-sec="context">Context</a></li>
+    <li><a href="#solution" data-sec="solution">What shipped</a></li>
+    <li><a href="#impact" data-sec="impact">Impact</a></li>
+    <li><a href="#stakes" data-sec="stakes">Why it matters</a></li>
+    <li><a href="#survey" data-sec="survey">Findings</a></li>
+    <li><a href="#approaches" data-sec="approaches">Three approaches</a></li>
+    <li><a href="#log" data-sec="log">Solution</a></li>
+    <li><a href="#next" data-sec="next">Takeaway</a></li>
+    <li><a href="#learn-more" data-sec="learn-more">Learn more</a></li>
+    <li><a href="#see-next" data-sec="see-next">See next</a></li>
+  </ul></nav><main class="cs" id="top"><div class="sc-host"><div class="" data-gx="de" style="display: contents;"><div class="" style="display: contents;"><div class="cs-col">
+    <div class="cs-cover cs-hero cs-hero--plain" style="background-color: transparent; background-image: none;">
+      <img src="assets/cs-hero-dementia.webp" alt="A person holds an iPad showing the dementia risk visualisation for an AI screening tool" width="2000" height="895" style="object-position: 58% 50%;">
+    </div>
+
+    <div class="cs-head">
+      <div>
+        <p class="cs-flag">UCL MSc HCI thesis, University College London · lead UX researcher and designer</p>
+        <h1 class="cs-title">Understanding user expectations in dementia risk visualisations beyond explainable AI</h1>
+        <dl class="cs-meta">
+          <div class="wide"><dt>Role</dt><dd>Sole researcher and designer, supervised by Dr Amid Ayobi at UCL Interaction Centre. I wrote the survey, ran all 12 interviews, and drew every sketch and screen.</dd></div>
+          <div><dt>Duration</dt><dd>Mar to Aug 2025</dd></div>
+        </dl>
+      </div>
+      <div>
+        <p class="cs-summary">AI can predict dementia risk from an MRI scan with 95 to 99% accuracy, then hands the person a bare percentage: no factors, no timeframe, no next step. I treated it as a communication problem rather than an explainability one. After 57 survey responses and 12 think-aloud interviews, the answer was not one best chart. It was three disciplines layered into one flow.</p>
+        <ul class="cs-pills" aria-label="Topics"><li>Explainable AI</li><li>UCL MSc thesis</li><li>Dean’s List</li></ul>
+        <a class="cs-skip" href="#log"><i aria-hidden="true">↓</i>Skip to solution</a>
+      </div>
+    </div>
+
+    <section class="cs-sec" id="context" aria-labelledby="ctx-h" style="margin-top: var(--s-7);">
+    <p class="cs-label" id="ctx-h">Context</p>
+    <div class="cs-two" style="margin-top: 0px;">
+      <div>
+        <h2>The problem</h2>
+        <p>Risk models are judged on accuracy, not on being understood. People get a lifetime percentage with <em>no factors and no next step</em>, and 21% reported anxiety or doubt as their first reaction.</p>
+      </div>
+      <div>
+        <h2>What I did</h2>
+        <p>Built nine mockups from <em>three disciplines</em>, tested all of them on the same 12 people, and kept only what survived. The result is a <em>three-layer flow</em>: score, factors, plan.</p>
+      </div>
+    </div>
+    <p class="cs-label" style="margin-top: var(--s-7);">Impact</p>
+      <div class="cs-impact">
+        <div><b>88%</b><span>accept an AI prediction when it comes with actions</span></div>
+        <div><b>10 years</b><span>beat lifetime framing for every age group</span></div>
+        <div><b>3 layers</b><span>reusable guidelines, not one screen</span></div>
+        <div><b>57</b><span>survey responses, Prolific, ages 18 to 65</span></div>
+        <div><b>12</b><span>think-aloud interviews, 9 mockups each</span></div>
+        <div><b>50</b><span>papers reviewed, across three disciplines</span></div>
+      </div>
+  </section>
+  </div><div><hr class="bleed-rule"></div><section class="wrap band" id="solution" aria-labelledby="sol-h" data-screen-label="What shipped" style="padding-top: var(--s-6);">
+  <p class="cs-label">what shipped</p>
+  <div class="cs-st"><h2 id="sol-h">One flow, three layers: <em>the number, the reasons, the plan</em></h2><p>Each layer belongs to a different discipline, and each one is optional. Stop at the headline or keep going, without ever declaring which kind of reader you are.</p></div>
+
+
+  <div class="grid reveal-stagger" style="margin-top: var(--s-5); row-gap: var(--s-4); align-items: stretch;">
+    <div class="col-4">
+      <a class="feat" href="#score">
+        <span class="featnum">01</span>
+        <p class="t-h3" style="margin: 6px 0px 0px;">Risk score</p>
+        <p class="t-small" style="margin: 8px 0px 0px; color: var(--ink-2);">Answers <em style="font-style: normal; color: var(--ink);">how much, and by when</em>. A band for the two-second read, a number for the people who need one.</p>
+        <p class="t-micro ink3" style="margin: var(--s-3) 0 0;">public health + information science</p>
+      </a>
+    </div>
+    <div class="col-4">
+      <a class="feat" href="#factors">
+        <span class="featnum">02</span>
+        <p class="t-h3" style="margin: 6px 0px 0px;">Contributing factors</p>
+        <p class="t-small" style="margin: 8px 0px 0px; color: var(--ink-2);">Answers <em style="font-style: normal; color: var(--ink);">why me, and which parts are mine</em>. Modifiable factors first, the rest one tap away.</p>
+        <p class="t-micro ink3" style="margin: var(--s-3) 0 0;">information science + data science</p>
+      </a>
+    </div>
+    <div class="col-4">
+      <a class="feat" href="#plan">
+        <span class="featnum">03</span>
+        <p class="t-h3" style="margin: 6px 0px 0px;">Personal plan</p>
+        <p class="t-small" style="margin: 8px 0px 0px; color: var(--ink-2);">Answers <em style="font-style: normal; color: var(--ink);">so what do I do</em>. Concrete steps, and the score moving as you take them.</p>
+        <p class="t-micro ink3" style="margin: var(--s-3) 0 0;">public health + data science</p>
+      </a>
+    </div>
+  </div>
+
+  <div class="grid reveal-stagger" style="margin-top: var(--s-6); row-gap: var(--s-5); align-items: start;">
+    <div class="col-4" id="score" style="scroll-margin-top: 90px;">
+      <div class="plate plate--wide">
+        <span class="vidbox" style="--ar: 812/580;">
+          <span class="vidinner" style="--ar: 812/580; width: 100%;">
+            <video data-autoplay="" src="assets/uploads/b7f4c075589b82306751a7ed5a1a6396.mp4" poster="assets/uploads/db87da5edfff280c0f87b5d943f5cd9a.webp" autoplay="" playsinline="" preload="auto" aria-label="Prototype recording, the score screen" style="width: 100%; height: 100%; left: 0px; top: 0px; object-fit: cover;"></video>
+          </span>
+        </span>
+      </div>
+      <p class="t-micro" style="margin: var(--s-3) 0 0; color: var(--accent); letter-spacing: 0.1em;">Screen 1 · the score</p>
+      <h3 class="t-h3" style="margin: 6px 0px 0px;">Read in two seconds, or read properly</h3>
+      <p class="t-small" style="margin: var(--s-2) 0 0; color: var(--ink-2);">The band answers the question before the number does. The number is there for the people who need it to feel concrete.</p>
+      <ul style="list-style: none; margin: var(--s-3) 0 0; padding: 0px; display: grid; gap: 8px;">
+        <li class="t-small" style="color: var(--ink-2); padding-left: 18px; position: relative;"><span aria-hidden="true" style="position: absolute; left: 0px; color: var(--accent);">✓</span> "28% in the next 10 years", a planning window</li>
+        <li class="t-small" style="color: var(--ink-2); padding-left: 18px; position: relative;"><span aria-hidden="true" style="position: absolute; left: 0px; color: var(--accent);">✓</span> A moderate band, legible without reading</li>
+        <li class="t-small" style="color: var(--ink-2); padding-left: 18px; position: relative;"><span aria-hidden="true" style="position: absolute; left: 0px; color: var(--accent);">✓</span> An "estimated by AI" badge</li>
+      </ul>
+    </div>
+    <div class="col-4" id="factors" style="scroll-margin-top: 90px;">
+      <div class="plate plate--wide">
+        <span class="vidbox">
+          <span class="vidinner" style="--ar: 752/634;">
+            <video data-autoplay="" src="assets/uploads/bdbb4fd5add3deab71145f0b20df89fe.mp4" poster="assets/uploads/86d246c39cd5452646286b0f601a1375.webp" autoplay="" playsinline="" preload="auto" aria-label="Prototype recording, the factors screen" style="height: 206px; object-fit: cover; object-position: 50% 0%;"></video>
+          </span>
+        </span>
+      </div>
+      <p class="t-micro" style="margin: var(--s-3) 0 0; color: var(--accent); letter-spacing: 0.1em;">Screen 2 · the factors</p>
+      <h3 class="t-h3" style="margin: 6px 0px 0px;">What you can change, before what you cannot</h3>
+      <p class="t-small" style="margin: var(--s-2) 0 0; color: var(--ink-2);">Ordered by agency rather than by contribution size. Age and genetics stay one tap away, because hiding them would be dishonest.</p>
+      <ul style="list-style: none; margin: var(--s-3) 0 0; padding: 0px; display: grid; gap: 8px;">
+        <li class="t-small" style="color: var(--ink-2); padding-left: 18px; position: relative;"><span aria-hidden="true" style="position: absolute; left: 0px; color: var(--accent);">✓</span> Modifiable factors ranked first</li>
+        <li class="t-small" style="color: var(--ink-2); padding-left: 18px; position: relative;"><span aria-hidden="true" style="position: absolute; left: 0px; color: var(--accent);">✓</span> Icons and percentages, for both numeracy groups</li>
+        <li class="t-small" style="color: var(--ink-2); padding-left: 18px; position: relative;"><span aria-hidden="true" style="position: absolute; left: 0px; color: var(--accent);">✓</span> A show or hide toggle for the rest</li>
+      </ul>
+    </div>
+    <div class="col-4" id="plan" style="scroll-margin-top: 90px;">
+      <div class="plate plate--wide">
+        <span class="vidbox" style="--ar: 428/492;">
+          <span class="vidinner" style="--ar: 428/492; width: 100%;">
+            <video data-autoplay="" src="assets/uploads/298406839c9c8383958fece8888e7c27.mp4" poster="assets/uploads/c14cfba1ede5008bec3b016d49b11f7c.webp" autoplay="" playsinline="" preload="auto" aria-label="Prototype recording, the plan screen" style="width: 100%; height: 100%; left: 0px; top: 0px; object-fit: cover;"></video>
+          </span>
+        </span>
+      </div>
+      <p class="t-micro" style="margin: var(--s-3) 0 0; color: var(--accent); letter-spacing: 0.1em;">Screen 3 · the plan</p>
+      <h3 class="t-h3" style="margin: 6px 0px 0px;">The screen where the number is allowed to move</h3>
+      <p class="t-small" style="margin: var(--s-2) 0 0; color: var(--ink-2);">The layer that answers the 46% who would not engage without an action. It shows the score changing rather than describing it.</p>
+      <ul style="list-style: none; margin: var(--s-3) 0 0; padding: 0px; display: grid; gap: 8px;">
+        <li class="t-small" style="color: var(--ink-2); padding-left: 18px; position: relative;"><span aria-hidden="true" style="position: absolute; left: 0px; color: var(--accent);">✓</span> 28% → 18%, shown as a transformation</li>
+        <li class="t-small" style="color: var(--ink-2); padding-left: 18px; position: relative;"><span aria-hidden="true" style="position: absolute; left: 0px; color: var(--accent);">✓</span> "+30 min walk → −10% risk"</li>
+        <li class="t-small" style="color: var(--ink-2); padding-left: 18px; position: relative;"><span aria-hidden="true" style="position: absolute; left: 0px; color: var(--accent);">✓</span> An interactive impact preview</li>
+      </ul>
+    </div>
+  </div>
+
+  </section><div><hr class="bleed-rule"></div><section class="wrap band" id="impact" aria-labelledby="impact-h" data-screen-label="Impact" style="padding-top: var(--s-6);">
+  <p class="cs-label">what held up</p>
+  <div class="cs-st"><h2 id="impact-h">Four principles, <em>each with the finding that earned it</em></h2></div>
+  <div class="grid reveal-stagger" style="margin-top: var(--s-5); row-gap: var(--s-5);">
+    <div class="col-3">
+      <p class="t-h3" style="margin: 0px; color: var(--accent-vivid);">46%</p>
+      <p class="t-body" style="margin: var(--s-2) 0 0; color: var(--ink);">Action steps unlock acceptance</p>
+      <p class="t-small" style="margin: 8px 0px 0px; color: var(--ink-2);">Nearly half would not engage with a prediction that had no next step attached.</p>
+    </div>
+    <div class="col-3">
+      <p class="t-h3" style="margin: 0px; color: var(--accent-vivid);">10 yr</p>
+      <p class="t-body" style="margin: var(--s-2) 0 0; color: var(--ink);">Temporal framing aids comprehension</p>
+      <p class="t-small" style="margin: 8px 0px 0px; color: var(--ink-2);">A decade is a planning unit. A lifetime is an abstraction.</p>
+    </div>
+    <div class="col-3">
+      <p class="t-h3" style="margin: 0px; color: var(--accent-vivid);">21%</p>
+      <p class="t-body" style="margin: var(--s-2) 0 0; color: var(--ink);">Emotional safety enables engagement</p>
+      <p class="t-small" style="margin: 8px 0px 0px; color: var(--ink-2);">Anxiety and doubt were the first reaction for a fifth of respondents, before comprehension entered it.</p>
+    </div>
+    <div class="col-3">
+      <p class="t-h3" style="margin: 0px; color: var(--accent-vivid);">5</p>
+      <p class="t-body" style="margin: var(--s-2) 0 0; color: var(--ink);">User control resolves the splits</p>
+      <p class="t-small" style="margin: 8px 0px 0px; color: var(--ink-2);">Five dimensions of disagreement, all answerable with layers and toggles rather than a setting.</p>
+    </div>
+  </div></section><div><hr class="bleed-rule"></div><section class="wrap band" id="stakes" aria-labelledby="stakes-h" data-screen-label="Why it matters" style="padding-top: var(--s-6);">
+  <p class="cs-label">why it matters</p>
+  <div class="cs-st"><h2 id="stakes-h">Two in five cases are preventable, <em>if the person is told in time to act</em></h2><p>The 2024 Lancet Commission named 14 modifiable risk factors that could prevent or delay up to 40% of cases. That only pays out if the person hears it early enough to act. The models are ready; the way we tell people is not.</p></div>
+  <div class="metrics reveal" style="margin-top: var(--s-5);">
+    <div class="metric">
+      <span class="t-metric">57M</span>
+      <span class="t-micro ink3">people living with dementia<br>10M new cases a year</span>
+    </div>
+    <div class="metric">
+      <span class="t-metric">40%</span>
+      <span class="t-micro ink3">of cases preventable or delayed<br>Lancet Commission, 2024</span>
+    </div>
+    <div class="metric">
+      <span class="t-metric">14</span>
+      <span class="t-micro ink3">modifiable lifestyle factors<br>the raw material for any plan</span>
+    </div>
+  </div>
+  <div class="reveal" style="margin-top: var(--s-6);">
+    <div class="plate plate--quiet">
+      <img class="shot" src="assets/dementia-figma/b395883a8e0cae1e03ca0d489ab87dcbc664b210.png" alt="Human-centred design process diagram: literature review, survey, low-fi sketches, high-fidelity mockups, interviews, final prototype" style="width: min(100%, 492px);">
+      <span class="spark" aria-hidden="true"></span>
+    </div>
+    <span class="fig">The process, end to end</span>
+    <p class="t-micro ink3" style="margin: var(--s-2) 0 0; text-align: center;">Literature review → survey (n=57) → 8 sketch directions → 9 mockups → 12 interviews → one prototype.</p>
+  </div></section><div><hr class="bleed-rule"></div></div></div></div><div class="sc-host"><div class="" data-gx="de" style="display: contents;"><div class="" style="display: contents;"><section class="wrap band" id="survey" aria-labelledby="survey-h" data-screen-label="Findings" style="padding-top: var(--s-6);">
+  <p class="cs-label">three findings that set the brief</p>
+  <div class="cs-st"><h2 id="survey-h">What 57 people told me before I drew anything</h2></div>
+
+  <div class="grid reveal" style="margin-top: var(--s-5); row-gap: var(--s-4); padding-top: var(--s-5); border-top: 1px solid var(--rule);">
+    <div class="col-5" style="display: flex; flex-direction: column; justify-content: center;">
+      <p class="t-micro" style="margin: 0px; color: var(--accent); letter-spacing: 0.1em;">Finding 01</p>
+      <h3 class="t-h3" style="margin: var(--s-2) 0 0;">"XX% risk" means nothing without "here is what to do"</h3>
+      <p class="t-small" style="margin: var(--s-3) 0 0; color: var(--ink-2);">
+        Acceptance was never about accuracy. It was about whether the screen ended with an action.
+      </p>
+    </div>
+    <div class="col-7" style="align-self: center;">
+      <p class="t-micro ink3" style="margin: 0 0 var(--s-3); letter-spacing: 0.1em;">Would you want to know your dementia risk in advance, from an AI tool? <span style="color: var(--ink-2);">n=57</span></p>
+      <div class="chart" data-chart="1">
+        <div class="chartrow">
+          <div class="lab"><span class="t-small" style="color: var(--ink);">Yes, but only if I can do something about it</span><span class="t-small" style="color: var(--accent-vivid); font-weight: 500;">46%</span></div>
+          <div class="track" style="--fill: var(--accent-vivid);"><span style="--w: 46%;"></span></div>
+        </div>
+        <div class="chartrow">
+          <div class="lab"><span class="t-small" style="color: var(--ink);">Yes, definitely</span><span class="t-small" style="color: var(--ink-2);">42%</span></div>
+          <div class="track" style="--fill: var(--rule-strong);"><span style="--w: 42%;"></span></div>
+        </div>
+        <div class="chartrow">
+          <div class="lab"><span class="t-small" style="color: var(--ink);">I am not sure</span><span class="t-small" style="color: var(--ink-2);">10%</span></div>
+          <div class="track" style="--fill: var(--rule-strong);"><span style="--w: 10%;"></span></div>
+        </div>
+        <div class="chartrow">
+          <div class="lab"><span class="t-small" style="color: var(--ink);">No</span><span class="t-small" style="color: var(--ink-2);">2%</span></div>
+          <div class="track" style="--fill: var(--rule-strong);"><span style="--w: 2%;"></span></div>
+        </div>
+      </div>
+      <p class="t-small" style="margin: var(--s-3) 0 0; color: var(--ink-2);">
+        The largest group is conditional. Consent is bought with an action, not with accuracy.
+      </p>
+      <div class="grid" style="row-gap: var(--s-3); margin-top: var(--s-4); padding-top: var(--s-3); border-top: 1px solid var(--rule);">
+        <div class="col-4"><p class="t-h3" style="margin: 0px; color: var(--accent-vivid);">88%</p><p class="t-micro ink3" style="margin: 6px 0px 0px;">found an AI prediction acceptable when it was actionable</p></div>
+        <div class="col-4"><p class="t-h3" style="margin: 0px; color: var(--accent-vivid);">46%</p><p class="t-micro ink3" style="margin: 6px 0px 0px;">would engage only with clear behaviour change advice</p></div>
+        <div class="col-4"><p class="t-h3" style="margin: 0px; color: var(--accent-vivid);">21%</p><p class="t-micro ink3" style="margin: 6px 0px 0px;">reported anxiety or doubts about accuracy</p></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="grid reveal" style="margin-top: var(--s-5); row-gap: var(--s-4); padding-top: var(--s-5); border-top: 1px solid var(--rule);">
+    <div class="col-5" style="display: flex; height: 100%; flex-direction: column; justify-content: center;">
+      <p class="t-micro" style="margin: 0px; color: var(--accent); letter-spacing: 0.1em;">Finding 02</p>
+      <h3 class="t-h3" style="margin: var(--s-2) 0 0;">A 10-year forecast beats a lifetime statistic</h3>
+      <p class="t-small" style="margin: var(--s-3) 0 0; color: var(--ink-2);">
+        Existing tools quote lifetime probability, which reads as a distant abstraction. People plan in the same 5 to 10 year windows they use for careers and mortgages, so that is the window the score should use.
+      </p>
+      <p class="t-small" style="margin: var(--s-3) 0 0; color: var(--ink-3);">
+        People with dementia in the family wanted screening earlier: 69% in their 30s or 40s, against 38% of the unexposed who would wait until their 50s.
+      </p>
+    </div>
+    <div class="col-7" style="align-self: center;">
+      <div class="legend t-micro ink3" style="margin: 0 0 var(--s-3);">
+        <span style="--fill: var(--accent-vivid);"><i></i>accept AI screening tools</span>
+        <span style="--fill: var(--rule-strong);"><i></i>highly concerned about dementia</span>
+      </div>
+      <div class="cols" data-chart="2">
+        <div>
+          <div class="colgroup">
+            <div class="col" style="--fill: var(--accent-vivid);"><span class="t-small" style="color: var(--ink);">96%</span><b style="--h: 96%;"></b></div>
+            <div class="col" style="--fill: var(--rule-strong);"><span class="t-small" style="color: var(--ink-2);">22%</span><b style="--h: 22%;"></b></div>
+          </div>
+          <p class="t-micro" style="margin: 10px 0px 0px; color: var(--ink);">18 to 34 <span class="ink3">· n=25</span></p>
+          <p class="t-micro ink3" style="margin: 2px 0px 0px;">wants screening at 30 to 40</p>
+        </div>
+        <div>
+          <div class="colgroup">
+            <div class="col" style="--fill: var(--accent-vivid);"><span class="t-small" style="color: var(--ink);">88%</span><b style="--h: 88%;"></b></div>
+            <div class="col" style="--fill: var(--rule-strong);"><span class="t-small" style="color: var(--ink-2);">28%</span><b style="--h: 28%;"></b></div>
+          </div>
+          <p class="t-micro" style="margin: 10px 0px 0px; color: var(--ink);">35 to 54 <span class="ink3">· n=24</span></p>
+          <p class="t-micro ink3" style="margin: 2px 0px 0px;">wants screening at 40 to 50</p>
+        </div>
+        <div>
+          <div class="colgroup">
+            <div class="col" style="--fill: var(--accent-vivid);"><span class="t-small" style="color: var(--ink);">63%</span><b style="--h: 63%;"></b></div>
+            <div class="col" style="--fill: var(--rule-strong);"><span class="t-small" style="color: var(--ink-2);">38%</span><b style="--h: 38%;"></b></div>
+          </div>
+          <p class="t-micro" style="margin: 10px 0px 0px; color: var(--ink);">55 to 65 <span class="ink3">· n=8</span></p>
+          <p class="t-micro ink3" style="margin: 2px 0px 0px;">wants screening at 40 to 50</p>
+        </div>
+      </div>
+      <p class="t-body" style="margin: var(--s-4) 0 0; color: var(--ink-2); border-left: 2px solid var(--accent); padding-left: var(--s-3);">
+        The two bars move in opposite directions. The people most worried are the least willing to let an algorithm tell them, and they are exactly the group the tone has to carry.
+      </p>
+    </div>
+  </div>
+
+  <div class="grid reveal" style="margin-top: var(--s-5); row-gap: var(--s-4); padding-top: var(--s-5); border-top: 1px solid var(--rule);">
+    <div class="col-5" style="display: flex; flex-direction: column; justify-content: center; height: 100%;">
+      <p class="t-micro" style="margin: 0px; color: var(--accent); letter-spacing: 0.1em;">Finding 03</p>
+      <h3 class="t-h3" style="margin: var(--s-2) 0 0;">There is no single right design, and the split is predictable</h3>
+      <p class="t-small" style="margin: var(--s-3) 0 0; color: var(--ink-2);">
+        The 12 interviews did not converge on a favourite. They split along five dimensions, tracking numeracy, coping style and self-efficacy. A predictable split is not a research problem, it is an interface problem: hold both ends.
+      </p>
+      <div style="margin-top: var(--s-4);">
+        <div class="splitrow"><span class="end">a precise percentage</span><span class="axis">vs</span><span class="end end--right">a colour band</span></div>
+        <div class="splitrow"><span class="end">explore the model</span><span class="axis">vs</span><span class="end end--right">tell me the answer</span></div>
+        <div class="splitrow"><span class="end">monitors, who want more</span><span class="axis">vs</span><span class="end end--right">blunters, who want less</span></div>
+        <div class="splitrow"><span class="end">all factors at once</span><span class="axis">vs</span><span class="end end--right">only what I can change</span></div>
+        <div class="splitrow"><span class="end">numbers build trust</span><span class="axis">vs</span><span class="end end--right">numbers cause alarm</span></div>
+      </div>
+    </div>
+    <div class="col-7" style="align-self: center;">
+      <div class="plate plate--quiet">
+        <img class="shot" src="assets/dementia-figma/35aa1c9ef2b1333304439f903c54be5ce450a203.png" alt="Diagram of the five dimensions users split on, from the twelve interviews">
+        <span class="spark" aria-hidden="true"></span>
+      </div>
+      <span class="fig">the five splits</span>
+    </div>
+  </div></section><div><hr class="bleed-rule"></div><section class="wrap band" id="approaches" aria-labelledby="app-h" data-screen-label="Three approaches" style="padding-top: var(--s-6);">
+  <p class="cs-label">nine mockups, three verdicts</p>
+  <div class="cs-st"><h2 id="app-h">I built the same three screens three ways and let people break them</h2><p>No single field has solved health risk communication, because each optimises for a different need. Rather than pick a winner on paper, I built one full set per discipline and ran all nine past the same 12 people.</p></div>
+
+  <div class="reveal cmp" style="margin-top: var(--s-5);">
+    <div class="cmprow" style="border-top: 1px solid var(--rule-strong);">
+      <p class="t-micro ink3" style="margin: 0px; letter-spacing: 0.1em;">Approach</p>
+      <p class="t-micro ink3" style="margin: 0px; letter-spacing: 0.1em;">What it is good at</p>
+      <p class="t-micro ink3" style="margin: 0px; letter-spacing: 0.1em;">What it breaks</p>
+    </div>
+    <div class="cmprow">
+      <div class="who" style="--fill: var(--tint-1);">
+        <span class="swatch"></span>
+        <p class="t-h3" style="margin: 0px;">A · information science</p>
+        <p class="t-micro ink3" style="margin: 0px;">clarity and structure</p>
+      </div>
+      <p class="t-small" style="margin: 0px; color: var(--ink-2);"><strong style="color: var(--ink); font-weight: 500;">Clarity and structure.</strong> Clear presentation, explicit labelling of modifiable and non-modifiable factors, a progressive disclosure flow.</p>
+      <p class="t-small" style="margin: 0px; color: var(--ink-2);"><strong style="color: var(--accent-vivid); font-weight: 500;">Emotional impact.</strong> Almost no visual encoding, limited interactivity, and a real capacity to distress the reader.</p>
+    </div>
+    <div class="cmprow">
+      <div class="who" style="--fill: var(--tint-3);">
+        <span class="swatch"></span>
+        <p class="t-h3" style="margin: 0px;">B · data science, XAI</p>
+        <p class="t-micro ink3" style="margin: 0px;">transparency and trust</p>
+      </div>
+      <p class="t-small" style="margin: 0px; color: var(--ink-2);"><strong style="color: var(--ink); font-weight: 500;">Transparency and trust.</strong> Agency through interactivity, reflection on trends, trust earned by explaining itself.</p>
+      <p class="t-small" style="margin: 0px; color: var(--ink-2);"><strong style="color: var(--accent-vivid); font-weight: 500;">Cognitive load.</strong> Extra visual complexity that has to be learned before it pays, and distress when it is not.</p>
+    </div>
+    <div class="cmprow" style="border-bottom: 1px solid var(--rule);">
+      <div class="who" style="--fill: var(--tint-4);">
+        <span class="swatch"></span>
+        <p class="t-h3" style="margin: 0px;">C · public health</p>
+        <p class="t-micro ink3" style="margin: 0px;">behaviour change</p>
+      </div>
+      <p class="t-small" style="margin: 0px; color: var(--ink-2);"><strong style="color: var(--ink); font-weight: 500;">Behaviour change.</strong> Visual and textual simplicity, a genuine call to action, and it handles the emotional load.</p>
+      <p class="t-small" style="margin: 0px; color: var(--ink-2);"><strong style="color: var(--accent-vivid); font-weight: 500;">Depth and specificity.</strong> Oversimplifies, offers little to explore, and gives high-numeracy readers nothing to hold.</p>
+    </div>
+  </div>
+
+  <div class="reveal" style="margin-top: var(--s-6);">
+    <p class="t-micro ink3" style="margin: 0 0 var(--s-2); letter-spacing: 0.1em;">Eight sketch directions before any pixels</p>
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: var(--s-4);">
+      <figure style="margin: 0px;">
+        <div class="plate plate--quiet" style="height: 307px;"><img class="shot" src="assets/dementia-figma/d751fd08dc1e706a3deda90506f751c9fb8bf95b.png" alt="Hand sketches exploring text-based risk presentation and scenario comparisons" style="width: 100%; height: 100%; max-width: none; object-fit: contain;"><span class="spark" aria-hidden="true"></span></div>
+        <span class="fig">sketches, text and scenarios</span>
+      </figure>
+      <figure style="margin: 0px;">
+        <div class="plate plate--quiet" style="height: 307px;"><img class="shot" src="assets/dementia-figma/a3528ce80f1372875d16939418d432d30044f6d0.png" alt="Hand sketches exploring gauge visualisations and contribution bars" style="width: 100%; height: 100%; max-width: none; object-fit: contain;"><span class="spark" aria-hidden="true"></span></div>
+        <span class="fig">sketches, gauges and bars</span>
+      </figure>
+      <figure style="margin: 0px;">
+        <div class="plate plate--quiet" style="height: 307px;"><img class="shot" src="assets/dementia-figma/a802f1238c246165b5994184c6b0a34e8d9c8188.png" alt="Hand sketches exploring icon arrays, sliders and pictorial factor grids" style="width: 100%; height: 100%; max-width: none; object-fit: contain;"><span class="spark" aria-hidden="true"></span></div>
+        <span class="fig">sketches, icons and sliders</span>
+      </figure>
+    </div>
+    <p class="t-small" style="margin: var(--s-3) 0 0; color: var(--ink-2);">
+      Text-based risk, scenario comparisons, SHAP-style bars, gauges, icon arrays, stacked charts, what-if sliders, pictorial grids. Cheap to draw, cheap to reject.
+    </p>
+  </div>
+
+  <div class="grid reveal" style="margin-top: var(--s-6); row-gap: var(--s-4); padding-top: var(--s-5); border-top: 1px solid var(--rule);">
+    <div class="col-12" style="max-width: 760px;">
+      <p class="t-micro" style="margin: 0px; color: var(--accent); letter-spacing: 0.1em; width: 100%;">Approach A · information science</p>
+      <h3 class="t-h3" style="margin: var(--s-2) 0 0;">Structured clarity, and too many words</h3>
+      <p class="t-small" style="margin: var(--s-3) 0 0; color: var(--ink-2);">
+        Numeric percentages, ranked factor lists, scenario tables, and labels marking what is and is
+        not modifiable.
+      </p>
+      <p class="t-body" style="margin: var(--s-3) 0 0; color: var(--ink-2); border-left: 2px solid var(--accent); padding-left: var(--s-3);">"Giving me 28% makes moderate sound concrete." <span class="t-micro ink3">P8</span></p>
+      <p class="t-body" style="margin: var(--s-3) 0 0; color: var(--ink-2); border-left: 2px solid var(--rule); padding-left: var(--s-3);">"Too much wording, not enough image." <span class="t-micro ink3">P12</span></p>
+      <p class="t-small" style="margin: var(--s-3) 0 0; color: var(--ink-3);">Kept: precision and the modifiable labels. Fixed: text weight and jargon.</p>
+    </div>
+    <div class="col-12">
+      <div class="plate plate--wide" style="padding: clamp(14px, 2.4vw, 32px);">
+        <div class="trio" style="gap: clamp(12px, 2vw, 28px); align-items: center;">
+          <img class="shot" src="assets/dementia-figma/7738ff30f1ff5e57e57ee436afbd02bf628eeb47.png" alt="Information science approach, risk score screen">
+          <img class="shot" src="assets/dementia-figma/2a7bce3630989b904ac555619c4faa4193d2e344.png" alt="Information science approach, contributing factors screen">
+          <img class="shot" src="assets/dementia-figma/c7c085de751e30b8531c2c097e5b5368ee3c4a10.png" alt="Information science approach, action plan screen">
+        </div>
+      </div>
+      <span class="fig">approach A, three screens</span>
+    </div>
+  </div>
+
+  <div class="grid reveal" style="margin-top: var(--s-5); row-gap: var(--s-4); padding-top: var(--s-5); border-top: 1px solid var(--rule);">
+    <div class="col-12" style="max-width: 760px;">
+      <p class="t-micro" style="margin: 0px; color: var(--accent); letter-spacing: 0.1em;">Approach B · data science, XAI</p>
+      <h3 class="t-h3" style="margin: var(--s-2) 0 0;">Real agency, and real cognitive load</h3>
+      <p class="t-small" style="margin: var(--s-3) 0 0; color: var(--ink-2);">
+        A dial gauge, a stacked contribution chart, and what-if sliders letting people move a factor
+        and watch the number respond.
+      </p>
+      <p class="t-body" style="margin: var(--s-3) 0 0; color: var(--ink-2); border-left: 2px solid var(--accent); padding-left: var(--s-3);">"Makes me feel less like a statistic." <span class="t-micro ink3">P10</span></p>
+      <p class="t-body" style="margin: var(--s-3) 0 0; color: var(--ink-2); border-left: 2px solid var(--rule); padding-left: var(--s-3);">"Stacking graph is complicated, confusing." <span class="t-micro ink3">P1</span></p>
+      <p class="t-small" style="margin: var(--s-3) 0 0; color: var(--ink-3);">Kept: the sliders and the AI badge. Cut: the stacked chart.</p>
+    </div>
+    <div class="col-12">
+      <div class="plate plate--wide" style="padding: clamp(14px, 2.4vw, 32px);">
+        <div class="trio" style="gap: clamp(12px, 2vw, 28px); align-items: center;">
+          <img class="shot" src="assets/dementia-figma/5a52906fbd0b213a12c5da05f504bfd658e311c6.png" alt="Data science approach, dial gauge risk screen">
+          <img class="shot" src="assets/dementia-figma/cb185262ea2d875ce3530119313a7d1b08f46245.png" alt="Data science approach, stacked contribution chart" style="width: 265px; height: 267px;">
+          <img class="shot" src="assets/dementia-figma/fa1089012bc748340202c4b7b6119d4b99164fd3.png" alt="Data science approach, interactive what-if sliders">
+        </div>
+      </div>
+      <span class="fig">approach B, three screens</span>
+    </div>
+  </div>
+
+  <div class="grid reveal" style="margin-top: var(--s-5); row-gap: var(--s-4); padding-top: var(--s-5); border-top: 1px solid var(--rule);">
+    <div class="col-12" style="max-width: 760px;">
+      <p class="t-micro" style="margin: 0px; color: var(--accent); letter-spacing: 0.1em;">Approach C · public health</p>
+      <h3 class="t-h3" style="margin: var(--s-2) 0 0;">Emotionally safe, and thin on evidence</h3>
+      <p class="t-small" style="margin: var(--s-3) 0 0; color: var(--ink-2);">
+        Traffic light bands, icon arrays reading "3 in 10", and every message framed as an action
+        rather than a threat.
+      </p>
+      <p class="t-body" style="margin: var(--s-3) 0 0; color: var(--ink-2); border-left: 2px solid var(--accent); padding-left: var(--s-3);">"Avoiding percentages reduced anxiety." <span class="t-micro ink3">P8</span></p>
+      <p class="t-body" style="margin: var(--s-3) 0 0; color: var(--ink-2); border-left: 2px solid var(--rule); padding-left: var(--s-3);">"No real data, no numbers." <span class="t-micro ink3">P11</span></p>
+      <p class="t-small" style="margin: var(--s-3) 0 0; color: var(--ink-3);">Kept: colour bands and icon arrays. Fixed: nothing for the data seekers.</p>
+    </div>
+    <div class="col-12">
+      <div class="plate plate--wide" style="padding: clamp(14px, 2.4vw, 32px);">
+        <div class="trio" style="gap: clamp(12px, 2vw, 28px); align-items: center;">
+          <img class="shot" src="assets/dementia-figma/25d20b35771ca9d4bd35f28153bc8fdff115e5d4.png" alt="Public health approach, traffic light risk band screen">
+          <img class="shot" src="assets/dementia-figma/f9a07488bea01cc083e71f9602b8909226425454.png" alt="Public health approach, icon array factors screen">
+          <img class="shot" src="assets/dementia-figma/39b009700b2ace19931cf3a2929963088b0f6b81.png" alt="Public health approach, positive action framing plan screen">
+        </div>
+      </div>
+      <span class="fig">approach C, three screens</span>
+    </div>
+  </div>
+
+  <p class="t-h3 reveal" style="margin: var(--s-6) 0 0; max-width: none; color: var(--ink); text-align: center;">
+    Each approach fixes exactly what another one breaks. The design was never a choice between them, it was a stacking order.
+  </p></section><div><hr class="bleed-rule"></div></div></div></div><div class="sc-host"><div class="" data-gx="de" style="display: contents;"><div class="" style="display: contents;"><div><hr class="bleed-rule"></div><section class="wrap band" id="log" aria-labelledby="log-h" data-screen-label="Solution" style="padding-top: var(--s-6);">
+  <p class="cs-label">solution</p>
+  <div class="cs-st"><h2 id="log-h">Four decisions, <em>and what each one cost</em></h2><p>Each decision below is one thing the interviews forced, and the trade-off I accepted to get it. None of them was free.</p></div>
+
+  <div class="reveal-stagger" style="margin-top: var(--s-5);">
+    <div class="grid" style="row-gap: var(--s-3); padding: var(--s-5) 0; border-top: 1px solid var(--rule);">
+      <div class="col-6" style="align-self: center;">
+        <p class="t-micro" style="margin: 0px; color: var(--accent); letter-spacing: 0.1em;">Decision 1 · score · frame the number in time</p>
+        <h3 class="t-h3" style="margin: var(--s-2) 0 0;">"28% in the next 10 years", never a lifetime figure</h3>
+        <ul style="list-style: none; margin: var(--s-3) 0 0; padding: 0px; display: grid; gap: 8px;">
+          <li class="t-small" style="color: var(--ink-2); padding-left: 16px; position: relative;"><span aria-hidden="true" style="position: absolute; left: 0px; color: var(--accent);">·</span> Matches the 5 to 10 year window people already plan in.</li>
+          <li class="t-small" style="color: var(--ink-2); padding-left: 16px; position: relative;"><span aria-hidden="true" style="position: absolute; left: 0px; color: var(--accent);">·</span> A colour band carries the same reading for anyone who skips the number.</li>
+          <li class="t-small" style="color: var(--ink-2); padding-left: 16px; position: relative;"><span aria-hidden="true" style="position: absolute; left: 0px; color: var(--accent);">·</span> An <strong style="color: var(--ink); font-weight: 500;">estimated by AI</strong> badge names the author of the number.</li>
+        </ul>
+        <p class="t-small" style="margin: var(--s-3) 0 0; color: var(--ink-3);">Worth watching: 10 years is a scarier-sounding horizon than a lifetime. It only works because the next screen gives it somewhere to go.</p>
+        <p class="t-micro" style="margin: var(--s-4) 0 0; color: var(--ink-3); letter-spacing: 0.1em;">what forced it</p>
+        <p class="t-body" style="margin: var(--s-2) 0 0; color: var(--ink-2); border-left: 2px solid var(--accent); padding-left: var(--s-3);">"Giving me 28% makes moderate sound concrete." <span class="t-micro ink3">P8</span></p>
+        <p class="t-small" style="margin: var(--s-3) 0 0; color: var(--ink-3);">A band alone was too vague for half the room. A number alone was too cold for the other half.</p>
+      </div>
+      <div class="col-6" style="align-self: center;">
+        <a class="plate zoom" data-magnify="" href="assets/dementia-figma/4ae646223463cfbfef91811b2972178decff3e99.png" target="_blank" rel="noopener" aria-label="Open screen 1, the score full size">
+          <img class="shot shot--zoom" src="assets/dementia-figma/4ae646223463cfbfef91811b2972178decff3e99.png" alt="Final risk score screen: 28% in the next 10 years, moderate band, estimated by AI badge">
+          <span class="zoomhint t-micro">hover to enlarge</span>
+        </a>
+        <span class="fig">screen 1, the score</span>
+      </div>
+    </div>
+
+    <div class="grid" style="row-gap: var(--s-3); padding: var(--s-5) 0; border-top: 1px solid var(--rule);">
+      <div class="col-6" style="align-self: center;">
+        <p class="t-micro" style="margin: 0px; color: var(--accent); letter-spacing: 0.1em;">Decision 2 · factors · modifiable first</p>
+        <h3 class="t-h3" style="margin: var(--s-2) 0 0;">What you can change comes before what you cannot</h3>
+        <ul style="list-style: none; margin: var(--s-3) 0 0; padding: 0px; display: grid; gap: 8px;">
+          <li class="t-small" style="color: var(--ink-2); padding-left: 16px; position: relative;"><span aria-hidden="true" style="position: absolute; left: 0px; color: var(--accent);">·</span> Age and genetics are still there, behind a show or hide toggle.</li>
+          <li class="t-small" style="color: var(--ink-2); padding-left: 16px; position: relative;"><span aria-hidden="true" style="position: absolute; left: 0px; color: var(--accent);">·</span> Ordering shifts the first reaction from helplessness to agency.</li>
+          <li class="t-small" style="color: var(--ink-2); padding-left: 16px; position: relative;"><span aria-hidden="true" style="position: absolute; left: 0px; color: var(--accent);">·</span> Icons and percentages together, so both numeracy groups get a reading.</li>
+        </ul>
+        
+        <p class="t-micro" style="margin: var(--s-4) 0 0; color: var(--ink-3); letter-spacing: 0.1em;">what forced it</p>
+        <p class="t-body" style="margin: var(--s-2) 0 0; color: var(--ink-2); border-left: 2px solid var(--accent); padding-left: var(--s-3);">"Ordering by what a person can change is the cheapest way to move the first reaction from helplessness to agency." <b>P10</b></p>
+        <p class="t-small" style="margin: var(--s-3) 0 0; color: var(--ink-3);">The toggle keeps it honest: nothing is hidden, it is just second.</p>
+      </div>
+      <div class="col-6" style="align-self: center;">
+        <a class="plate zoom" data-magnify="" href="assets/dementia-figma/f7b2922b2aa1537c140f3e093e4a6ec925802ca6.png" target="_blank" rel="noopener" aria-label="Open screen 2, the factors full size">
+          <img class="shot shot--zoom" src="assets/dementia-figma/f7b2922b2aa1537c140f3e093e4a6ec925802ca6.png" alt="Final contributing factors screen with modifiable factors ranked first">
+          <span class="zoomhint t-micro">hover to enlarge</span>
+        </a>
+        <span class="fig">screen 2, the factors</span>
+      </div>
+    </div>
+
+    <div class="grid" style="row-gap: var(--s-3); padding: var(--s-5) 0; border-top: 1px solid var(--rule);">
+      <div class="col-6" style="align-self: center;">
+        <p class="t-micro" style="margin: 0px; color: var(--accent); letter-spacing: 0.1em;">Decision 3 · plan · end on a movement</p>
+        <h3 class="t-h3" style="margin: var(--s-2) 0 0;">Shows how the risk score drops by action</h3>
+        <ul style="list-style: none; margin: var(--s-3) 0 0; padding: 0px; display: grid; gap: 8px;">
+          <li class="t-small" style="color: var(--ink-2); padding-left: 16px; position: relative;"><span aria-hidden="true" style="position: absolute; left: 0px; color: var(--accent);">·</span> Steps are concrete: <strong style="color: var(--ink); font-weight: 500;">+30 min walk → −10% risk</strong>.</li>
+          <li class="t-small" style="color: var(--ink-2); padding-left: 16px; position: relative;"><span aria-hidden="true" style="position: absolute; left: 0px; color: var(--accent);">·</span> The what-if preview from approach B survives here, in one place.</li>
+          <li class="t-small" style="color: var(--ink-2); padding-left: 16px; position: relative;"><span aria-hidden="true" style="position: absolute; left: 0px; color: var(--accent);">·</span> This is the screen that answers the 46% who need an action to engage.</li>
+        </ul>
+        <p class="t-small" style="margin: var(--s-3) 0 0; color: var(--ink-3);">Worth watching: a projected reduction is a promise the model cannot strictly keep, so the wording has to stay conditional.</p>
+        <p class="t-micro" style="margin: var(--s-4) 0 0; color: var(--ink-3); letter-spacing: 0.1em;">what forced it</p>
+        <p class="t-body" style="margin: var(--s-2) 0 0; color: var(--ink-2); border-left: 2px solid var(--accent); padding-left: var(--s-3);">"46% would not engage with a prediction that had no next step. This is the screen that answers them."<b> P4</b></p>
+        <p class="t-small" style="margin: var(--s-3) 0 0; color: var(--ink-3);">It is also the only screen where the number is allowed to move.</p>
+      </div>
+      <div class="col-6" style="align-self: center;">
+        <a class="plate zoom" data-magnify="" href="assets/dementia-figma/eb5374bcd9299ebbc9b312bf096254628294c6ca.png" target="_blank" rel="noopener" aria-label="Open screen 3, the plan full size">
+          <img class="shot shot--zoom" src="assets/dementia-figma/eb5374bcd9299ebbc9b312bf096254628294c6ca.png" alt="Final personalised plan screen showing 28% dropping to 18% with concrete steps">
+          <span class="zoomhint t-micro">hover to enlarge</span>
+        </a>
+        <span class="fig">screen 3, the plan</span>
+      </div>
+    </div>
+
+    <div class="grid" style="row-gap: var(--s-3); padding: var(--s-5) 0; border-top: 1px solid var(--rule);">
+      <div class="col-7" style="align-self: center;">
+        <p class="t-micro" style="margin: 0px; color: var(--accent); letter-spacing: 0.1em;">Decision 4 · all three · layer instead of choose</p>
+        <h3 class="t-h3" style="margin: var(--s-2) 0 0;">Progressive disclosure resolves the five splits without asking anyone a question</h3>
+        <p class="t-small" style="margin: var(--s-3) 0 0; color: var(--ink-2);">
+          Monitors and blunters want opposite amounts of the same information, and nobody can accurately declare which they are. Layering lets the blunter stop at the band and the monitor keep tapping.
+        </p>
+        
+      </div>
+      <div class="col-5" style="align-self: center;">
+        <div style="border: 1px solid var(--rule); border-radius: var(--radius-card); padding: var(--s-4); background: var(--paper);">
+          <p class="t-micro ink3" style="margin: 0 0 var(--s-3); letter-spacing: 0.1em;">The stacking order</p>
+          <p class="t-body" style="margin: 0px;"><strong style="font-weight: 500;">Layer 1</strong> band and number <br><span class="t-micro ink3">public health, instant read</span></p>
+          <hr class="handrule" style="margin: var(--s-3) 0;">
+          <p class="t-body" style="margin: 0px;"><strong style="font-weight: 500;">Layer 2</strong> ranked factors <br><span class="t-micro ink3">information science, structure</span></p>
+          <hr class="handrule" style="margin: var(--s-3) 0;">
+          <p class="t-body" style="margin: 0px;"><strong style="font-weight: 500;">Layer 3</strong> sliders and evidence <br><span class="t-micro ink3">data science, agency and trust</span></p>
+        </div>
+      </div>
+    </div>
+
+    
+  </div></section><div><hr class="bleed-rule"></div><section class="wrap band" id="next" aria-labelledby="next-h" data-screen-label="Takeaway" style="padding-top: var(--s-6);">
+  <div class="grid">
+    <div class="col-7 reveal">
+      <p class="cs-label">what I took from it</p>
+  <div class="cs-st"><h2 id="next-h" style="text-align: left;">Explainability was the wrong goal. <em>Actionability was the real one.</em></h2></div>
+      <p class="t-body" style="margin: var(--s-3) 0 0; color: var(--ink-2);">
+        The XAI literature assumes that understanding why the model said 28% is the job. Twelve interviews say otherwise: understanding without a next step produced anxiety, not insight. What people needed from an explanation was permission to act on it.
+      </p>
+      <p class="t-body" style="margin: var(--s-3) 0 0; color: var(--ink-2);">
+        Open and honest: 12 interviews is thin for a guideline set, the sample skewed to 25 to 54 year olds, and nobody in it had received a real score. The next round needs people who have actually been screened, where the number is theirs.
+      </p>
+      <div style="display: flex; gap: var(--s-3); flex-wrap: wrap; margin-top: var(--s-4);">
+        <a class="btn" href="https://drive.google.com/file/d/1Y7yUvMxTIPvbECdBKlHMqr0kN_I1FiRL/view" target="_blank" rel="noopener">Read the full thesis <span aria-hidden="true">↗</span></a>
+        
+        
+      </div>
+    </div>
+    <div class="col-5 reveal" style="display: flex; flex-direction: column; align-items: flex-end; gap: 8px; justify-content: flex-end;">
+      <span class="chip">explainable AI</span>
+      <span class="chip">risk communication</span>
+      <span class="chip">health AI</span>
+      <span class="chip">mixed methods research</span>
+      <span class="chip">progressive disclosure</span>
+    </div>
+  </div></section><div class="cs-col">
+    <section class="cs-sec" id="learn-more" aria-labelledby="lm-h">
+      <p class="cs-label" id="lm-h">Learn more</p>
+      <ul class="cs-links">
+        <li><a href="https://drive.google.com/file/d/1Y7yUvMxTIPvbECdBKlHMqr0kN_I1FiRL/view" target="_blank" rel="noopener">Read the full thesis ↗</a></li>
+      </ul>
+    </section>
+    <section class="cs-next" id="see-next" aria-labelledby="sn-h">
+      <p class="cs-label" id="sn-h">See next</p>
+      <div class="cs-fan">
+        <a class="lp-card" tabindex="-1" aria-hidden="true" data-gx="cs" href="CogniSpeakResults.html">
+          <div class="lp-media lp-media--devices" style="aspect-ratio: 16 / 10;">
+            <div class="dv-stage" aria-hidden="true" style="left: 4px; top: -28px; position: absolute;">
+              <div class="dv-scr dv-scr--tab"><img src="assets/csc/kiosk-summary.png" alt=""></div>
+              <div class="dv-scr dv-scr--phone"><div class="dv-scroll"><img src="assets/csc/report-above.png" alt=""></div></div>
+              <img class="dv-photo" src="assets/csc/devices-photo.webp" alt="">
+            </div>
+            <span class="sr-only">An older adult holds an iPad showing the event result screen with its QR code, and a phone showing the full report page, scrolling.</span>
+            
+            <span class="lp-tags" aria-hidden="true"><span>Results design</span><span>Age-band norms</span><span>Data analysis</span></span>
+          </div>
+          <h3 class="lp-cap">CogniSpeak Results: a cognitive score that is dynamic to age and intuitive for elderly</h3>
+        </a>
+        <a class="lp-card" data-gx="hs" href="HandSync.html">
+          <div class="lp-media lp-media--photo lp-media--video" style="aspect-ratio: 4 / 3;">
+            <video src="assets/uploads/c469b2a129f8111fd2a059d1b68c8d6d.mp4" poster="assets/uploads/135c642ea2d2a7e18a087df75179a676.jpg" data-autoplay="" autoplay="" playsinline="" preload="auto" aria-label="HandSync demo: from pressing Start game straight into the ten trials, tracking both hands through a webcam"></video>
+            <span class="lp-tags" aria-hidden="true"><span>Computer vision</span><span>Prototyping</span><span>Testing</span></span>
+          </div>
+          <h3 class="lp-cap">HandSync: motor timing as a cognitive signal using the hand pose detection database</h3>
+        </a>
+      </div>
+    </section>
+  </div></div></div></div></main><footer class="lp-foot">
+  <div class="lp-wrap">
+    <div class="lp-foot-grid">
+      <div>
+        <h2><span class="hi-name">Design</span> is better <br>when it <span class="hi-name">listens</span></h2>
+        <p>Researched in clinics and community centres, prototyped with AI in the loop, and tested with the people it is for.</p>
+        <p class="clock" data-clock="">© Wendy Wong | Hong Kong</p>
+      </div>
+      <div class="lp-foot-cta">
+        <p class="k">Say hi</p>
+        <a class="big" href="mailto:wenwong1124@gmail.com">Let’s talk digital health →</a>
+      </div>
+    </div>
+    <ul class="lp-foot-links">
+      <li class="k">Elsewhere</li>
+      <li><a href="https://www.linkedin.com/in/wendy-wong-512918174/" rel="me noopener" target="_blank">LinkedIn ↗</a></li>
+      <li><a href="https://github.com/wenwong1124-commits" rel="me noopener" target="_blank">GitHub ↗</a></li>
+      <li><a href="https://drive.google.com/file/d/1AveoptPHp1-q52pO3ydA9Q-p1F_3DOo4/view?usp=sharing" target="_blank" rel="noopener">Resume ↗</a></li>
+      <li><a href="mailto:wenwong1124@gmail.com">Email ↗</a></li>
+    </ul>
+    <a class="mt-peek" href="mailto:wenwong1124@gmail.com?subject=Let%E2%80%99s%20matcha" aria-label="Let’s matcha: email me">
+      <span class="mt-note" aria-hidden="true">Let’s matcha!<svg class="mt-arrow" viewBox="0 0 70 64" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6 C 30 2, 52 14, 54 50"></path><path d="M44 42 L54 54 L62 41"></path></svg></span>
+      <img src="assets/matcha-heart.webp" alt="" draggable="false">
+    </a>
+  </div></footer></div></div></div>
+<script src="image-slot.js"></script>
+<script src="assets/boot-charts.js"></script>
+<script src="assets/boot-lightbox.js"></script>
+<script src="assets/boot-video.js"></script>
+<script src="assets/boot-about.js"></script>
+<script src="assets/boot-onskin.js"></script>
+<script src="assets/cursor.js"></script>
+<script>
+(function(){
+  var raf=0;
+  function set(){
+    raf=0;
+    var d=document.documentElement;
+    var max=(d.scrollHeight-window.innerHeight)||1;
+    var p=Math.min(1,Math.max(0,window.scrollY/max));
+    d.style.setProperty('--scrollprog',p.toFixed(4));
+  }
+  function onScroll(){ if(!raf) raf=requestAnimationFrame(set); }
+  addEventListener('scroll',onScroll,{passive:true});
+  addEventListener('resize',onScroll);
+  set();
+})();
+</script>
+<script src="assets/site-v2.js"></script>
+<script src="assets/hero-orbit.js"></script>
+</body>
+</html>

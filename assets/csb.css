@@ -1,0 +1,61 @@
+/* CogniSpeak banner (csb): the base rules from the case page, plus a card-sized
+   variant for the landing grid that scales with the card (container units). */
+  .csb{ --g:#59AE5D; --g-ink:#2E7A32; --g-pale:#C7E4C9; --g-panel:#F2F8F2; --b:#4672B7; --c:clamp(40px, 4.4vw, 54px);
+    position:relative; display:grid; grid-template-columns:minmax(0,1fr) auto; gap:clamp(20px,3vw,40px); align-items:center;
+    aspect-ratio:auto; padding:clamp(24px,3.4vw,44px); background:var(--g-panel); border-radius:var(--lp-card-r); overflow:hidden }
+  .csb-copy img.logo{ display:block; mix-blend-mode:multiply; height:clamp(20px,2.1vw,26px); width:auto }
+  .csb-copy h2{ margin:clamp(16px,2vw,24px) 0 0; font-family:var(--serif); font-weight:500; font-size:clamp(30px,3.2vw,44px); line-height:1.02; letter-spacing:-.012em; color:var(--ink) }
+  .csb-copy h2 em{ font-style:italic; color:var(--g-ink) }
+  .csb-copy p{ margin:12px 0 0; font-size:16px; line-height:1.55; color:var(--ink); max-width:34ch }
+  .csb-time{ display:inline-flex; align-items:center; gap:7px; margin-top:18px; padding:7px 14px; border-radius:999px; background:var(--g-pale); color:var(--g-ink); font-size:14.5px; font-weight:500 }
+  .csb-cmds{ display:flex; flex-wrap:wrap; gap:8px; margin:14px 0 0; padding:0; list-style:none }
+  .csb-cmds li{ display:inline-flex; align-items:center; gap:5px; padding:6px 10px; white-space:nowrap; border:1.5px solid var(--g); border-radius:10px; background:#fff; color:var(--g-ink); font-size:13.5px; font-weight:500 }
+  .csb-scene{ display:flex; gap:clamp(10px,1.4vw,16px); align-items:stretch }
+  .csb-grid{ position:relative; display:grid; grid-template-columns:repeat(6,var(--c)); grid-template-rows:repeat(4,var(--c));
+    background:#F5F5F5; border:2px solid #3A3B3E; border-radius:6px; overflow:hidden;
+    background-image:linear-gradient(#E6E8EB 1px,transparent 1px),linear-gradient(90deg,#E6E8EB 1px,transparent 1px); background-size:var(--c) var(--c) }
+  .csb-grid > img{ width:calc(var(--c) - 4px); height:auto; margin:2px; border-radius:4px; position:relative; z-index:2 }
+  .csb-grid > .cart{ width:calc(var(--c) * .96); margin:0 0 0 2px; align-self:end; z-index:3; border-radius:0 }
+  .csb-path{ position:absolute; inset:0; width:100%; height:100%; z-index:1; pointer-events:none }
+  .csb-path path{ fill:none; stroke:var(--g); stroke-width:2.5; stroke-dasharray:6 6; stroke-linecap:round; animation:csb-walk 1.6s linear infinite }
+  @keyframes csb-walk{ to{ stroke-dashoffset:-24 } }
+  .csb-panel{ width:clamp(118px,12vw,150px); display:flex; flex-direction:column; gap:8px }
+  .csb-ask{ padding:8px 10px; border-radius:999px; background:#fff; text-align:center; font-size:13px; font-weight:600; color:#333; box-shadow:0 0 0 1px #E2EDE2 }
+  .csb-bar{ display:flex; align-items:center; gap:8px; padding:8px 12px; border-radius:8px; background:var(--b); color:#fff; font-size:13px; font-weight:600 }
+  .csb-mic{ flex:1; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:8px; padding:12px 8px; border-radius:12px; background:#fff; box-shadow:0 0 0 1px #E2EDE2 }
+  .csb-mic b{ font-size:13px; font-weight:600; color:var(--g-ink) }
+  .csb-ring{ position:relative; display:grid; place-items:center; width:clamp(64px,7vw,92px); aspect-ratio:1; border-radius:50%; border:clamp(6px,.7vw,9px) solid var(--g-pale); background:#fff }
+  .csb-ring::after{ content:""; position:absolute; inset:-9px; border-radius:50%; border:2px solid var(--g); opacity:0; animation:csb-listen 1.8s var(--ease) infinite }
+  @keyframes csb-listen{ 0%{ opacity:.7; transform:scale(.86) } 100%{ opacity:0; transform:scale(1.18) } }
+  .csb-ring svg{ width:38%; height:auto }
+  @media (max-width:900px){
+    .csb{ grid-template-columns:1fr } .csb-scene{ justify-content:flex-start }
+    .csb{ --c:clamp(34px, 9vw, 52px) }
+  }
+  @media (max-width:520px){ .csb-panel{ display:none } }
+  @media (prefers-reduced-motion:reduce){ .csb-path path, .csb-ring::after{ animation:none } }
+
+
+/* card variant: only the product scene (grid + side panel), exactly as on the banner,
+   scaled to the card with container units (1px on the banner = 0.1714cqw here) */
+.lp-media--csb{ container-type:inline-size; display:grid; place-items:center;
+  --g:#59AE5D; --g-ink:#2E7A32; --g-pale:#C7E4C9; --g-panel:#F2F8F2; --b:#4672B7 }
+.lp-media--csb .csb-scene{ --u:.1714cqw; --c:calc(54 * var(--u)); gap:calc(16 * var(--u)) }
+.lp-media--csb .csb-grid{ border-width:calc(2 * var(--u)); border-radius:calc(6 * var(--u)) }
+.lp-media--csb .csb-grid > img{ width:calc(var(--c) - 4 * var(--u)); margin:calc(2 * var(--u)); border-radius:calc(4 * var(--u)) }
+.lp-media--csb .csb-grid > .cart{ width:calc(var(--c) * .96); margin:0 0 0 calc(2 * var(--u)) }
+.lp-media--csb .csb-path path{ stroke-width:2; stroke-dasharray:4 4 }
+.lp-media--csb .csb-panel{ width:calc(150 * var(--u)); gap:calc(8 * var(--u)) }
+.lp-media--csb .csb-ask{ padding:calc(8 * var(--u)) calc(10 * var(--u)); font-size:calc(13 * var(--u)) }
+.lp-media--csb .csb-bar{ gap:calc(8 * var(--u)); padding:calc(8 * var(--u)) calc(12 * var(--u)); border-radius:calc(8 * var(--u)); font-size:calc(13 * var(--u)) }
+.lp-media--csb .csb-bar svg{ width:calc(15 * var(--u)); height:calc(15 * var(--u)) }
+.lp-media--csb .csb-mic{ gap:calc(8 * var(--u)); padding:calc(12 * var(--u)) calc(8 * var(--u)); border-radius:calc(12 * var(--u)) }
+.lp-media--csb .csb-mic b{ font-size:calc(13 * var(--u)) }
+.lp-media--csb .csb-ring{ width:calc(92 * var(--u)); border-width:calc(9 * var(--u)) }
+/* the card scales as one picture, so it keeps every part (grid, cart, prompt, cart bar, mic) at every screen width */
+.lp-media--csb .csb-scene{ justify-content:center }
+.lp-media--csb .csb-panel{ display:flex !important }
+@media (prefers-reduced-motion:no-preference){
+  .lp-card:hover .lp-media--csb .csb-scene{ transform:translateY(-3px) }
+  .lp-media--csb .csb-scene{ transition:transform .8s cubic-bezier(.2,.7,.2,1) }
+}

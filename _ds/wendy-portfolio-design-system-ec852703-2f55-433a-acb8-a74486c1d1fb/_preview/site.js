@@ -205,7 +205,8 @@
       // Size from width, then reserve exactly the band the pile needs. Doing
       // it this way round means the banner never carries dead space: the
       // white gap under the buttons used to be whatever was left over.
-      size = Math.max(97, Math.min(152, W * 0.133));
+      // about 1.6x the headline stickers' size, so the pile reads as a set
+      size = Math.max(70, Math.min(115, W * 0.099));
       // How many actually fit in a row, measured the way the physics measures
       // it: the walls clamp centres to a span of W - size, and two bodies
       // touch at their collision diameter, not their box width. Sizing the

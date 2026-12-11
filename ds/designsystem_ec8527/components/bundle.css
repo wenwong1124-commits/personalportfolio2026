@@ -1,0 +1,1584 @@
+/* Wendy Wong — the stylesheet. Generated from design-system.html.
+   Tokens live in tokens/tokens.css; this is everything built on them. */
+
+/* ==========================================================================
+   WENDY WONG — DESIGN SYSTEM v1.0
+   metaphor: clinical field notebook. typographic only.
+   light mode only. monochrome UI. no shadows. no glass. no sketch marks.
+
+   CHROMA BUDGET: the interface has none. Every colour on the page arrives
+   in a photographic cutout. Nothing else is permitted to carry hue.
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   1. TOKENS
+   -------------------------------------------------------------------------- */
+
+/* --------------------------------------------------------------------------
+   2. RESET + BASE
+   -------------------------------------------------------------------------- */
+*,*::before,*::after{ box-sizing:border-box }
+html{ -webkit-font-smoothing:antialiased; scroll-behavior:smooth }
+@media (prefers-reduced-motion:reduce){ html{ scroll-behavior:auto } }
+body{
+  margin:0; color:var(--ink);
+  background-color:var(--paper);
+  background-image:
+    linear-gradient(var(--grid-line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
+  background-size:var(--grid-size) var(--grid-size);
+  font-family:var(--sans); font-weight:400;
+  font-size:1.0625rem; line-height:1.65; letter-spacing:-.005em;
+  font-variant-numeric:tabular-nums;
+}
+img{ display:block; max-width:100% }
+a{ color:inherit; text-decoration:none }
+h1,h2,h3,h4,p,ul,ol,figure,blockquote{ margin:0 }
+/* every heading is set in the serif unless a label step (.t-micro, .t-tag …)
+   says otherwise; those steps name --sans themselves, so they still win */
+h1,h2,h3,h4,h5,h6{ font-family:var(--serif); font-weight:500 }
+ul{ list-style:none; padding:0 }
+button{ font:inherit; color:inherit }
+::selection{ background:var(--select) }
+:focus-visible{ outline:2px solid var(--ink); outline-offset:3px; border-radius:var(--radius) }
+
+/* --------------------------------------------------------------------------
+   3. LAYOUT — 12 columns, fixed max container, three responsive margins
+   -------------------------------------------------------------------------- */
+.wrap{ max-width:var(--container); margin:0 auto; padding:0 var(--margin) }
+/* headings the outline needs but the layout does not. The home page runs
+   hero → cards with no visible section title, which is a deliberate speed
+   decision; it must not cost a screen reader the document structure. */
+.sr-only{
+  position:absolute; width:1px; height:1px; padding:0; margin:-1px;
+  overflow:hidden; clip:rect(0 0 0 0); clip-path:inset(50%); white-space:nowrap;
+}
+@media (max-width:1024px){ :root{ --margin:48px } }
+@media (max-width:640px){  :root{ --margin:24px; --gutter:16px } }
+
+.grid{ display:grid; grid-template-columns:repeat(12,1fr); gap:var(--gutter) }
+.col-2{grid-column:span 2}.col-3{grid-column:span 3}.col-4{grid-column:span 4}
+.col-5{grid-column:span 5}.col-6{grid-column:span 6}.col-7{grid-column:span 7}
+.col-8{grid-column:span 8}.col-12{grid-column:span 12}
+@media (max-width:860px){
+  .col-2,.col-3,.col-4{grid-column:span 6}
+  .col-5,.col-6,.col-7,.col-8{grid-column:span 12}
+}
+@media (max-width:560px){ .col-2,.col-3,.col-4{grid-column:span 12} }
+
+section.band{ padding:var(--s-8) 0 }
+@media (max-width:640px){ section.band{ padding:var(--s-7) 0 } }
+.hr{ border:0; border-top:1px solid var(--rule); margin:0 }
+
+/* --------------------------------------------------------------------------
+   4. TYPE SCALE — ratio ≈1.26 through the text band,
+      with a deliberate two-step jump to display for scale contrast.
+   -------------------------------------------------------------------------- */
+/* Athletics-style headings: an editorial Garamond (Cormorant Garamond) over
+   a quiet grotesk. Display steps run REGULAR (400) and tight; headings sit
+   at medium (500), because Cormorant's hairlines thin out at small sizes.
+   Cormorant's x-height is small, so each serif step is set a touch larger
+   than the old sans step it replaces. */
+.t-display{
+  font-family:var(--serif); font-weight:400;
+  font-size:clamp(2.75rem,6.4vw,5rem);
+  line-height:1; letter-spacing:-.015em; text-wrap:balance;
+}
+/* hero variant — sized to fill the banner. slim by design: at 112px the
+   scale supplies the presence, so stroke weight does not have to. */
+.t-hero{
+  font-family:var(--serif); font-weight:400;
+  font-size:clamp(3rem,8.2vw,7.5rem);
+  line-height:1; letter-spacing:-.018em; text-wrap:balance;
+}
+.t-h1{ font-family:var(--serif); font-size:clamp(2.25rem,4vw,3rem); font-weight:500; line-height:1.05; letter-spacing:-.012em }
+.t-h2{ font-family:var(--serif); font-size:clamp(1.75rem,2.7vw,2.25rem);  font-weight:500; line-height:1.1; letter-spacing:-.008em }
+.t-h3{ font-family:var(--serif); font-size:1.75rem;    font-weight:500; line-height:1.18; letter-spacing:-.005em }
+.t-sub{ font-family:var(--sans); font-size:1.25rem;  font-weight:300; font-style:italic; line-height:1.4; letter-spacing:-.01em; color:var(--ink-2) }
+.t-body{ font-family:var(--sans); font-size:1.0625rem; line-height:1.65; max-width:var(--prose) }
+.t-small{ font-family:var(--sans); font-size:.9375rem; line-height:1.55; max-width:var(--prose); color:var(--ink-2) }
+
+.t-metric{
+  font-family:var(--serif); font-weight:500;
+  font-size:3rem; line-height:1; letter-spacing:-.01em;
+  font-variant-numeric:tabular-nums;
+}
+.t-micro{
+  font-family:var(--sans); font-weight:500; font-size:.6875rem;
+  line-height:1.45; letter-spacing:.1em; text-transform:uppercase;
+}
+.t-caption{
+  font-family:var(--sans); font-weight:400; font-size:.8125rem;
+  line-height:1.5; letter-spacing:.005em; color:var(--ink-2);
+}
+.t-tag{
+  font-family:var(--sans); font-weight:500; font-size:.6875rem;
+  line-height:1; letter-spacing:.08em; text-transform:uppercase;
+}
+/* token / code spans — the sans, chipped, since there is no monospace */
+.mono{
+  font-family:var(--sans); font-size:.875em; letter-spacing:-.01em;
+  font-variant-numeric:tabular-nums;
+  background:var(--paper-sunk); border-radius:var(--radius);
+  padding:.08em .3em;
+}
+.ink2{color:var(--ink-2)} .ink3{color:var(--ink-3)}
+
+/* --------------------------------------------------------------------------
+   5. SECTION HEADER PATTERN — lowercase mono kicker, then plain headline
+   -------------------------------------------------------------------------- */
+.sec-head{ margin-bottom:var(--s-6) }
+.sec-head .kicker{
+  font-family:var(--sans); font-size:.8125rem; letter-spacing:.04em;
+  text-transform:lowercase; color:var(--ink-3);
+  display:block; margin-bottom:var(--s-3); font-weight:500;
+}
+.sec-head .kicker::before{ content:"— "; color:var(--rule-strong) }
+.sec-head p{ margin-top:var(--s-3) }
+
+/* --------------------------------------------------------------------------
+   6. COMPONENT 01 — NAV BAR, numbered mono routes, sliding underscore
+   -------------------------------------------------------------------------- */
+.topbar{
+  position:sticky; top:0; z-index:60;
+  background:var(--paper);            /* solid. no blur, no glass. */
+  border-bottom:1px solid transparent;
+  transition:border-color var(--dur-reveal) var(--ease);
+}
+.topbar[data-stuck="1"]{ border-bottom-color:var(--rule) }
+.topbar-inner{
+  max-width:var(--container); margin:0 auto;
+  padding:var(--s-3) var(--margin);
+  display:flex; align-items:flex-start; justify-content:space-between; gap:var(--s-5);
+}
+.nav{ position:relative }
+.nav ul{ display:flex; gap:var(--s-4); flex-wrap:wrap }
+.nav a{
+  font-family:var(--sans); font-size:.8125rem; letter-spacing:.01em;
+  display:inline-flex; gap:6px; align-items:baseline;
+  padding-bottom:6px; color:var(--ink-2);
+  transition:color var(--dur-confirm) var(--ease);
+}
+.nav a .n{ color:var(--ink-3); transition:color var(--dur-confirm) var(--ease) }
+.nav a:hover, .nav a[aria-current="page"]{ color:var(--ink) }
+.nav a:hover .n, .nav a[aria-current="page"] .n{ color:var(--ink) }
+/* a section of the site that has not been built yet. It stays in the list
+   because the list is the site's shape, but it does not pretend to be a
+   link — no href, no pointer, no hover. Nothing is worse on a portfolio
+   than a nav item that goes nowhere.
+
+   It sits one ink weight below a live item and no further. Greying it to
+   the hairline read as "disabled" and measured 1.47:1, which this page of
+   all pages cannot ship; --ink-3 is 5.28:1 and still visibly quieter. The
+   state that colour can no longer carry is carried by behaviour instead —
+   no hover, no pointer — and spelled out for screen readers. */
+.nav span[aria-disabled="true"]{
+  font-family:var(--sans); font-size:.8125rem; letter-spacing:.01em;
+  display:inline-flex; gap:6px; align-items:baseline;
+  padding-bottom:6px; color:var(--ink-3); cursor:default;
+}
+.nav span[aria-disabled="true"] .n{ color:var(--ink-3) }
+@media (max-width:680px){ .nav span[aria-disabled="true"]{ font-size:.6875rem } }
+/* Anchored to the top and moved on both axes. Anchoring it to the bottom
+   and translating only in X looked identical until the list wrapped on a
+   phone, where every item on the first row drew its underscore beneath the
+   second. */
+.nav-underscore{
+  position:absolute; top:0; left:0; height:1px; background:var(--ink);
+  width:0; transform:translate(0,0);
+  transition:transform var(--dur-reveal) var(--ease), width var(--dur-reveal) var(--ease);
+  pointer-events:none;
+}
+@media (max-width:1080px){ .topbar .plate{ display:none } }
+/* the mark stays at every width — it is the one thing that must not drop */
+@media (max-width:680px){ .nav ul{ gap:var(--s-3) } .nav a{ font-size:.6875rem } }
+
+/* --------------------------------------------------------------------------
+   7. COMPONENT 02 — NOTEBOOK PLATE (3-line mono micro-block)
+   -------------------------------------------------------------------------- */
+.plate{
+  font-family:var(--hand); font-size:1.0625rem; line-height:1.5;
+  letter-spacing:.01em; text-transform:lowercase;
+  color:var(--ink-3); white-space:nowrap;
+}
+.plate b{ font-weight:400; color:var(--ink-2) }
+
+/* The mark in the bar. One name, in the hand, at full ink — the same mark
+   the footer signs off with, because a wordmark that changes between the
+   top and the bottom of a page is two wordmarks. It replaced a three-line
+   notebook plate, which was atmosphere where a portfolio needs a name. */
+.brand{
+  font-family:var(--hand); font-size:1.75rem; line-height:1;
+  letter-spacing:.01em; color:var(--ink); white-space:nowrap;
+  transition:opacity var(--dur-confirm) var(--ease);
+}
+.brand:hover{ opacity:.72 }
+@media (max-width:680px){ .brand{ font-size:1.375rem } }
+
+/* --------------------------------------------------------------------------
+   8. COMPONENT 03 — METADATA STRIP (single mono row, · separators)
+   -------------------------------------------------------------------------- */
+.metastrip{
+  font-family:var(--sans); font-size:.75rem; letter-spacing:.1em;
+  color:var(--ink-2);
+  display:flex; gap:var(--s-2); flex-wrap:wrap; align-items:baseline; text-transform:uppercase; font-weight:500;
+}
+.metastrip .sep{ color:var(--ink-3) }   /* 5.28:1 — visible separators, not hairline ghosts */
+
+/* --------------------------------------------------------------------------
+   9. COMPONENT 04 — REBUS DISPLAY LINE (inline image, baseline-locked)
+      The cutouts are the page's only source of colour.
+   -------------------------------------------------------------------------- */
+.pict{
+  display:inline-block;
+  vertical-align:baseline;        /* box-bottom sits on the baseline */
+  height:var(--pict-h);           /* = cap-height × 1.6 */
+  width:auto;
+  margin:0 var(--pict-bearing);   /* optical side bearing */
+  /* no shadow, no radius, no border on production cutouts */
+}
+/* asset slot: shown until the shot photography drops in.
+   swap <span class="pict slot"> for <img class="pict" src alt> — no layout change. */
+.pict.slot{
+  border:1px solid var(--rule-strong); border-radius:var(--radius);
+  background:var(--paper-sunk);
+  font-family:var(--sans); font-size:.52em; font-weight:400; font-style:normal;
+  letter-spacing:.04em; text-transform:lowercase; color:var(--ink-3);
+  line-height:calc(var(--pict-h) / .68); padding:0 .45em;
+  text-indent:0; white-space:nowrap;
+}
+.pict-bind{ white-space:nowrap }  /* keeps a pictogram and its possessive on one line */
+/* deletion test — review tool, proves the sentence reads without images */
+body[data-deletion-test="1"] .pict{ display:none }
+body[data-deletion-test="1"] .pict-bind{ display:none }
+body[data-deletion-test="1"] .pict-word{ display:inline }
+.pict-word{ display:none; font-style:italic; color:var(--ink-2) }
+
+/* --------------------------------------------------------------------------
+   10. COMPONENTS 05 + 06 — BUTTONS, filled and outline
+   -------------------------------------------------------------------------- */
+/* spark burst — shared by buttons and cards. accentuates on hover only. */
+
+.btn{
+  /* One transform, three independent inputs: --mx/--my from the pointer,
+     --tilt from hover, --press from :active. Each defaults to a no-op, so
+     the element is untouched until something actually addresses it. */
+  transform:translate(var(--mx,0px), var(--my,0px));
+  position:relative;
+  display:inline-flex; align-items:center; gap:8px;
+  font-family:var(--sans); font-size:.9375rem; font-weight:500; letter-spacing:-.005em;
+  padding:12px 22px; border-radius:var(--radius);
+  border:1px solid var(--ink); background:var(--ink); color:var(--paper);
+  cursor:pointer;
+  transition:background var(--dur-confirm) var(--ease),
+             color var(--dur-confirm) var(--ease),
+             border-color var(--dur-confirm) var(--ease),
+             transform var(--dur-confirm) var(--ease);
+}
+.btn::after{
+  content:""; position:absolute; top:-26px; right:-2px;
+  width:26px; height:26px; background:var(--spark) center/contain no-repeat;
+  opacity:0; transform:scale(.5) rotate(-25deg); pointer-events:none;
+  transition:opacity var(--dur-confirm) var(--ease), transform var(--dur-reveal) var(--ease), rotate var(--dur-reveal) var(--ease), scale var(--dur-confirm) var(--ease);
+}
+.btn:hover{ background:var(--ink-hover); border-color:var(--ink-hover); rotate:-1.2deg }
+.btn:hover::after{ opacity:1; transform:scale(1) rotate(0deg) }
+.btn--outline{ background:transparent; color:var(--ink); border-color:var(--rule-strong) }
+.btn--outline:hover{ background:transparent; border-color:var(--ink); rotate:1deg }
+
+/* --------------------------------------------------------------------------
+   11. COMPONENT 07 — STATUS STAMP
+       Three states, zero hue. Differentiated by FILL TREATMENT:
+       filled ink → solid hairline → dashed hairline.
+   -------------------------------------------------------------------------- */
+.stamp{
+  display:inline-block;
+  font-family:var(--sans); font-size:.625rem; font-weight:600;
+  letter-spacing:.12em; text-transform:uppercase; line-height:1.4;
+  padding:3px 10px; border-radius:var(--radius);
+  border:1px solid currentColor;
+  transform:rotate(-1.8deg);
+  transition:transform var(--dur-confirm) var(--ease);
+}
+.stamp--shipped{ background:var(--ink); border-color:var(--ink); color:var(--paper) }
+.stamp--trial{   background:var(--paper); border-color:var(--accent); color:var(--accent) }
+.stamp--nda{     background:transparent; border-style:dashed; border-color:var(--ink-3); color:var(--ink-3) }
+
+/* --------------------------------------------------------------------------
+   12. COMPONENT 08 — PROJECT CARD (full-width bento cell)
+       Sits on paper. Hairline only — no fill, no shadow.
+   -------------------------------------------------------------------------- */
+.card{
+  position:relative; display:block;
+  background:var(--paper);
+  border:1px solid var(--rule-strong); border-radius:var(--radius);
+  padding:var(--s-5);
+  transition:border-color var(--dur-confirm) var(--ease),
+             transform var(--dur-reveal) var(--ease);
+}
+.card::after{
+  content:""; position:absolute; top:-24px; right:6px;
+  width:34px; height:34px; background:var(--spark) center/contain no-repeat;
+  opacity:0; transform:scale(.5) rotate(-30deg); pointer-events:none;
+  transition:opacity var(--dur-confirm) var(--ease), transform var(--dur-reveal) var(--ease), rotate var(--dur-reveal) var(--ease), scale var(--dur-confirm) var(--ease);
+}
+/* element qualifier is load-bearing: .reveal[data-in="1"] sets transform:none
+   later in this sheet, and would otherwise cancel the hover tilt. */
+a.card:hover{ border-color:var(--ink-3); transform:rotate(-.35deg) }
+a.card:hover::after{ opacity:1; transform:scale(1) rotate(0deg) }
+@media (max-width:640px){ .card{ padding:var(--s-4) } }
+.card + .card{ margin-top:var(--s-4) }
+.card .stamp{ position:absolute; top:-11px; left:var(--s-4); z-index:2 }
+.card--nda .stamp{ background:var(--paper) }   /* keeps the dashed rule legible over the border */
+.card:hover .stamp{ transform:rotate(0deg) }
+.card-head{
+  display:flex; justify-content:space-between; align-items:baseline;
+  gap:var(--s-4); margin-bottom:var(--s-2); flex-wrap:wrap;
+}
+.caseno{
+  font-family:var(--sans); font-size:.75rem; letter-spacing:.02em;
+  color:var(--ink-2);
+}
+@media (min-width:641px){ .caseno{ white-space:nowrap } }
+.card .t-sub{ margin:var(--s-2) 0 var(--s-3) }
+
+/* cover slot — where the photography lands */
+.cover{
+  aspect-ratio:16/9; max-height:min(46vh,420px);
+  border:1px solid var(--rule-strong);
+  border-radius:var(--radius); background:var(--paper-sunk);
+  display:grid; place-items:center; overflow:hidden;
+}
+.cover span{ color:var(--ink-3); text-align:center; padding:0 var(--s-4) }
+
+/* --------------------------------------------------------------------------
+   12b. COMPONENT 16 — WORK CARD, CAROUSEL
+        Horizontal row. Compact by design: the long stacked card buried the
+        one sentence that sells the work.
+   -------------------------------------------------------------------------- */
+.work-row{
+  display:flex; gap:var(--s-4);
+  overflow-x:auto; overscroll-behavior-x:contain;
+  scroll-snap-type:x mandatory; scroll-padding-left:var(--margin);
+  /* overflow-x:auto clips vertically too, which was cutting the spark off
+     the top of every card. The row carries its own headroom instead. */
+  padding:116px 0 var(--s-4);
+  margin-top:-84px;
+  /* bleed to the viewport edge so the row reads as continuing off-screen */
+  margin-inline:calc(50% - 50vw); padding-inline:calc(50vw - 50% );
+}
+/* the hint belongs to the row, not to the container, so it bleeds with it
+   and sits over the edge the row actually scrolls towards. Left in the
+   container it stopped 160px short of the cards and pointed at nothing. */
+.row-hint{
+  text-align:right;
+  margin-inline:calc(50% - 50vw);
+  padding-inline:var(--margin);
+}
+.work-row::-webkit-scrollbar{ height:6px }
+.work-row::-webkit-scrollbar-thumb{ background:var(--rule-strong); border-radius:var(--radius-pill) }
+.work-row::-webkit-scrollbar-track{ background:transparent }
+
+.wcard{
+  transform:translate(var(--mx,0px), var(--my,0px));
+  flex:0 0 clamp(268px, 30vw, 340px);
+  scroll-snap-align:start;
+  display:flex; flex-direction:column;
+  background:var(--paper);
+  border:1px solid var(--rule-strong); border-radius:var(--radius-card);
+  padding:var(--s-4); position:relative;
+  transition:border-color var(--dur-confirm) var(--ease),
+             transform var(--dur-reveal) var(--ease);
+}
+a.wcard:hover{ border-color:var(--ink-3); rotate:-.5deg }
+.wcard::after{
+  content:""; position:absolute; top:-22px; right:6px;
+  width:30px; height:30px; background:var(--spark) center/contain no-repeat;
+  opacity:0; transform:scale(.5) rotate(-30deg); pointer-events:none;
+  transition:opacity var(--dur-confirm) var(--ease), transform var(--dur-reveal) var(--ease), rotate var(--dur-reveal) var(--ease), scale var(--dur-confirm) var(--ease);
+}
+a.wcard:hover::after{ opacity:1; transform:scale(1) rotate(0deg) }
+.wcard-sticker{
+  position:absolute; top:-84px; right:2px;
+  width:76px; height:76px; pointer-events:none;
+  opacity:0; transform:translateY(14px) scale(.72) rotate(-12deg);
+  filter:drop-shadow(0 3px 3px rgba(23,24,26,.22));
+  transition:opacity var(--dur-confirm) var(--ease),
+             transform var(--dur-enter) var(--ease);
+}
+.wcard-sticker img{ width:100%; height:100%; display:block; object-fit:contain }
+a.wcard:hover .wcard-sticker,
+a.wcard:focus-visible .wcard-sticker{
+  opacity:1; transform:translateY(0) scale(1) rotate(0deg);
+}
+.wcard-top{
+  display:flex; align-items:flex-start; justify-content:space-between;
+  gap:var(--s-3); margin-bottom:var(--s-3);
+}
+.wcard-top .go{ font-size:1.125rem; line-height:1; color:var(--ink-3) }
+a.wcard:hover .go{ color:var(--accent) }
+.wcard h3{
+  font-family:var(--serif); font-size:1.5rem; font-weight:500; line-height:1.15; letter-spacing:-.005em;
+  margin-bottom:var(--s-2);
+}
+.wcard p{ font-size:.9375rem; line-height:1.5; color:var(--ink-2); margin-bottom:var(--s-3) }
+.wcard .proof-min{
+  font-family:var(--sans); font-size:.8125rem; color:var(--accent);
+  border-bottom:1px solid var(--accent); align-self:flex-start;
+  margin-bottom:var(--s-4); padding-bottom:1px; font-weight:500;
+}
+/* tinted cover panel — where the cutout artwork lands */
+.wcard .cover-tint{
+  margin-top:auto; aspect-ratio:4/3; border-radius:12px;
+  display:grid; place-items:center; padding:var(--s-3);
+  text-align:center; color:var(--ink);
+}
+.wcard .cover-tint span{ color:var(--ink); opacity:.72 }
+.tint-1{ background:var(--tint-1) } .tint-2{ background:var(--tint-2) }
+.tint-3{ background:var(--tint-3) } .tint-4{ background:var(--tint-4) }
+.tint-5{ background:var(--tint-5) }
+
+/* --------------------------------------------------------------------------
+   12c. COMPONENT 17 — OBJECT COLLAGE
+        Angled overlapping tiles under the hero. Placeholder tints until the
+        cutout photography lands.
+   -------------------------------------------------------------------------- */
+.collage{
+  --tile-w: clamp(96px,12vw,168px); /* @kind spacing */
+  --tile-h: calc(var(--tile-w) * 4 / 3); /* @kind spacing */
+  display:flex; justify-content:center; align-items:flex-end;
+  margin-top:var(--s-5);      /* padding-top below already supplies the clearance */
+  /* a window, not a row: cards are pushed down so their lower half sits
+     below the banner edge, and rise back into view on hover. padding-top
+     leaves room for the popped card and its caption. */
+  height:calc(var(--tile-h) + 66px);
+  padding-top:66px;
+  overflow:hidden;
+  position:relative; z-index:auto;   /* no stacking context — a hovered card
+                                        must be able to rise above the stickers */
+}
+.collage .tile{
+  position:relative; z-index:1;
+  width:var(--tile-w); aspect-ratio:3/4;
+  border-radius:var(--radius-card); flex:0 0 auto;
+  display:grid; place-items:center; padding:var(--s-2);
+  text-align:center; color:var(--ink); cursor:pointer;
+  transition:transform var(--dur-reveal) var(--ease),
+             opacity var(--dur-confirm) var(--ease);
+}
+.collage .tile .obj{ opacity:.66 }
+/* pop — the hovered tile straightens, lifts and comes forward;
+   the rest step back so the eye has somewhere to land. */
+.collage:hover .tile,
+.collage:focus-within .tile{ opacity:.55 }
+.collage .tile:hover,
+.collage .tile:focus-visible{ opacity:1; z-index:6 }
+.collage .tile:hover .obj,
+.collage .tile:focus-visible .obj{ opacity:1 }
+.collage .tile-cap{
+  position:absolute; left:50%; bottom:calc(100% + 10px);
+  transform:translateX(-50%) translateY(6px);
+  font-family:var(--sans); font-size:.8125rem; font-weight:500;
+  letter-spacing:-.005em; white-space:nowrap;
+  background:var(--ink); color:var(--paper);
+  border-radius:var(--radius-pill); padding:6px 12px;
+  opacity:0; pointer-events:none;
+  transition:opacity var(--dur-confirm) var(--ease),
+             transform var(--dur-reveal) var(--ease);
+}
+.collage .tile:hover .tile-cap,
+.collage .tile:focus-visible .tile-cap{ opacity:1; transform:translateX(-50%) translateY(0) }
+/* A pop-on-hover caption has no role on touch, and at narrow widths its
+   nowrap box overhangs the viewport. Gate it on hover capability. */
+@media (hover:none), (max-width:760px){
+  .collage .tile-cap{ display:none }
+}
+.collage .tile:not(:first-child){ margin-left:clamp(-56px,-4vw,-28px) }
+.collage .tile:nth-child(1){ transform:rotate(-9deg) translateY(60%) }
+.collage .tile:nth-child(2){ transform:rotate(-4deg) translateY(54%) }
+.collage .tile:nth-child(3){ transform:rotate(1deg)  translateY(50%); z-index:2 }
+.collage .tile:nth-child(4){ transform:rotate(5deg)  translateY(54%) }
+.collage .tile:nth-child(5){ transform:rotate(10deg) translateY(60%) }
+/* pop: the whole card rises into the window, straightens and comes forward
+   past the stickers resting on top of it */
+.collage .tile:hover,
+.collage .tile:focus-visible{
+  transform:rotate(0deg) translateY(-2%) scale(1.04);
+  z-index:6;
+  box-shadow:0 10px 26px rgba(23,24,26,.16);
+}
+@media (max-width:640px){ .collage .tile:nth-child(n+5){ display:none } }
+
+/* --------------------------------------------------------------------------
+   12d. COMPONENT 18 — TOOL CHIP + the stack section
+        Chips sit over the statement, as in the reference. Below 900px they
+        stop floating and become an ordinary wrapped list.
+   -------------------------------------------------------------------------- */
+.stack{ position:relative; padding:var(--s-6) 0 }
+.stack-type{
+  font-family:var(--serif); font-weight:400;
+  font-size:clamp(2.5rem,7vw,5.75rem);
+  line-height:1; letter-spacing:-.015em;
+  max-width:14ch;
+}
+.chips{ margin-top:var(--s-5); display:flex; flex-wrap:wrap; gap:10px }
+.chip{
+  position:relative;
+  display:inline-flex; align-items:center; gap:8px;
+  font-family:var(--sans); font-size:.875rem; font-weight:500; letter-spacing:-.005em;
+  color:var(--ink); background:var(--paper);
+  border:1px solid var(--rule-strong); border-radius:var(--radius-pill);
+  padding:7px 14px 7px 10px; white-space:nowrap;
+  transition:transform var(--dur-confirm) var(--ease), border-color var(--dur-confirm) var(--ease);
+}
+.chip .dot{ width:14px; height:14px; border-radius:var(--radius-pill); flex:0 0 auto }
+/* the same spark the buttons and cards use, so hover reads identically
+   wherever it appears. right stays at 0 — a negative horizontal offset here
+   pushed the page past the viewport on a 390px screen. */
+.chip::after{
+  content:""; position:absolute; top:-22px; right:0;
+  width:22px; height:22px; background:var(--spark) center/contain no-repeat;
+  opacity:0; transform:scale(.5) rotate(-25deg); pointer-events:none;
+  transition:opacity var(--dur-confirm) var(--ease), transform var(--dur-reveal) var(--ease), rotate var(--dur-reveal) var(--ease), scale var(--dur-confirm) var(--ease);
+}
+.chip:hover{ transform:rotate(-2deg); border-color:var(--ink-3) }
+.chip:hover::after{ opacity:1; transform:scale(1) rotate(0deg) }
+/* Scoped to .stack on purpose. Unscoped, every chip anywhere on the page
+   went absolute above 900px and scattered itself against whatever box
+   happened to be positioned — which is what the component demo, and its
+   Design System card, were doing. */
+@media (min-width:900px){
+  .stack{ min-height:440px }
+  .stack .chips{ margin-top:0 }
+  .stack .chip{ position:absolute; z-index:2; margin:0 }
+  .stack .chip:nth-of-type(1){ top:2%;  left:46% }
+  .stack .chip:nth-of-type(2){ top:20%; left:70% }
+  .stack .chip:nth-of-type(3){ top:38%; left:52% }
+  .stack .chip:nth-of-type(4){ top:56%; left:74% }
+  .stack .chip:nth-of-type(5){ top:74%; left:44% }
+  .stack .chip:nth-of-type(6){ top:88%; left:64% }
+  .stack .chip:nth-of-type(7){ top:70%; left:27% }
+  .stack .chip:nth-of-type(8){ top:90%; left:6%  }
+  .stack .chip:nth-of-type(9){ top:46%; left:28% }
+}
+
+/* --------------------------------------------------------------------------
+   13. COMPONENT 09 — METRIC BLOCK (bento group)
+       Three families, distinguished with NO colour at all:
+       solid / dashed / dotted 3px top rule. Hue is not available,
+       so the CVD constraint is satisfied by construction.
+   -------------------------------------------------------------------------- */
+.metrics{
+  display:grid; grid-template-columns:repeat(3,1fr); gap:1px;
+  background:var(--rule); border:1px solid var(--rule);
+  border-radius:var(--radius); margin:var(--s-4) 0;
+}
+.metric{ background:var(--paper); padding:var(--s-4); border-top:3px solid var(--ink) }
+.metric .t-metric{ display:block; margin-bottom:var(--s-2) }
+.metric .cap{
+  font-family:var(--sans); font-size:.75rem; letter-spacing:.02em;
+  color:var(--ink-2); display:block; max-width:26ch; line-height:1.45;
+}
+.metric .fam{
+  font-family:var(--sans); font-size:.625rem; letter-spacing:.1em;
+  color:var(--ink-3); display:block; margin-bottom:var(--s-3); text-transform:uppercase; font-weight:500;
+}
+.m1{ border-top-style:solid;  border-top-color:var(--fam-1) }
+.m2{ border-top-style:dashed; border-top-color:var(--fam-2) }
+.m3{ border-top-style:dotted; border-top-color:var(--fam-3) }
+.m1 .t-metric{ color:var(--fam-1) }
+.m2 .t-metric{ color:var(--fam-2) }
+.m3 .t-metric{ color:var(--fam-3) }
+@media (max-width:640px){ .metrics{ grid-template-columns:1fr } }
+
+/* inline metric emphasis inside prose — weight and underline, never colour */
+.m{ font-weight:600 }
+.ph{ border-bottom:1px dotted var(--ink-3) }
+
+/* --------------------------------------------------------------------------
+   14. COMPONENT 10 — TAG PILL
+   -------------------------------------------------------------------------- */
+.tags{ display:flex; gap:6px; flex-wrap:wrap; margin-top:var(--s-3) }
+.tag{
+  font-family:var(--sans); font-size:.6875rem; letter-spacing:.08em;
+  color:var(--ink-2);
+  border:1px solid var(--rule-strong); border-radius:var(--radius);
+  padding:5px 8px; background:transparent; text-transform:uppercase; font-weight:500;
+}
+
+/* --------------------------------------------------------------------------
+   15. COMPONENT 11 — FIGURE + CAPTION
+   -------------------------------------------------------------------------- */
+figure{ margin:0 }
+figcaption{
+  font-family:var(--sans); font-size:.8125rem; letter-spacing:.005em;
+  color:var(--ink-2); margin-top:var(--s-2);
+}
+
+/* --------------------------------------------------------------------------
+   16. COMPONENT 12 — PROOF ROW
+   -------------------------------------------------------------------------- */
+.proof{
+  display:flex; gap:8px; flex-wrap:wrap;
+  border-top:1px solid var(--rule-strong);
+  margin-top:var(--s-4); padding-top:var(--s-4);
+}
+.proof .btn{ padding:9px 14px; font-size:.75rem }
+
+/* --------------------------------------------------------------------------
+   17. COMPONENT 13 — FULL-BLEED RULE
+       Replaces the Aurora gradient rule. Ink hairline, edge to edge.
+   -------------------------------------------------------------------------- */
+.bleed-rule{
+  height:1px; width:100vw; border:0; background:var(--ink);
+  margin-left:calc(50% - 50vw);
+}
+.bleed-rule--quiet{ background:var(--rule-strong) }
+
+/* --------------------------------------------------------------------------
+   18. COMPONENT 14 — LOG ENTRY ROW (date · project · decision · trade-off)
+   -------------------------------------------------------------------------- */
+.log{ border-top:1px solid var(--rule) }
+.logrow{
+  display:grid; grid-template-columns:104px 132px 1fr 1fr;
+  gap:var(--s-4); align-items:baseline;
+  padding:var(--s-3) 0; border-bottom:1px solid var(--rule);
+  font-family:var(--sans); font-size:.8125rem; line-height:1.5;
+  color:var(--ink-2);
+  transition:color var(--dur-confirm) var(--ease);
+}
+.logrow:hover{ color:var(--ink) }
+.logrow .date{ color:var(--ink-3) }
+.logrow .decision{ color:var(--ink) }
+.logrow .tradeoff::before{ content:"↳ "; color:var(--ink-3) }
+.log-head{
+  display:grid; grid-template-columns:104px 132px 1fr 1fr; gap:var(--s-4);
+  padding-bottom:var(--s-2); color:var(--ink-3);
+}
+@media (max-width:860px){
+  .logrow,.log-head{ grid-template-columns:1fr; gap:2px }
+  .log-head{ display:none }
+}
+
+/* --------------------------------------------------------------------------
+   19. COMPONENT 15 — FOOTER
+   -------------------------------------------------------------------------- */
+.foot{ border-top:1px solid var(--rule); padding:var(--s-6) 0 var(--s-7) }
+.foot-inner{ display:flex; justify-content:space-between; align-items:flex-end; gap:var(--s-5); flex-wrap:wrap }
+.wordmark{ font-family:var(--hand); font-size:1.5rem; letter-spacing:.02em; text-transform:lowercase }
+.socials{ display:flex; gap:var(--s-3) }
+.socials a{
+  font-family:var(--sans); font-size:.75rem; letter-spacing:.08em;
+  color:var(--ink-2); border-bottom:1px solid var(--rule-strong); padding-bottom:2px;
+  transition:color var(--dur-confirm) var(--ease), border-color var(--dur-confirm) var(--ease); text-transform:uppercase; font-weight:500;
+}
+.socials a:hover{ color:var(--ink); border-color:var(--ink) }
+.lastship{ font-family:var(--sans); font-size:.75rem; letter-spacing:.02em; color:var(--ink-3) }
+
+/* --------------------------------------------------------------------------
+   20. DOC CHROME — used only by this specification page
+   -------------------------------------------------------------------------- */
+.spec{ border:1px solid var(--rule); border-radius:var(--radius); background:var(--paper-sunk) }
+.spec-label{
+  font-family:var(--sans); font-size:.6875rem; font-weight:500; letter-spacing:.1em; text-transform:uppercase;
+  color:var(--ink-3); padding:10px var(--s-4); border-bottom:1px solid var(--rule);
+  display:flex; justify-content:space-between; gap:var(--s-3); flex-wrap:wrap;
+}
+.spec-body{ padding:var(--s-5) var(--s-4) }
+.spec-body.on-paper{ background:var(--paper) }
+.spec-note{
+  font-family:var(--sans); font-size:.8125rem; line-height:1.55; color:var(--ink-2);
+  border-top:1px solid var(--rule); padding:12px var(--s-4);
+}
+
+/* swatches */
+.swatches{ display:grid; grid-template-columns:repeat(auto-fill,minmax(168px,1fr)); gap:1px; background:var(--rule); border:1px solid var(--rule) }
+.sw{ background:var(--paper) }
+.sw .chip{ height:76px; border-bottom:1px solid var(--rule) }
+.sw .meta{ padding:10px 12px 14px; font-family:var(--sans); font-size:.75rem; line-height:1.55; letter-spacing:.005em; color:var(--ink-2) }
+.sw .meta b{ display:block; font-weight:600; color:var(--ink); letter-spacing:.03em; text-transform:uppercase; font-size:1rem }
+.sw .meta .val{ color:var(--ink-3) }
+
+/* type specimen rows */
+.tsrow{ display:grid; grid-template-columns:190px 1fr; gap:var(--s-4); padding:var(--s-4) 0; border-top:1px solid var(--rule); align-items:baseline }
+.tsrow:last-child{ border-bottom:1px solid var(--rule) }
+.tsrow .tsmeta{ font-family:var(--sans); font-size:.6875rem; letter-spacing:.08em; line-height:1.7; color:var(--ink-3); text-transform:uppercase;
+}
+.tsrow .tsmeta b{ display:block; color:var(--ink-2); font-weight:400 }
+@media (max-width:640px){ .tsrow{ grid-template-columns:1fr; gap:var(--s-2) } }
+
+/* spacing scale bars */
+.spacerow{ display:flex; align-items:center; gap:var(--s-3); padding:6px 0 }
+.spacebar{ height:12px; background:var(--rule-strong); border-radius:1px }
+.spaceval{ font-family:var(--sans); font-size:.75rem; color:var(--ink-2); letter-spacing:.02em; min-width:132px }
+
+/* grid diagram */
+.griddemo{ display:grid; grid-template-columns:repeat(12,1fr); gap:var(--gutter); height:88px }
+.griddemo span{ background:var(--paper-sunk); border:1px solid var(--rule); border-radius:var(--radius) }
+
+/* ==========================================================================
+   ACCENT MARKS — simple vectors that point at a detail. Never decorative
+   for its own sake: each one marks something the reader should not miss.
+   Budget: one mark per viewport, same as any other loud element.
+   ========================================================================== */
+
+/* a — highlighter wash behind a word */
+.mk-wash{
+  background-image:linear-gradient(var(--accent-wash),var(--accent-wash));
+  background-size:100% 60%; background-position:0 92%; background-repeat:no-repeat;
+  -webkit-box-decoration-break:clone; box-decoration-break:clone;
+  padding:0 .06em;
+}
+/* b — swoosh under a phrase. band and offset are em-relative so it stays
+   tucked under the baseline at 17px and at 112px alike. */
+.mk-under{
+  background-image:var(--mk-under);
+  background-size:100% .3em; background-position:0 .9em; background-repeat:no-repeat;
+  -webkit-box-decoration-break:clone; box-decoration-break:clone;
+}
+/* c — ring around a word */
+.mk-ring{
+  background-image:var(--mk-ring);
+  background-size:100% 100%; background-position:center; background-repeat:no-repeat;
+  padding:.1em .5em .14em;
+}
+/* d — arrow, points at the thing beside it */
+.mk-arrow{
+  display:inline-block; width:1.05em; height:1.05em; vertical-align:-.16em;
+  background:var(--mk-arrow) center/contain no-repeat;
+}
+/* e — asterisk burst, flags a single detail */
+.mk-star{
+  display:inline-block; width:.72em; height:.72em; vertical-align:.28em;
+  background:var(--mk-star) center/contain no-repeat;
+}
+/* f — corner brackets around a block */
+.mk-bracket{ position:relative }
+.mk-bracket::before,.mk-bracket::after{
+  content:""; position:absolute; width:14px; height:14px; pointer-events:none;
+}
+.mk-bracket::before{ top:-5px;    left:-5px;  border-top:2px solid var(--accent-vivid);    border-left:2px solid var(--accent-vivid) }
+.mk-bracket::after { bottom:-5px; right:-5px; border-bottom:2px solid var(--accent-vivid); border-right:2px solid var(--accent-vivid) }
+
+/* accent applied to recurring furniture */
+.sec-head .kicker{ color:var(--accent) }
+.sec-head .kicker::before{ color:var(--accent) }
+.caseno{ color:var(--accent) }
+.nav a[aria-current="page"] .n{ color:var(--accent) }
+.nav-underscore{ background:var(--accent-vivid); height:2px }
+.scrollcue .cue-text{ color:var(--accent) }
+.scrollcue .cue-arrow{ background:var(--accent-vivid) }
+.scrollcue .cue-arrow::after{ border-color:var(--accent-vivid) }
+.ph{ border-bottom-color:var(--accent) }
+.tag{ transition:border-color var(--dur-confirm) var(--ease), color var(--dur-confirm) var(--ease) }
+.card:hover .tag{ border-color:var(--accent); color:var(--accent) }
+
+/* ==========================================================================
+   COMPONENT 19 — STICKER FIELD
+   Die-cut stickers that sprinkle in from above, settle under gravity, and
+   can be dragged and thrown. Decorative: aria-hidden, behind all hero
+   content, and entirely absent under reduced motion.
+   ========================================================================== */
+.stickers{
+  /* The field owns a band of its own beneath the content. Spanning the whole
+     banner meant the pile climbed into the subline and the buttons, and a
+     sticker resting over a CTA is worse than no sticker at all. `--st-top` is
+     measured from the last content element; overflow:hidden clips the fall
+     above the band, so nothing is ever drawn over the text. */
+  position:absolute; left:0; right:0;
+  top:var(--st-top,0px); bottom:var(--st-floor,0px);
+  z-index:2; overflow:hidden; pointer-events:none;
+}
+/* ...until you pick one up. A sticker dragged upward was being sliced off at
+   the band's top edge and passing behind the headline, which made the whole
+   field feel like it was under glass. The moment a pointer grabs one the
+   field stops clipping and rises above the hero copy, and it goes back to
+   clipping when the pile next comes to rest — so the entrance still falls in
+   from behind, and nothing ever settles on top of a button. */
+.stickers.is-free{ overflow:visible; z-index:5 }
+/* stacking inside the hero: cards (1) < stickers (2) < text (3),
+   and a hovered card (6) rises above everything but the header. */
+.hero-banner > *:not(.stickers):not(.collage){ position:relative; z-index:3 }
+.hero-banner > .collage{ z-index:auto }
+
+.sticker{
+  position:absolute; top:0; left:0;
+  width:var(--st-size,74px); height:var(--st-size,74px);
+  pointer-events:auto; cursor:grab; touch-action:none;
+  will-change:transform;
+  /* drop-shadow follows the die-cut alpha, so the shadow traces the
+     sticker's silhouette rather than a bounding box. */
+  filter:drop-shadow(0 3px 3px rgba(23,24,26,.22));
+  -webkit-user-select:none; user-select:none;
+}
+.sticker:active{ cursor:grabbing }
+.sticker:focus-visible{ outline:2px solid var(--ink); outline-offset:4px; border-radius:12px }
+.sticker svg{ width:100%; height:100%; display:block; overflow:visible }
+.sticker-demo{ display:inline-block; width:72px; height:72px }
+.sticker-demo svg{ width:100%; height:100%; display:block; overflow:visible }
+.sticker-demo .cut *{ fill:#fff; stroke:#fff; stroke-width:15; stroke-linejoin:round; stroke-linecap:round }
+/* real cutout artwork, when supplied — drop-in replacement for the drawn SVG */
+.st-img{
+  width:100%; height:100%; display:block; object-fit:contain;
+  -webkit-user-drag:none; user-drag:none; pointer-events:none;
+}
+/* the die-cut edge: the same shapes painted once in thick white underneath */
+.sticker .cut *{
+  fill:#fff; stroke:#fff; stroke-width:15;
+  stroke-linejoin:round; stroke-linecap:round;
+}
+.f-blue{ fill:var(--sticker-blue) }
+.f-lime{ fill:var(--sticker-lime) }
+.f-orange{ fill:var(--accent-vivid) }
+.f-ink{ fill:var(--ink) }
+.f-white{ fill:#fff }
+.s-ink{ fill:none; stroke:var(--ink); stroke-width:5.5; stroke-linecap:round; stroke-linejoin:round }
+.s-ink-thin{ fill:none; stroke:var(--ink); stroke-width:4; stroke-linecap:round; stroke-linejoin:round }
+
+@media (prefers-reduced-motion:reduce){
+  /* no sprinkle, no gravity, no throw — the field is purely decorative,
+     so it is removed rather than frozen mid-air. */
+  .stickers{ display:none }
+}
+
+/* hero banner — plain white, unruled. full-bleed backing so the grid
+   stops at the banner edge instead of showing through the side margins. */
+.hero-banner{ position:relative; z-index:0 }
+.hero-banner::before{
+  content:""; position:absolute; z-index:-1;
+  top:0; bottom:0; left:50%; width:100vw; margin-left:-50vw;
+  background:var(--paper);
+}
+
+/* hero entrance — staged reveal. each step uncovers content, nothing
+   decorates. driven by the same IntersectionObserver as every reveal,
+   so it plays when the banner is reached rather than on load. */
+.hero-banner .metastrip.reveal{ transition-delay:0ms }
+.hero-banner .t-hero.reveal   { transition-delay:90ms }
+.hero-banner .t-body.reveal   { transition-delay:210ms }
+.hero-banner .hero-cta.reveal { transition-delay:300ms }
+.hero-banner .t-hero.reveal{
+  transition-duration:420ms;      /* the long line needs a longer settle */
+}
+/* pictograms pin in after the sentence has landed */
+.hero-banner .t-hero[data-in="1"] .pict{
+  animation:pict-pin 220ms var(--ease) backwards;
+}
+.hero-banner .t-hero[data-in="1"] .pict:nth-of-type(1){ animation-delay:460ms }
+.hero-banner .t-hero[data-in="1"] .pict-bind .pict{ animation-delay:580ms }
+@keyframes pict-pin{
+  from{ opacity:0; transform:scale(.88) }
+  to  { opacity:1; transform:none }
+}
+
+/* scroll cue — invites the reader into the case sequence */
+.scrollcue{ text-align:center; padding:var(--s-8) 0 var(--s-7) }
+.scrollcue .cue-text{
+  font-family:var(--hand); font-size:clamp(1.5rem,2.6vw,2rem);
+  font-weight:500; color:var(--ink-2); letter-spacing:.01em;
+}
+.scrollcue .cue-arrow{
+  display:block; margin:var(--s-3) auto 0; width:1px; height:34px;
+  background:var(--ink-3); position:relative;
+  animation:cue-bob 2.2s var(--ease) infinite;
+}
+.scrollcue .cue-arrow::after{
+  content:""; position:absolute; bottom:0; left:50%;
+  width:8px; height:8px; margin-left:-4px;
+  border-left:1px solid var(--ink-3); border-bottom:1px solid var(--ink-3);
+  transform:rotate(-45deg) translate(1px,-1px); transform-origin:center;
+}
+@keyframes cue-bob{
+  0%,100%{ transform:translateY(0);   opacity:.55 }
+  50%    { transform:translateY(9px); opacity:1 }
+}
+
+/* rules list */
+.rules{ counter-reset:r; border-top:1px solid var(--rule); list-style:none; padding:0; margin:0 }
+.rules li{
+  counter-increment:r; border-bottom:1px solid var(--rule);
+  padding:var(--s-4) 0 var(--s-4) 44px; position:relative;
+  max-width:var(--prose);
+}
+.rules li::before{
+  content:counter(r,decimal-leading-zero); position:absolute; left:0; top:calc(var(--s-4) + 1px);
+  font-family:var(--sans); font-size:.75rem; letter-spacing:.04em; color:var(--ink-3); font-weight:500;
+}
+.rules b{ font-weight:600 }
+.rules .why{ display:block; color:var(--ink-2); font-size:.9375rem; margin-top:4px }
+
+/* forbidden / allowed */
+.pair{ display:grid; grid-template-columns:1fr 1fr; gap:var(--gutter) }
+@media (max-width:640px){ .pair{ grid-template-columns:1fr } }
+.listrule li{ padding:8px 0; border-bottom:1px solid var(--rule); font-family:var(--sans); font-size:.8125rem; color:var(--ink-2); letter-spacing:.005em}
+.listrule li::before{ content:"× "; color:var(--ink-3) }
+.listrule.ok li::before{ content:"✓ "; color:var(--ink) }
+
+/* credential strip (bento) */
+.creds{
+  display:grid; grid-template-columns:repeat(4,1fr); gap:1px;
+  background:var(--rule); border-top:1px solid var(--rule); border-bottom:1px solid var(--rule);
+}
+.creds div{ background:var(--paper); padding:var(--s-4) 0 }
+@media (max-width:760px){ .creds{ grid-template-columns:repeat(2,1fr) } }
+
+/* index grid */
+.cindex{ display:grid; grid-template-columns:repeat(3,1fr); gap:1px; background:var(--rule); border:1px solid var(--rule) }
+.cindex a{ background:var(--paper); padding:12px var(--s-3); font-family:var(--sans); font-size:.8125rem; letter-spacing:.005em; color:var(--ink-2); display:flex; gap:10px;
+  transition:background var(--dur-confirm) var(--ease), color var(--dur-confirm) var(--ease) }
+.cindex a:hover{ background:var(--paper-sunk); color:var(--ink) }
+.cindex a .n{ color:var(--ink-3) }
+@media (max-width:760px){ .cindex{ grid-template-columns:repeat(2,1fr) } }
+@media (max-width:480px){ .cindex{ grid-template-columns:1fr } }
+
+/* deletion-test toggle */
+#dt{
+  position:fixed; right:16px; bottom:16px; z-index:99;
+  font-family:var(--sans); font-size:.6875rem; letter-spacing:.1em;
+  background:var(--paper); color:var(--ink-2);
+  border:1px solid var(--rule-strong); border-radius:var(--radius);
+  padding:7px 12px; cursor:pointer;
+  transition:background var(--dur-confirm) var(--ease), color var(--dur-confirm) var(--ease), border-color var(--dur-confirm) var(--ease); text-transform:uppercase; font-weight:500;
+}
+#dt:hover{ color:var(--ink); border-color:var(--ink) }
+#dt[aria-pressed="true"]{ background:var(--ink); color:var(--paper); border-color:var(--ink) }
+
+/* --------------------------------------------------------------------------
+   21. MOTION — reveal content or confirm an action. nothing else.
+   -------------------------------------------------------------------------- */
+.reveal{
+  opacity:0; transform:translateY(10px);
+  transition:opacity var(--dur-enter) var(--ease), transform var(--dur-enter) var(--ease);
+}
+.reveal[data-in="1"]{ opacity:1; transform:none }
+
+/* Staggered reveal — a group whose children arrive in sequence instead of
+   as one block. Still a reveal and nothing more: what moves is the thing
+   being uncovered, on its way in, once.
+
+   The rise runs as an animation rather than a transition on purpose. A
+   transition leaves `transform:none` sitting on the element for ever, and a
+   rule like `.reveal-stagger[data-in="1"] > *` outranks `a.card:hover` —
+   which is exactly how the card tilt was silently killed once already. An
+   animation with `backwards` fill paints the same entrance and then gets out
+   of the way, leaving hover to own transform again.
+
+   The fade is a transition, and that split is the point. Reduced motion ends
+   with `*{animation:none !important}`, so a fade living in the keyframe would
+   be deleted along with the movement. On the transition it survives, keeping
+   both the fade and the sequence while the rise disappears — which is exactly
+   the contract this system states. */
+.reveal-stagger > *{
+  opacity:0;
+  transition:opacity var(--dur-enter) var(--ease);
+}
+.reveal-stagger[data-in="1"] > *{
+  opacity:1; animation:stagger-in var(--dur-enter) var(--ease) backwards;
+}
+.reveal-stagger > *:nth-child(2){ animation-delay: 70ms; transition-delay: 70ms }
+.reveal-stagger > *:nth-child(3){ animation-delay:140ms; transition-delay:140ms }
+.reveal-stagger > *:nth-child(4){ animation-delay:210ms; transition-delay:210ms }
+.reveal-stagger > *:nth-child(5){ animation-delay:280ms; transition-delay:280ms }
+.reveal-stagger > *:nth-child(6){ animation-delay:350ms; transition-delay:350ms }
+.reveal-stagger > *:nth-child(7){ animation-delay:420ms; transition-delay:420ms }
+.reveal-stagger > *:nth-child(8){ animation-delay:490ms; transition-delay:490ms }
+.reveal-stagger > *:nth-child(n+9){ animation-delay:560ms; transition-delay:560ms }
+@keyframes stagger-in{ from{ opacity:0; transform:translateY(12px) } }
+
+/* --------------------------------------------------------------------------
+   21b. MICRO-INTERACTIONS
+        Same rule as everything else in section 21: motion either reveals
+        content or confirms an action. Nothing here decorates, nothing loops,
+        and every one of them is a few pixels or a few milliseconds. The test
+        each had to pass: if you removed it, would the interface be harder to
+        read or harder to trust? If not, it is not here.
+   -------------------------------------------------------------------------- */
+
+/* Read position. A 2px line across the top of the page, growing with scroll.
+   Driven by a scroll timeline where the browser supports one — it then runs
+   off the main thread and costs nothing — and by a JS-set custom property
+   everywhere else. Both drive the same declaration. */
+.scroll-progress{
+  position:fixed; top:0; left:0; right:0; height:2px; z-index:70;
+  background:var(--accent-vivid); pointer-events:none;
+  transform:scaleX(var(--sp,0)); transform-origin:0 50%;
+}
+@supports (animation-timeline: scroll()){
+  .scroll-progress{
+    transform:scaleX(0);
+    animation:sp-grow linear both;
+    animation-timeline:scroll(root block);
+  }
+}
+@keyframes sp-grow{ to{ transform:scaleX(1) } }
+
+/* Press. The one piece of feedback a pointer cannot infer from hover: that
+   the click landed. Deliberately small — 0.985 reads as give, not as bounce. */
+.btn:active, a.wcard:active{ scale:.985 }
+.chip:active, .tag:active{ transform:scale(.97) }
+
+/* Grabbable. A sticker that lifts under the cursor says "pick me up" before
+   you find out by dragging. The shadow deepens with the lift, because a thing
+   that rises casts further. */
+.sticker{ transition:filter var(--dur-confirm) var(--ease) }
+.sticker:hover{ filter:drop-shadow(0 6px 7px rgba(23,24,26,.26)) }
+.sticker:active{ filter:drop-shadow(0 2px 3px rgba(23,24,26,.3)) }
+
+/* The mark answers the pointer. A rule drawn under the wordmark, left to
+   right, at the speed of a signature. */
+.brand{ position:relative }
+.brand::after{
+  content:""; position:absolute; left:0; right:0; bottom:-2px; height:1px;
+  background:var(--ink); transform:scaleX(0); transform-origin:0 50%;
+  transition:transform var(--dur-enter) var(--ease);
+}
+.brand:hover::after, .brand:focus-visible::after{ transform:scaleX(1) }
+
+/* The row says how much is left. The masks fade the edge the content runs
+   past and disappear at the ends, so the fade is information about position
+   rather than a permanent decoration. */
+.work-row{
+  --edge-l:0; /* @kind other */ --edge-r:1; /* @kind other */
+  -webkit-mask-image:linear-gradient(90deg,
+    rgba(0,0,0,calc(1 - var(--edge-l))) 0, #000 90px,
+    #000 calc(100% - 90px), rgba(0,0,0,calc(1 - var(--edge-r))) 100%);
+  mask-image:linear-gradient(90deg,
+    rgba(0,0,0,calc(1 - var(--edge-l))) 0, #000 90px,
+    #000 calc(100% - 90px), rgba(0,0,0,calc(1 - var(--edge-r))) 100%);
+}
+
+/* A figure that counts up is being read to you. It runs once, on arrival,
+   and only on the digits — the label never moves. */
+.tally{ font-variant-numeric:tabular-nums }
+
+/* Copy confirmed. The address swaps to its own confirmation for a moment;
+   nothing appears, nothing is dismissed, and the word is the receipt. */
+.copy-line{ position:relative; cursor:copy }
+.copy-line[data-copied="1"]{ color:var(--accent) }
+.copy-line .copy-said{
+  position:absolute; inset:0; display:grid; place-items:center;
+  background:var(--paper); color:var(--accent);
+  opacity:0; pointer-events:none;
+  transition:opacity var(--dur-confirm) var(--ease);
+}
+.copy-line[data-copied="1"] .copy-said{ opacity:1 }
+
+/* Cross-page navigation, once there is more than one page. One declaration,
+   and the browser cross-fades instead of flashing white. */
+@view-transition{ navigation:auto }
+
+@media (prefers-reduced-motion:reduce){
+  /* every transform disabled. opacity fades retained. */
+  .reveal{ transform:none }
+  .reveal[data-in="1"]{ transform:none }
+  /* the stagger keeps its fade and its sequence — both live on the opacity
+     transition — and loses its rise to the blanket rule at the end of this
+     block, which is the whole reason the two are split. */
+  .stamp{ transform:none }
+  .card:hover .stamp{ transform:none }
+  .btn:hover, a.card:hover{ transform:none }
+  .btn::after, .card::after{ transform:none }
+  .btn:hover::after, a.card:hover::after{ transform:none }
+  .scrollcue .cue-arrow{ animation:none }
+  .hero-banner .reveal{ transition-delay:0ms }
+  .hero-banner .t-hero[data-in="1"] .pict{ animation:none }
+  a.wcard:hover, .chip:hover{ transform:none }
+  a.wcard::after, a.wcard:hover::after{ transform:none }
+  /* the collage keeps its transforms: they position the half-buried cards
+     and answer a hover, which is layout and intent, not ambient motion. */
+  .collage .tile-cap{ transform:translateX(-50%) }
+  .collage .tile:hover .tile-cap,
+  .collage .tile:focus-visible .tile-cap{ transform:translateX(-50%) }
+  .nav-underscore{ transition:opacity var(--dur-confirm) linear }
+  /* micro-interactions: every one that moves something is off. The two that
+     carry information without moving it stay — the row's edge mask, which is
+     opacity, and the copy confirmation, which is a word. */
+  .btn, .wcard{ --mx:0px; --my:0px; rotate:0deg; scale:1 }
+  .chip:active, .tag:active{ transform:none }
+  .sticker:hover, .sticker:active{ filter:drop-shadow(0 3px 3px rgba(23,24,26,.22)) }
+  .brand::after{ display:none }
+  .scroll-progress{ display:none }
+  *,*::before,*::after{ animation:none !important }
+}
+
+/* ===== v2 layout: index, case study, dark footer ===== */
+/* Wendy Wong portfolio, v2 layout.
+   Shared by the landing page and every case study. Layout follows an
+   editorial portfolio pattern (wide masonry index, left section rail on
+   cases, dark footer); every colour, face, space and duration comes from
+   the Wendy Portfolio Design System tokens. */
+
+:root{
+  --lp-max: 1376px;
+  --lp-pad: clamp(16px, 2.3vw, 32px);
+  --lp-gap: 16px;
+  --lp-card-r: 6px;
+  --lp-foot-bg: var(--ink);
+  --lp-foot-ink: var(--paper);
+  --lp-foot-ink-2: rgba(255,255,255,.66);   /* 9.1:1 on --ink */
+  --lp-foot-ink-3: rgba(255,255,255,.5);    /* 5.6:1 on --ink */
+}
+
+html, body{ margin:0; background:var(--paper) }
+.v2{ min-height:100vh; font-family:var(--sans); color:var(--ink); background:var(--paper);
+  -webkit-font-smoothing:antialiased }
+.v2 *, .v2 *::before, .v2 *::after{ box-sizing:border-box }
+.v2 a{ color:inherit }
+.v2 a.btn{ color:var(--paper) } .v2 a.btn--outline{ color:var(--ink) }
+.v2 img{ max-width:100% }
+.v2 .sr-only{ position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap }
+.v2 :focus-visible{ outline:2px solid var(--accent-vivid); outline-offset:3px; border-radius:2px }
+
+.lp-wrap{ max-width:var(--lp-max); margin:0 auto; padding-inline:var(--lp-pad) }
+
+/* ---------- top bar ---------- */
+.lp-top{ position:sticky; top:0; z-index:50; background:rgba(255,255,255,.94);
+  -webkit-backdrop-filter:saturate(1.2) blur(8px); backdrop-filter:saturate(1.2) blur(8px);
+  border-bottom:1px solid var(--rule) }
+.lp-top-in{ display:flex; align-items:center; justify-content:space-between; height:64px }
+.lp-mark{ font-family:var(--hand); font-size:24px; line-height:1; letter-spacing:.01em;
+  text-decoration:none; color:var(--ink); transition:opacity var(--dur-confirm) var(--ease) }
+.lp-mark:hover{ opacity:.7 }
+.lp-nav ul{ display:flex; gap:clamp(20px, 6vw, 96px); list-style:none; margin:0; padding:0 }
+.lp-nav a{ display:inline-flex; align-items:center; gap:8px; font-size:16px; text-decoration:none;
+  color:var(--ink-2); transition:color var(--dur-confirm) var(--ease) }
+.lp-nav a:hover, .lp-nav a[aria-current="page"]{ color:var(--ink) }
+.lp-nav a::before{ content:""; width:7px; height:7px; background:var(--ink); flex:none;
+  transform:scale(0); transition:transform var(--dur-reveal) var(--ease) }
+.lp-nav a[aria-current="page"]::before{ transform:scale(1) }
+.lp-nav .ext{ font-size:.8em; color:var(--ink-3) }
+@media (max-width:560px){
+  .lp-nav ul{ gap:16px } .lp-nav a{ font-size:15px } .lp-nav a::before{ display:none }
+  .lp-nav .hide-sm{ display:none }
+}
+
+/* ---------- landing hero ---------- */
+.lp-hero{ display:grid; grid-template-columns:minmax(0,7.4fr) minmax(0,4.6fr); gap:var(--s-5);
+  align-items:center; padding:clamp(24px, 3vw, 44px) 0 clamp(24px, 3vw, 40px) }
+.lp-hero h1{ margin:0; font-family:var(--serif); font-weight:500; color:var(--ink);
+  font-size:clamp(40px, 4.6vw, 66px); line-height:1.04; letter-spacing:-.012em; max-width:none }
+/* the claim and the line under it share one measure */
+.lp-hero > div:first-child{ max-width:660px }
+.lp-hero h1 em{ font-style:italic; font-weight:500 }
+.lp-sub{ margin:var(--s-4) 0 0; font-size:17px; line-height:1.75; color:var(--ink-2); max-width:none }
+.lp-org{ display:inline-flex; align-items:center; gap:6px; color:var(--ink); white-space:nowrap }
+.lp-org img{ width:18px; height:18px; object-fit:contain; border-radius:3px; flex:none }
+@media (max-width:900px){ .lp-hero{ grid-template-columns:1fr; align-items:start } }
+
+/* ---------- the voice line (original hero interactive) ---------- */
+.vl{ position:relative; display:flex; flex-direction:column; align-items:stretch; gap:10px; user-select:none }
+.vl-ask{ align-self:center; margin:0; font-size:13px; letter-spacing:.14em; text-transform:uppercase; color:var(--ink-3) }
+.vl-stage{ position:relative; height:112px; cursor:pointer; border:0; padding:0; background:none; width:100%;
+  display:block; -webkit-tap-highlight-color:transparent }
+.vl-stage canvas{ position:absolute; inset:0; width:100%; height:100% }
+.vl-stage::after{ content:""; position:absolute; left:0; right:0; bottom:0; height:1px; background:var(--rule-strong) }
+.vl-said{ min-height:1.6em; margin:0; text-align:center; font-family:var(--serif); font-style:italic;
+  font-weight:500; font-size:22px; line-height:1.3; color:var(--ink) }
+.vl-said .w{ opacity:0; display:inline-block; transform:translateY(4px);
+  transition:opacity var(--dur-reveal) var(--ease), transform var(--dur-reveal) var(--ease) }
+.vl-said .w[data-on="1"]{ opacity:1; transform:none }
+.vl-said .dim{ color:var(--ink-3); font-style:normal; font-family:var(--sans); font-size:14px; letter-spacing:.02em }
+
+/* ---------- filter tabs ---------- */
+.lp-tabs{ display:flex; flex-wrap:wrap; gap:6px 22px; margin:0 0 var(--s-4); padding:0; list-style:none }
+.lp-tabs button{ font:inherit; font-size:16px; color:var(--ink-3); background:none; border:0; padding:4px 0;
+  cursor:pointer; position:relative; transition:color var(--dur-confirm) var(--ease) }
+.lp-tabs button::after{ content:""; position:absolute; left:0; right:0; bottom:0; height:1px; background:var(--ink);
+  transform:scaleX(0); transform-origin:left; transition:transform var(--dur-reveal) var(--ease) }
+.lp-tabs button:hover{ color:var(--ink-2) }
+.lp-tabs button[aria-pressed="true"]{ color:var(--ink) }
+.lp-tabs button[aria-pressed="true"]::after{ transform:scaleX(1) }
+
+/* ---------- masonry index ---------- */
+.lp-grid{ display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); column-gap:var(--lp-gap);
+  row-gap:var(--lp-gap); align-items:start; padding-bottom:clamp(64px, 8vw, 120px) }
+.lp-grid.is-masonry{ grid-auto-rows:2px; row-gap:0 }
+.lp-grid.is-masonry > .lp-card{ margin-bottom:var(--lp-gap) }
+@media (max-width:1000px){ .lp-grid{ grid-template-columns:repeat(2,minmax(0,1fr)) } }
+@media (max-width:640px){ .lp-grid{ grid-template-columns:1fr } }
+
+.lp-card{ display:block; position:relative; text-decoration:none; color:var(--ink); background:var(--paper);
+  border:1px solid var(--rule); border-radius:var(--lp-card-r); overflow:hidden;
+  transition:border-color var(--dur-reveal) var(--ease), opacity var(--dur-enter) var(--ease), transform var(--dur-enter) var(--ease) }
+.lp-card:hover{ border-color:var(--rule-strong) }
+.lp-card[hidden]{ display:none }
+.lp-card[data-fresh="1"]{ opacity:0; transform:translateY(8px) }
+.lp-media{ position:relative; overflow:hidden; background:var(--paper-sunk) }
+.lp-media > img, .lp-media > .lp-img{ display:block; width:100%; height:100%; object-fit:cover;
+  transition:transform 520ms var(--ease) }
+.lp-card:hover .lp-media > img, .lp-card:hover .lp-media > .lp-img{ transform:scale(1.035) }
+.lp-media--frame{ display:flex; align-items:center; justify-content:center; padding:9% 14% 0 }
+.lp-media--frame > img{ width:auto; height:auto; max-height:100%; object-fit:contain; border-radius:10px 10px 0 0;
+  box-shadow:0 0 0 1px var(--rule) }
+.lp-media--logo{ display:flex; align-items:center; justify-content:center; background:var(--paper-sunk) }
+.lp-media--logo > img{ width:22%; height:auto; object-fit:contain; border-radius:4px }
+.lp-tags{ position:absolute; left:12px; top:12px; right:12px; z-index:3; display:flex; flex-wrap:wrap; gap:6px;
+  opacity:0; transform:translateY(-4px); pointer-events:none;
+  transition:opacity var(--dur-reveal) var(--ease), transform var(--dur-reveal) var(--ease) }
+.lp-tags span{ font-size:12.5px; line-height:1; padding:6px 10px; border-radius:var(--radius-pill);
+  background:rgba(255,255,255,.92); color:var(--ink); box-shadow:0 0 0 1px var(--rule) }
+.lp-card:hover .lp-tags, .lp-card:focus-visible .lp-tags{ opacity:1; transform:none }
+.lp-nda{ position:absolute; inset:0; z-index:2; display:flex; align-items:center; justify-content:center; pointer-events:none }
+.lp-nda span{ background:var(--ink); color:var(--paper); font-size:12px; letter-spacing:.12em; text-transform:uppercase;
+  padding:6px 14px; border-radius:var(--radius-pill) }
+.lp-cap{ margin:0; padding:14px 16px 16px; font-family:var(--sans); font-size:16px; font-weight:400; line-height:1.4;
+  border-top:1px solid var(--rule); color:var(--ink); transition:color var(--dur-reveal) var(--ease) }
+.lp-cap small{ display:block; margin-top:4px; font-size:14px; line-height:1.45; color:var(--ink-3) }
+.lp-card:hover .lp-cap{ color:var(--accent) }
+.lp-card--note{ padding:clamp(22px, 2.4vw, 32px); background:var(--paper-sunk); border-color:transparent }
+.lp-card--note:hover{ border-color:var(--rule-strong) }
+.lp-card--note .k{ margin:0; font-size:13px; letter-spacing:.14em; text-transform:uppercase; color:var(--ink-3) }
+.lp-card--note h3{ margin:14px 0 0; font-family:var(--serif); font-weight:500; font-size:clamp(28px, 2.4vw, 34px);
+  line-height:1.08; letter-spacing:-.008em }
+.lp-card--note h3 em{ font-style:italic }
+.lp-card--note ul{ display:flex; flex-wrap:wrap; gap:8px; margin:22px 0 0; padding:0; list-style:none }
+.lp-card--note li{ font-size:14px; line-height:1; padding:8px 12px; border-radius:var(--radius-pill);
+  background:var(--paper); color:var(--ink); box-shadow:0 0 0 1px var(--rule) }
+
+/* ---------- dark footer ---------- */
+.lp-foot{ background:var(--lp-foot-bg); color:var(--lp-foot-ink); padding:clamp(64px, 8vw, 112px) 0 clamp(40px, 4vw, 56px) }
+.lp-foot-grid{ display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:var(--s-6); align-items:start }
+.lp-foot h2{ margin:0; font-family:var(--serif); font-weight:500; font-size:clamp(34px, 3.4vw, 48px);
+  line-height:1.05; letter-spacing:-.01em; color:var(--lp-foot-ink) }
+.lp-foot h2 em{ font-style:italic; color:var(--tint-5) }
+.lp-foot p{ margin:var(--s-3) 0 0; font-size:16px; line-height:1.6; color:var(--lp-foot-ink-2); max-width:44ch }
+.lp-foot .clock{ margin-top:var(--s-3); font-size:13px; letter-spacing:.08em; text-transform:uppercase;
+  color:var(--lp-foot-ink-3); font-variant-numeric:tabular-nums }
+.lp-foot-cta{ justify-self:end; display:flex; flex-direction:column; align-items:flex-start; gap:var(--s-3) }
+.lp-foot-cta .k{ margin:0; font-size:13px; letter-spacing:.14em; text-transform:uppercase; color:var(--lp-foot-ink-3) }
+.lp-foot-cta a.big{ font-family:var(--serif); font-style:italic; font-weight:500; font-size:clamp(26px, 2.4vw, 34px);
+  text-decoration:none; color:var(--lp-foot-ink); border-bottom:1px solid rgba(255,255,255,.3); padding-bottom:4px;
+  transition:border-color var(--dur-reveal) var(--ease), color var(--dur-reveal) var(--ease) }
+.lp-foot-cta a.big:hover{ border-color:var(--tint-5); color:var(--tint-5) }
+.lp-foot-links{ display:flex; flex-wrap:wrap; gap:10px 28px; margin:clamp(64px, 9vw, 128px) 0 0; padding:0; list-style:none }
+.lp-foot-links .k{ width:100%; font-size:13px; letter-spacing:.14em; text-transform:uppercase; color:var(--lp-foot-ink-3) }
+.lp-foot-links a{ font-size:14px; letter-spacing:.08em; text-transform:uppercase; text-decoration:none;
+  color:var(--lp-foot-ink); transition:color var(--dur-confirm) var(--ease) }
+.lp-foot-links a:hover{ color:var(--tint-5) }
+.lp-foot :focus-visible{ outline-color:var(--tint-5) }
+@media (max-width:760px){ .lp-foot-grid{ grid-template-columns:1fr } .lp-foot-cta{ justify-self:start } }
+
+/* ---------- case study ---------- */
+.cs{ position:relative }
+.cs-col{ max-width:1048px; margin:0 auto; padding-inline:var(--lp-pad) }
+.cs-cover{ margin:var(--s-6) 0 0; border-radius:var(--lp-card-r); overflow:hidden; background:var(--paper-sunk);
+  aspect-ratio:2.43/1 }
+.cs-cover img, .cs-cover .lp-img{ display:block; width:100%; height:100%; object-fit:cover }
+.cs-head{ display:grid; grid-template-columns:minmax(0,1.12fr) minmax(0,.88fr); gap:var(--s-6); margin-top:var(--s-6) }
+.cs-flag{ margin:0; font-size:14px; letter-spacing:.06em; text-transform:uppercase; font-style:italic; color:var(--accent) }
+.cs-title{ margin:12px 0 0; font-family:var(--serif); font-weight:500; font-size:clamp(40px, 4.4vw, 62px);
+  line-height:1.02; letter-spacing:-.012em }
+.cs-meta{ display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:var(--s-4) var(--s-5); margin:var(--s-5) 0 0 }
+.cs-meta dt{ font-size:13px; letter-spacing:.12em; text-transform:uppercase; color:var(--ink-3) }
+.cs-meta dd{ margin:6px 0 0; font-size:16px; line-height:1.5; color:var(--ink) }
+.cs-meta .wide{ grid-column:1 / -1 }
+.cs-summary{ margin:0; padding-top:4px; font-size:19px; line-height:1.6; color:var(--ink-2) }
+.cs-pills{ display:flex; flex-wrap:wrap; gap:8px; margin:var(--s-4) 0 0; padding:0; list-style:none }
+.cs-pills li{ font-size:14px; line-height:1; padding:8px 13px; border-radius:var(--radius-pill);
+  border:1px solid var(--rule-strong); color:var(--ink-2) }
+.cs-skip{ display:flex; align-items:center; gap:14px; margin-top:var(--s-4); padding:6px 22px 6px 6px; width:100%;
+  border-radius:var(--radius-pill); background:var(--paper-sunk); border:1px solid var(--rule);
+  font-size:15px; letter-spacing:.08em; text-transform:uppercase; text-decoration:none; color:var(--ink);
+  transition:background-color var(--dur-reveal) var(--ease), border-color var(--dur-reveal) var(--ease) }
+.cs-skip i{ display:grid; place-items:center; width:44px; height:44px; border-radius:50%; background:var(--ink);
+  color:var(--paper); font-style:normal; transition:transform var(--dur-reveal) var(--ease) }
+.cs-skip:hover{ border-color:var(--rule-strong); background:var(--select) }
+.cs-skip:hover i{ transform:translateY(3px) }
+@media (max-width:860px){ .cs-head{ grid-template-columns:1fr; gap:var(--s-5) } }
+
+.cs-hero-shot{ margin:var(--s-7) 0 0; border-radius:var(--lp-card-r); overflow:hidden; background:var(--paper-sunk) }
+.cs-hero-shot img{ display:block; width:100%; height:auto }
+
+.cs-two{ display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:var(--s-6); margin-top:var(--s-8) }
+.cs-two h2{ margin:0; font-family:var(--serif); font-weight:500; font-size:clamp(30px, 2.8vw, 40px); line-height:1.08 }
+.cs-two p{ margin:var(--s-3) 0 0; font-size:17px; line-height:1.7; color:var(--ink-2) }
+@media (max-width:760px){ .cs-two{ grid-template-columns:1fr } }
+
+.cs-sec{ margin-top:clamp(80px, 9vw, 128px); scroll-margin-top:88px }
+.cs-label{ margin:0 0 var(--s-4); font-size:13px; letter-spacing:.14em; text-transform:uppercase; color:var(--ink-3) }
+.cs-sec > p:not([class]), .cs-p{ margin:var(--s-3) 0 0; font-size:17px; line-height:1.75; color:var(--ink-2); max-width:none }
+.cs-sec p b, .cs-sec p strong{ color:var(--ink); font-weight:500 }
+.cs-sec p em.hl{ font-style:italic; font-weight:500; color:var(--accent) }
+.cs-h{ margin:0; font-family:var(--serif); font-weight:500; font-size:clamp(30px, 3vw, 44px); line-height:1.08; letter-spacing:-.008em }
+.cs-big{ margin:var(--s-5) auto; max-width:24ch; text-align:center; font-family:var(--serif); font-weight:500;
+  font-size:clamp(34px, 3.8vw, 54px); line-height:1.08; letter-spacing:-.01em; color:var(--ink) }
+.cs-big em{ font-style:italic; color:var(--accent) }
+.cs-stat{ display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:var(--s-5); margin:var(--s-6) 0 0; text-align:center }
+.cs-stat b{ display:block; font-family:var(--serif); font-style:italic; font-weight:500; font-size:clamp(48px, 5vw, 72px);
+  line-height:1; color:var(--accent) }
+.cs-stat span{ display:block; margin-top:10px; font-size:16px; line-height:1.5; color:var(--ink-2) }
+@media (max-width:700px){ .cs-stat{ grid-template-columns:1fr } }
+
+.cs-fig{ margin:var(--s-5) 0 0 }
+.cs-fig img{ display:block; width:100%; height:auto; border-radius:var(--lp-card-r); background:var(--paper-sunk) }
+.cs-fig figcaption{ margin-top:10px; font-size:14px; line-height:1.5; color:var(--ink-3) }
+.cs-figs{ display:grid; grid-template-columns:repeat(var(--n,2),minmax(0,1fr)); gap:var(--lp-gap); margin-top:var(--s-5) }
+.cs-figs .cs-fig{ margin:0 }
+@media (max-width:700px){ .cs-figs{ grid-template-columns:1fr } }
+
+.cs-feature{ display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:var(--s-6); align-items:center; margin-top:var(--s-5) }
+.cs-feature.flip > :first-child{ order:2 }
+.cs-feature p{ margin:0; font-size:17px; line-height:1.7; color:var(--ink-2) }
+.cs-feature p + p{ margin-top:var(--s-3) }
+@media (max-width:760px){ .cs-feature{ grid-template-columns:1fr } .cs-feature.flip > :first-child{ order:0 } }
+
+.cs-list{ margin:var(--s-5) 0 0; padding:0; list-style:none; border-top:1px solid var(--rule) }
+.cs-list li{ display:grid; grid-template-columns:56px minmax(0,1fr); gap:var(--s-3); padding:var(--s-4) 0;
+  border-bottom:1px solid var(--rule) }
+.cs-list .n{ font-family:var(--serif); font-style:italic; font-size:26px; line-height:1; color:var(--accent) }
+.cs-list b{ display:block; font-weight:500; font-size:18px; line-height:1.4; color:var(--ink) }
+.cs-list p{ margin:6px 0 0; font-size:16px; line-height:1.65; color:var(--ink-2) }
+
+/* see next: a stacked card deck, the next case on top */
+.cs-next{ margin-top:clamp(80px, 9vw, 128px); padding-bottom:clamp(80px, 9vw, 128px) }
+.cs-deck{ position:relative; width:min(100%, 420px); margin:var(--s-5) auto 0; height:330px }
+.cs-deck a{ position:absolute; inset:0 0 auto 0; display:block; text-decoration:none; color:var(--ink);
+  background:var(--paper); border:1px solid var(--rule-strong); border-radius:var(--lp-card-r); overflow:hidden;
+  transition:transform 420ms var(--ease), box-shadow 420ms var(--ease) }
+.cs-deck a .m{ display:block; height:200px; background:var(--paper-sunk) }
+.cs-deck a .m img{ display:block; width:100%; height:100%; object-fit:cover }
+.cs-deck a b{ display:block; padding:14px 16px 0; font-family:var(--serif); font-weight:500; font-size:24px; line-height:1.15 }
+.cs-deck a span.d{ display:block; padding:6px 16px 16px; font-size:15px; line-height:1.5; color:var(--ink-2) }
+.cs-deck a:nth-child(1){ transform:translateX(-56px) rotate(-3deg) scale(.96) }
+.cs-deck a:nth-child(2){ z-index:2; transform:translateX(18px) }
+.cs-deck:hover a:nth-child(1){ transform:translateX(-120px) rotate(-6deg) scale(.96) }
+.cs-deck:hover a:nth-child(2){ transform:translateX(48px) rotate(1.5deg) }
+.cs-deck a:hover{ box-shadow:0 18px 40px rgba(23,24,26,.14) } /* a lifted card: the documented shadow exception */
+@media (max-width:560px){ .cs-deck a:nth-child(1){ transform:translateX(-18px) rotate(-3deg) scale(.96) }
+  .cs-deck:hover a:nth-child(1){ transform:translateX(-24px) rotate(-4deg) scale(.96) } }
+
+/* left section rail, scroll-spied */
+.cs-rail{ position:fixed; z-index:40; left:max(var(--lp-pad), calc((100vw - 1048px) / 2 - 196px)); top:50%;
+  transform:translateY(-50%); width:168px; opacity:0; pointer-events:none;
+  transition:opacity var(--dur-enter) var(--ease) }
+.cs-rail[data-show="1"]{ opacity:1; pointer-events:auto }
+.cs-rail ul{ list-style:none; margin:0; padding:0; display:grid; gap:4px }
+.cs-rail a{ display:flex; align-items:center; gap:10px; padding:4px 0; font-size:12.5px; letter-spacing:.12em;
+  text-transform:uppercase; text-decoration:none; color:var(--ink-3); transition:color var(--dur-confirm) var(--ease) }
+.cs-rail a::before{ content:""; width:0; height:1.5px; background:var(--accent-vivid); flex:none;
+  transition:width var(--dur-reveal) var(--ease) }
+.cs-rail a:hover{ color:var(--ink) }
+.cs-rail a[data-active="1"]{ color:var(--ink) }
+.cs-rail a[data-active="1"]::before{ width:14px }
+.cs-rail .lk{ flex:none; opacity:.7 }
+.cs-rail[data-unlocked="1"] .lk{ display:none }
+@media (max-width:1399px){ .cs-rail{ display:none } }
+
+/* lightbox */
+img[data-zoom]{ cursor:zoom-in }
+.v2-lb{ position:fixed; inset:0; z-index:300; display:flex; align-items:center; justify-content:center; padding:56px 24px 24px;
+  background:rgba(255,255,255,.96); opacity:0; transition:opacity var(--dur-reveal) var(--ease) }
+.v2-lb[data-in="1"]{ opacity:1 }
+.v2-lb[hidden]{ display:none }
+.v2-lb figure{ margin:0; max-width:min(1280px, 100%); max-height:100%; display:flex; flex-direction:column; align-items:center }
+.v2-lb img{ max-width:100%; max-height:calc(100vh - 140px); object-fit:contain; border-radius:var(--lp-card-r); box-shadow:0 0 0 1px var(--rule) }
+.v2-lb figcaption{ margin-top:12px; font-family:var(--sans); font-size:15px; color:var(--ink-2); text-align:center }
+.v2-lb-x{ position:absolute; top:16px; right:20px; font:inherit; font-family:var(--sans); font-size:14px; letter-spacing:.08em;
+  text-transform:uppercase; color:var(--ink); background:none; border:0; cursor:pointer; padding:8px }
+
+@media (prefers-reduced-motion:reduce){
+  .v2 *, .v2 *::before, .v2 *::after{ transition:none !important; animation:none !important }
+}
+.cs-next{ overflow-x:clip }
+/* case tints win over the neutral media ground */
+.v2 .tint-1{ background:var(--tint-1) } .v2 .tint-2{ background:var(--tint-2) } .v2 .tint-3{ background:var(--tint-3) }
+.v2 .tint-4{ background:var(--tint-4) } .v2 .tint-5{ background:var(--tint-5) }
+
+/* case cover: a name lockup on the case tint, the work on the right */
+.cs-cover.cs-cover--lockup{ display:grid; grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr); align-items:center;
+  aspect-ratio:auto; min-height:clamp(240px, 28vw, 400px) }
+.cs-cover--lockup .lock{ padding:clamp(28px, 4vw, 60px) }
+.cs-cover--lockup .lock b{ display:block; font-family:var(--serif); font-weight:500; font-size:clamp(40px, 4.8vw, 72px);
+  line-height:.98; letter-spacing:-.015em; color:var(--ink) }
+.cs-cover--lockup .lock span{ display:block; margin-top:14px; max-width:30ch; font-family:var(--serif); font-style:italic;
+  font-size:clamp(19px, 1.7vw, 24px); line-height:1.3; color:var(--ink) }
+.cs-cover--lockup .pic{ align-self:stretch; position:relative; min-height:220px }
+.cs-cover--lockup .pic img{ position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:50% 40% }
+.cs-cover--lockup .pic--logo{ display:grid; place-items:center }
+.cs-cover--lockup .pic--logo img{ position:static; width:min(34%, 140px); height:auto; border-radius:8px }
+@media (max-width:700px){ .cs-cover.cs-cover--lockup{ grid-template-columns:1fr } .cs-cover--lockup .pic{ aspect-ratio:4/3 } }
+
+/* hero media carried into the Context section (live demos, before/after pairs, photo slots) */
+.cs-media{ margin:0 0 var(--s-6) }
+.cs-sec .grid + .grid, .cs-sec .grid + .metrics, .cs-sec .metrics{ margin-top:var(--s-6) }
+.v2{ overflow-x:clip }  /* page never scrolls sideways */
+
+/* ===== case v3: screen-first blocks (statement + screen, compare slider,
+   step carousel, cover flow). Each case sets its product colours on .v2:
+   --accent / --accent-vivid (marks and italic phrases), --prod-pale (screen
+   ground), --prod-panel (card panel), --prod-on-dark (footer phrase). ===== */
+.v2{ --prod-pale:var(--paper-sunk); --prod-panel:var(--paper-sunk); --prod-on-dark:var(--tint-5) }
+.lp-foot h2 em{ color:var(--prod-on-dark) }
+.lp-foot-cta a.big:hover, .lp-foot-links a:hover{ color:var(--prod-on-dark); border-color:var(--prod-on-dark) }
+
+/* a statement block: label, centred serif line with one italic phrase, a short line under it */
+.cs-st{ text-align:center; max-width:820px; margin:0 auto }
+.cs-st .cs-label{ text-align:left; max-width:1048px }
+.cs-st h2, .cs-st h3{ margin:0; font-family:var(--serif); font-weight:500; font-size:clamp(32px, 3.4vw, 48px); line-height:1.08; letter-spacing:-.01em; color:var(--ink) }
+.cs-st h3{ font-size:clamp(28px, 2.8vw, 40px) }
+.cs-st h2 em, .cs-st h3 em, .cs-h em{ font-style:italic; color:var(--accent) }
+.cs-st p{ margin:var(--s-3) auto 0; max-width:60ch; font-size:17px; line-height:1.7; color:var(--ink-2) }
+.cs-st p b{ color:var(--ink); font-weight:500 }
+
+/* the screen holder: flat, on the product's pale ground, no bezel, no shadow */
+.cs-scr{ margin:var(--s-5) 0 0; padding:clamp(16px, 3vw, 40px); border-radius:8px; background:var(--prod-pale) }
+.cs-scr img{ display:block; width:100%; height:auto; border-radius:6px; box-shadow:0 0 0 1px rgba(23,24,26,.06) }
+.cs-scr--bare{ padding:0; background:none }
+.cs-scr--bare img{ box-shadow:none }
+.cs-scr figcaption, .cs-scr + figcaption{ margin-top:12px; font-size:14px; line-height:1.5; color:var(--ink-3) }
+.cs-scr-row{ display:grid; grid-template-columns:repeat(var(--n,2), minmax(0,1fr)); gap:var(--lp-gap); margin-top:var(--s-5); align-items:start }
+.cs-scr-row .cs-scr{ margin:0 }
+@media (max-width:760px){ .cs-scr-row{ grid-template-columns:1fr } }
+
+/* text beside a screen */
+.cs-side{ display:grid; grid-template-columns:minmax(0,1.55fr) minmax(0,1fr); gap:clamp(24px, 4vw, 56px); align-items:center; margin-top:var(--s-5) }
+.cs-side.flip{ grid-template-columns:minmax(0,1fr) minmax(0,1.55fr) }
+.cs-side.flip > :first-child{ order:2 }
+.cs-side .cs-scr{ margin:0 }
+.cs-side p{ margin:0; font-size:16.5px; line-height:1.7; color:var(--ink-2) }
+.cs-side p + p{ margin-top:var(--s-3) }
+.cs-side p b{ color:var(--ink); font-weight:500 }
+.cs-side h3{ margin:0 0 var(--s-3); font-family:var(--serif); font-weight:500; font-size:clamp(28px, 2.6vw, 38px); line-height:1.08 }
+@media (max-width:820px){ .cs-side, .cs-side.flip{ grid-template-columns:1fr } .cs-side.flip > :first-child{ order:0 } }
+
+/* cards on a product-tinted panel */
+.cs-panel{ margin-top:var(--s-5); padding:clamp(16px, 3vw, 40px); border-radius:8px; background:var(--prod-panel) }
+.cs-cards{ display:grid; grid-template-columns:repeat(var(--n,2), minmax(0,1fr)); gap:var(--lp-gap) }
+.cs-cards > div{ padding:clamp(18px, 2vw, 28px); border-radius:6px; background:var(--paper) }
+.cs-cards .k{ margin:0; font-size:13px; letter-spacing:.12em; text-transform:uppercase; color:var(--accent) }
+.cs-cards b{ display:block; margin-top:8px; font-family:var(--serif); font-weight:500; font-size:clamp(21px, 1.8vw, 25px); line-height:1.15; color:var(--ink) }
+.cs-cards p{ margin:8px 0 0; font-size:15.5px; line-height:1.6; color:var(--ink-2) }
+.cs-cards q{ display:block; margin-top:12px; font-size:16px; line-height:1.5; color:var(--ink); quotes:none }
+@media (max-width:820px){ .cs-cards{ grid-template-columns:1fr } }
+
+/* impact figures */
+.cs-impact{ display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); gap:var(--s-5); margin-top:var(--s-3) }
+.cs-impact b{ display:block; font-family:var(--serif); font-weight:500; font-size:clamp(44px, 4.4vw, 64px); line-height:1; color:var(--ink) }
+.cs-impact span{ display:block; margin-top:10px; font-size:15px; line-height:1.5; color:var(--ink-2) }
+@media (max-width:700px){ .cs-impact{ grid-template-columns:1fr } }
+
+/* compare slider: first iteration on the left, final on the right, drag between */
+.cs-cmp{ position:relative; overflow:hidden; border-radius:8px; background:var(--prod-pale); aspect-ratio:var(--ar, 4/3); user-select:none; touch-action:pan-y }
+.cs-cmp-a, .cs-cmp-b{ position:absolute; inset:0; display:grid; place-items:center; padding:clamp(12px, 2.4vw, 28px) }
+.cs-cmp-b{ background:var(--prod-pale); clip-path:inset(0 0 0 var(--pos, 50%)) }
+.cs-cmp img{ display:block; max-width:100%; max-height:100%; width:auto; height:auto; object-fit:contain; border-radius:6px; box-shadow:0 0 0 1px rgba(23,24,26,.06) }
+.cs-cmp-a image-slot, .cs-cmp-b image-slot{ width:100%; height:100% }
+.cs-cmp-tag{ position:absolute; top:12px; z-index:3; padding:6px 11px; border-radius:6px; background:var(--paper); font-size:13px; color:var(--ink); box-shadow:0 0 0 1px var(--rule) }
+.cs-cmp-tag.a{ left:12px } .cs-cmp-tag.b{ right:12px }
+.cs-cmp-line{ position:absolute; top:0; bottom:0; left:var(--pos, 50%); width:2px; margin-left:-1px; z-index:3; background:var(--paper); pointer-events:none }
+.cs-cmp-knob{ position:absolute; top:50%; left:var(--pos, 50%); z-index:4; width:40px; height:40px; margin:-20px 0 0 -20px; border-radius:50%;
+  display:grid; place-items:center; background:var(--accent-vivid); color:#fff; pointer-events:none; box-shadow:0 0 0 4px rgba(255,255,255,.7) }
+.cs-cmp-range{ position:absolute; inset:0; z-index:5; width:100%; height:100%; margin:0; opacity:0; cursor:ew-resize }
+.cs-cmp-range:focus-visible ~ .cs-cmp-knob{ outline:2px solid var(--ink); outline-offset:3px }
+
+/* step carousel: one screen at a time, progress segments, the step's words under it */
+.stp-media{ position:relative; overflow:hidden; border-radius:8px; background:var(--prod-pale); aspect-ratio:var(--ar, 4/3) }
+.stp-media > figure{ position:absolute; inset:0; margin:0; display:grid; place-items:center; padding:clamp(14px, 3vw, 36px);
+  opacity:0; transition:opacity 420ms var(--ease) }
+.stp-media > figure[data-on="1"]{ opacity:1 }
+.stp-media img{ display:block; max-width:100%; max-height:100%; object-fit:contain; border-radius:6px; box-shadow:0 0 0 1px rgba(23,24,26,.06) }
+.stp-bar{ display:flex; align-items:center; gap:8px; margin-top:var(--s-3) }
+.stp-bar button{ font:inherit; border:0; background:none; padding:6px; cursor:pointer; color:var(--ink); display:grid; place-items:center; min-width:32px; min-height:32px }
+.stp-bar .seg{ flex:1; height:3px; border-radius:2px; background:var(--rule-strong); overflow:hidden; position:relative; cursor:pointer; padding:0 }
+.stp-bar .seg i{ position:absolute; inset:0; width:0; background:var(--ink) }
+.stp-bar .seg[data-done="1"] i{ width:100% }
+.stp-bar .seg[data-on="1"] i{ width:100%; transition:width var(--stp-ms, 3800ms) linear }
+.stp-bar .seg[data-on="1"][data-reset="1"] i{ width:0; transition:none }
+.stp[data-paused="1"] .stp-bar .seg[data-on="1"] i{ transition:none; width:100% }
+.stp-cap{ position:relative; margin-top:var(--s-3); min-height:6.5em }
+.stp-cap > div{ display:none }
+.stp-cap > div[data-on="1"]{ display:block }
+.stp-cap .row{ display:flex; align-items:baseline; justify-content:space-between; gap:var(--s-3) }
+.stp-cap b{ font-family:var(--serif); font-weight:500; font-size:24px; color:var(--ink) }
+.stp-cap .pill{ font-size:13px; padding:5px 10px; border-radius:6px; background:var(--prod-pale); color:var(--accent); white-space:nowrap }
+.stp-cap p{ margin:8px 0 0; font-size:16.5px; line-height:1.65; color:var(--ink-2) }
+
+/* cover flow: the focused card large in the middle, neighbours turned away */
+.cfl{ position:relative }
+.cfl-track{ position:relative; height:clamp(220px, 26vw, 360px); perspective:1200px }
+.cfl-track > button{ position:absolute; top:0; left:50%; height:100%; aspect-ratio:var(--ar, 4/3); margin:0; padding:0; border:0; cursor:pointer;
+  background:var(--prod-pale); border-radius:8px; overflow:hidden; transform-origin:center;
+  transition:transform 520ms var(--ease), opacity 520ms var(--ease), filter 520ms var(--ease) }
+.cfl-track > button img{ display:block; width:100%; height:100%; object-fit:contain; padding:10px; box-sizing:border-box }
+.cfl-dots{ display:flex; justify-content:center; gap:6px; margin-top:var(--s-3) }
+.cfl-dots button{ width:8px; height:8px; padding:0; border:0; border-radius:4px; background:var(--rule-strong); cursor:pointer; transition:width var(--dur-reveal) var(--ease), background-color var(--dur-reveal) var(--ease) }
+.cfl-dots button[aria-current="true"]{ width:24px; background:var(--ink) }
+.cfl-cap{ margin:10px 0 0; text-align:center; font-size:14px; color:var(--ink-3); min-height:1.5em }
+
+/* what's next: a short list with a mark, a screen beside it */
+.cs-nexts{ margin:0; padding:0; list-style:none; display:grid; gap:var(--s-3) }
+.cs-nexts li{ display:flex; gap:12px; align-items:flex-start; font-size:17px; line-height:1.55; color:var(--ink-2) }
+.cs-nexts li::before{ content:""; flex:none; width:9px; height:9px; margin-top:9px; border-radius:50%; background:var(--accent-vivid) }
+.cs-nexts b{ color:var(--ink); font-weight:500 }
+.cfl-track{ overflow:hidden }
+
+/* ===== no-crop: every screen and photo shows whole ===== */
+/* compare slider: give the grid a definite row so max-height:100% holds */
+.cs-cmp-a, .cs-cmp-b{ grid-template-rows:minmax(0,1fr); grid-template-columns:minmax(0,1fr) }
+.cs-cmp img{ min-height:0; min-width:0 }
+/* cover lockups: the picture fits inside its half on the product's pale ground */
+.cs-cover--lockup .pic img{ object-fit:contain; object-position:50% 50%; padding:clamp(16px, 2.4vw, 32px); box-sizing:border-box }
+/* see-next deck thumbnails */
+.cs-deck a .m{ background:var(--prod-pale, var(--paper-sunk)) }
+.cs-deck a .m img{ object-fit:contain; padding:12px; box-sizing:border-box }
+/* screens inside holders: natural ratio, never cover-cropped or stretched */
+.v2 img.shot{ aspect-ratio:auto !important; object-fit:contain !important; object-position:50% 0 !important }
+.v2 .cropbox{ aspect-ratio:auto !important; overflow:visible !important }
+.v2 .cropbox img{ height:auto !important; object-fit:contain !important; transform:none !important }
+.v2 .livefit > img{ object-fit:contain !important }
+
+/* ===== supporting examples inside a case: a kicker, a title, a short paragraph, its screens ===== */
+.cs-ex{ margin-top:var(--s-7); padding-top:var(--s-6); border-top:1px solid var(--rule) }
+.cs-ex > .k{ margin:0; font-size:13px; letter-spacing:.14em; text-transform:uppercase; color:var(--accent) }
+.cs-ex > h3{ margin:10px 0 0; font-family:var(--serif); font-weight:500; font-size:clamp(28px, 2.6vw, 38px); line-height:1.1; color:var(--ink) }
+.cs-ex > h3 em{ font-style:italic; color:var(--accent) }
+.cs-ex > p{ margin:var(--s-3) 0 0; max-width:64ch; font-size:17px; line-height:1.7; color:var(--ink-2) }
+.cs-ex > p b{ color:var(--ink); font-weight:500 }
+.cs-ex .cs-cards{ margin-top:var(--s-4) }
+/* a wide process board: shown whole, click to enlarge */
+.cs-wall{ margin:var(--s-5) 0 0; padding:clamp(12px, 2vw, 24px); border-radius:8px; background:var(--prod-pale) }
+.cs-wall img{ display:block; width:100%; height:auto; border-radius:4px; cursor:zoom-in }
+.cs-wall figcaption{ margin-top:10px; font-size:14px; line-height:1.5; color:var(--ink-3) }
+/* a tall board read by scrolling inside its frame */
+.cs-scrollbox{ max-height:720px; overflow:auto; border-radius:6px }
+.cs-scrollbox img{ display:block; width:100%; height:auto }
+/* a small data table on a case page */
+.cs-table{ width:100%; margin-top:var(--s-5); border-collapse:collapse; font-size:16px }
+.cs-table th, .cs-table td{ padding:12px 14px; border-bottom:1px solid var(--rule); text-align:left; vertical-align:top; line-height:1.5 }
+.cs-table th{ font-size:13px; letter-spacing:.1em; text-transform:uppercase; font-weight:500; color:var(--ink-3) }
+.cs-table td b{ font-weight:500; color:var(--ink) }
+.cs-table .num{ text-align:right; font-variant-numeric:tabular-nums }
+
+/* ===== device mockups: real Apple product bezels (iPad Pro 13", iPhone 17) composited around each screen.
+   Static screens are transparent WebP; screens longer than the device play as an auto-scrolling video on loop. ===== */
+.v2 img.mock.mock, .v2 video.mock.mock{ display:block; width:100%; height:auto !important; max-width:100%; margin:0 auto;
+  aspect-ratio:auto !important; object-fit:contain !important; border:0 !important; border-radius:0 !important;
+  box-shadow:none !important; background:none !important; transform:none !important }
+.v2 video.mock.mock{ background:var(--prod-pale) !important }
+.v2 .mock--ipadp.mock--ipadp{ max-width:560px }
+.v2 .mock--phone.mock--phone{ max-width:300px }
+.v2 .mock--phone-sm.mock--phone-sm{ width:auto; height:300px !important; max-width:100% }
+.v2 .mock-pair{ display:grid; grid-template-columns:repeat(2, minmax(0,1fr)); gap:var(--s-4); align-items:start; width:100% }
+.cs-cmp .mock, .stp-media .mock{ max-height:100% }
+
+/* ===== hero: the matcha bowl, a soft-wash illustration in eight steps ===== */
+.mt{ display:flex; flex-direction:column; gap:8px; width:100%; max-width:380px; justify-self:center; user-select:none; -webkit-user-select:none }
+.mt-ask{ align-self:center; margin:0; font-size:13px; letter-spacing:.14em; text-transform:uppercase; color:var(--ink-3) }
+.mt-stage{ position:relative; display:block; width:100%; aspect-ratio:1/1; padding:0; border:0; border-radius:4px; overflow:hidden; cursor:pointer;
+  background:#D0DCEC; touch-action:pan-y; -webkit-tap-highlight-color:transparent }
+.mt-stage[data-drag="1"]{ touch-action:none }
+.mt-stage:focus-visible{ outline:2px solid var(--ink); outline-offset:4px }
+.mt-stage canvas{ display:block; width:100%; height:100% }
+.mt-box{ display:flex; gap:16px; align-items:flex-start; justify-content:space-between; padding:0 2px; font-family:var(--sans) }
+.mt-msg{ margin:0; min-height:2.9em }
+.mt-msg b{ display:block; font-weight:500; font-size:15px; line-height:1.35; color:var(--ink) }
+.mt-msg span{ display:block; margin-top:2px; font-size:14px; line-height:1.4; color:var(--ink-3) }
+.mt-steps{ order:2; flex:none; display:flex; gap:5px; padding-top:7px }
+.mt-steps i{ width:6px; height:6px; border-radius:50%; background:var(--rule-strong); transition:background .2s, transform .2s }
+.mt-steps i[data-on="done"]{ background:#7DC23A }
+.mt-steps i[data-on="now"]{ background:var(--ink); transform:scale(1.3) }
+@media (prefers-reduced-motion: reduce){ .mt-steps i{ transition:none } }
+.mt[data-frame]:not([data-frame="box"]) .mt-stage{ background:none; border-radius:0 }
+.mt-play{ align-self:flex-start; margin-top:2px; padding:6px 14px; font:500 13px/1 var(--sans); color:var(--ink); background:none; border:1px solid var(--rule-strong); border-radius:999px; cursor:pointer }
+.mt-play[aria-pressed="true"]{ background:var(--ink); color:var(--paper); border-color:var(--ink) }
+.mt-play:focus-visible{ outline:2px solid var(--ink); outline-offset:3px }

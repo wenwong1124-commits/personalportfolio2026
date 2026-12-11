@@ -1,0 +1,580 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OnSkin case study · Wendy Wong</title>
+<style>html,body{height:100%;margin:0}#dc-root,#dc-root>.sc-host{height:100%}@media print{#dc-root,#dc-root>.sc-host{height:auto}}</style>
+<style>main .t-body,main .t-small,main .t-h1,main .t-h2,main .t-h3,main .t-display,main .t-hero,main p,main li{max-width:none}</style>
+<link rel="stylesheet" href="ds/designsystem_ec8527/styles.css">
+<link rel="stylesheet" href="assets/gx.css">
+<style>
+  /* scroll progress on the top bar */
+  .scrollprog{ position:absolute; left:0; bottom:-1px; height:2px; width:100%;
+    transform:scaleX(var(--scrollprog,0)); transform-origin:left center;
+    background:var(--accent-vivid); pointer-events:none;
+    transition:transform 90ms linear }
+  @media (prefers-reduced-motion:reduce){ .scrollprog{ transition:none } }
+
+  /* section labels read larger than the system default */
+  main .t-micro, .t-micro{ font-size:.9rem }
+  main .sec-head .kicker, .sec-head .kicker{ font-size:1.0625rem }
+
+  html, body { margin: 0; background-color: var(--paper);
+    background-image:linear-gradient(var(--grid-line) 1px, transparent 1px),linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
+    background-size: var(--grid-size) var(--grid-size); }
+  .photo-flick{ transform-origin:88% 0%;
+    transform:rotate(-78deg) scale(.55); opacity:0; pointer-events:none;
+    filter:drop-shadow(0 8px 14px rgba(23,24,26,.18));
+    transition:transform 460ms cubic-bezier(.18,1.5,.4,1), opacity 160ms var(--ease) }
+  .brand-hook:hover .photo-flick, .brand-hook:focus-within .photo-flick{
+    transform:rotate(-6deg) scale(1); opacity:1 }
+  .sec-head .kicker::before{ content:"– " }
+  .todo{ color:var(--accent-vivid) }
+  .log .logrow{ position:relative;
+    transition:transform var(--dur-reveal) var(--ease), color var(--dur-reveal) var(--ease) }
+  .log .logrow .decision{ display:inline-block;
+    transition:transform var(--dur-reveal) var(--ease), color var(--dur-reveal) var(--ease) }
+  .log .logrow:hover{ transform:rotate(-.6deg) }
+  .log .logrow:hover .decision{ color:var(--accent-vivid); transform:scale(1.04) }
+  .log .logrow:hover .date{ color:var(--accent) }
+  .metrics{ transition:border-color var(--dur-reveal) var(--ease) }
+  .metrics:hover{ border-top-color:var(--accent-vivid) }
+  .metrics .metric{ min-width:0; background:none; border-top:0 }
+  .metrics .metric .t-micro{ display:block; overflow-wrap:anywhere; text-wrap:pretty }
+  .metrics .metric{ position:relative;
+    transition:transform var(--dur-reveal) var(--ease), color var(--dur-reveal) var(--ease) }
+  .metrics .metric:hover{ transform:rotate(-1deg) translateY(-3px) }
+  .metrics .metric:hover .t-metric{ color:var(--accent-vivid) }
+  .metrics .metric::after{ content:""; position:absolute; top:2px; right:12%;
+    width:22px; height:22px; background:var(--spark) center/contain no-repeat;
+    opacity:0; transform:scale(.5) rotate(-25deg); pointer-events:none;
+    transition:opacity var(--dur-confirm) var(--ease), transform var(--dur-reveal) var(--ease) }
+  .metrics .metric:hover::after{ opacity:1; transform:scale(1) rotate(0deg) }
+  .plate{ position:relative; margin-top:var(--s-3); padding:var(--s-6) var(--s-5);
+    border-radius:var(--radius-card); background-color:var(--accent-vivid);
+    background-image:linear-gradient(rgba(255,255,255,.4) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,255,255,.4) 1px, transparent 1px);
+    background-size:132px 132px; background-position:center;
+    display:flex; align-items:center; justify-content:center; overflow:visible }
+  .plate::before, .plate::after{ content:""; position:absolute; width:26px; height:26px;
+    background:var(--spark) center/contain no-repeat; filter:brightness(0) invert(1); opacity:.9 }
+  .plate::before{ top:calc(50% - 79px); left:calc(50% - 145px) }
+  .plate::after{ bottom:calc(50% - 79px); right:calc(50% - 145px) }
+  .plate .shot{ width:auto; max-width:100%; border:0; background:none;
+    border-radius:0; filter:drop-shadow(0 22px 34px rgba(23,24,26,.45));
+    transform:rotate(-1.4deg) translateY(var(--drift, 0px)); position:relative; z-index:1 }
+  .plate .shot:hover{ transform:rotate(0deg) scale(1.14) translateY(calc(var(--drift, 0px) - 6px));
+    filter:drop-shadow(0 30px 46px rgba(23,24,26,.5)); z-index:4 }
+  #log .t-small, #story figcaption, #audit .t-small{ font-size:1.0625rem; line-height:1.6 }
+  p.t-body{ line-height:1.65 }
+  section p + p{ margin-top:var(--s-3) }
+  section.band{ padding-block:var(--s-7) }
+  .ovcard p + p{ margin-top:0 }
+  .ovcard{ position:relative; background:var(--paper); border-radius:var(--radius-card);
+    padding:var(--s-6) var(--s-5); box-shadow:0 18px 40px -22px rgba(23,24,26,.4);
+    transition:transform var(--dur-enter) var(--ease), box-shadow var(--dur-enter) var(--ease) }
+  .ovcard:hover{ transform:translateY(-6px); box-shadow:0 26px 50px -24px rgba(23,24,26,.5) }
+  .ovcard::before{ content:""; position:absolute; top:-9px; left:50%; width:86px; height:18px;
+    transform:translateX(-50%) rotate(-1.5deg); background:var(--tape, var(--tint-2)) }
+  .ovlabel{ display:block; text-align:center; font-family:var(--hand); font-size:1.25rem;
+    color:var(--accent); margin-bottom:var(--s-3) }
+  .ovcard p{ margin:0; text-align:center }
+  .ovcard em{ font-style:normal; color:var(--accent-vivid); font-weight:500 }
+  .fig{ display:block; margin-top:var(--s-2); text-align:center;
+    font-family:var(--hand); font-size:1.0625rem; color:var(--ink-3) }
+  .quoteplate{ padding:var(--s-6) var(--s-5); border-radius:var(--radius-card);
+    background-color:var(--accent-vivid);
+    background-image:linear-gradient(rgba(255,255,255,.4) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,255,255,.4) 1px, transparent 1px);
+    background-size:132px 132px; background-position:center }
+  .quotecard{ background:var(--paper-sunk); border-radius:var(--radius-card);
+    padding:var(--s-5); box-shadow:0 22px 44px -18px rgba(23,24,26,.45) }
+  .shot{ display:block; width:100%; height:auto; border-radius:var(--radius-card);
+    transform:translateY(var(--drift, 0px));
+    transition:transform 420ms cubic-bezier(.2,.7,.2,1) }
+  figure, .shotwrap{ position:relative }
+  .shot:hover{ transform:translateY(calc(var(--drift, 0px) - 6px)) }
+
+  #readbar{ position:fixed; inset:0 0 auto 0; height:2px; z-index:60;
+    background:var(--accent-vivid); transform:scaleX(0); transform-origin:0 50%;
+    will-change:transform }
+
+  .sec-head .kicker{ display:inline-block; overflow:hidden;
+    clip-path:inset(0 100% 0 0); transition:clip-path 520ms cubic-bezier(.2,.7,.2,1) }
+  .sec-head .kicker[data-in="1"]{ clip-path:inset(0 0 0 0) }
+
+  /* headings rise into place the first time they arrive */
+  h1.t-display[data-wait], h2.t-h2[data-wait], h3.t-h3[data-wait]{
+    opacity:0; transform:translateY(14px) }
+  h1.t-display, h2.t-h2, h3.t-h3{
+    transition:opacity 520ms var(--ease), transform 620ms cubic-bezier(.2,.7,.2,1) }
+  @media (prefers-reduced-motion: reduce){
+    h1.t-display, h2.t-h2, h3.t-h3{ opacity:1; transform:none; transition:none }
+  }
+
+  .logrow-num{ transition:letter-spacing var(--dur-enter) var(--ease), color var(--dur-enter) var(--ease) }
+
+  .chip{ transition:transform var(--dur-reveal) var(--ease), border-color var(--dur-reveal) var(--ease), color var(--dur-reveal) var(--ease) }
+  .chip:hover{ transform:translateY(-2px); border-color:var(--accent); color:var(--accent) }
+
+  .btn{ transition:transform var(--dur-reveal) var(--ease) }
+  .btn:hover{ transform:translateY(-2px) }
+
+  @media (prefers-reduced-motion: reduce){
+    .shot, .sec-head .kicker, .chip, .btn{ transition:none }
+  }
+  .shot + .spark, .shotwrap > .spark{ position:absolute; top:-18px; right:-14px;
+    width:26px; height:26px; background:var(--spark) center/contain no-repeat;
+    opacity:0; transform:scale(.5) rotate(-25deg); pointer-events:none; z-index:3;
+    transition:opacity var(--dur-confirm) var(--ease), transform var(--dur-reveal) var(--ease) }
+  .shot:hover + .spark, .shotwrap:hover > .spark{ opacity:1; transform:scale(1) rotate(0deg) }
+  .shot--raw{ border:1px solid var(--rule) }
+  section.wrap.band{ padding-inline:var(--margin) }
+
+  section.band{ position:relative }
+  .stik{ position:absolute; width:var(--w,88px); height:auto; pointer-events:none;
+    transform:rotate(var(--rot,-7deg)); z-index:3;
+    filter:drop-shadow(0 10px 18px rgba(23,24,26,.16)) }
+  @media (max-width:900px){ .stik{ display:none } }
+
+  /* synchronised type sizes across every page: no body copy under 16px */
+  main .t-body, main p.t-body, main .ovcard p.t-body{ font-size:1.0625rem; line-height:1.65 }
+  main .t-small, main li.t-small, #log .t-small, #survey .t-small,
+  #approaches figcaption{ font-size:1rem; line-height:1.6 }
+  main .t-micro, main .fig, main .uirow i{ font-size:1rem }
+  main .uirow b{ font-size:1.0625rem }
+  main .sec-head .kicker{ font-size:1.0625rem }
+  main .metrics .metric .t-micro{ font-size:.9375rem; letter-spacing:.06em }
+  main .chip, main .tag{ font-size:.9375rem }
+</style>
+<style>
+  /* hover zooms stay inside their own space: every enlarging element reserves
+     the room its zoom needs, so nothing grows over the parts around it */
+  .log .logrow .decision{ transform-origin:0 50%; max-width:calc(100% / 1.06) }
+  .plate .shot{ max-width:calc(100% / 1.14) }
+  .plate--quiet .shot{ max-width:calc(100% / 1.06) }
+  .plate .trio .shot{ width:calc(100% / 1.1); max-width:none; justify-self:center }
+</style>
+<style>
+  /* OnSkin product colours: OnSkin navy #1E2A5A with leaf green #5FA236 */
+  /* every accent text on the OnSkin case study is the leaf green */
+  .v2{ --accent:#5FA236; --accent-vivid:#5FA236; --prod-pale:#F2F6EC; --prod-panel:#E3ECD7; --prod-on-dark:#A9D58A }
+
+  /* case tints follow the product palette too */
+  .v2{ --tint-1:#DDE3F2; --tint-2:#E3EFD3; --tint-3:#D2DCEE; --tint-4:#EAF2DF; --tint-5:#D9E7CC; --accent-wash:color-mix(in srgb, var(--accent-vivid) 16%, transparent) }
+  /* v3 holders: every screen sits flat on the product's pale ground; no bezel, tape, tilt, spark or shadow */
+  .v2 .plate, .v2 .hs-plate, .v2 a.plate.zoom, .v2 a.plate.crop{ background:var(--prod-pale) !important; background-image:none !important;
+    border:0 !important; box-shadow:none !important; border-radius:8px !important; padding:clamp(16px, 3vw, 40px) !important }
+  .v2 .plate::before, .v2 .plate::after, .v2 .hs-plate::before, .v2 .hs-plate::after,
+  .v2 .ovcard::before, .v2 .spark, .v2 .zoomhint, .v2 .ipad-cam, .v2 .keys{ display:none !important }
+  .v2 .shot, .v2 .plate .shot, .v2 .plate .trio .shot, .v2 .plate--quiet .shot, .v2 .device .shot{ transform:none !important; rotate:0deg !important;
+    filter:none !important; border:0 !important; border-radius:6px !important; box-shadow:0 0 0 1px rgba(23,24,26,.06) !important; background:#fff }
+  .v2 .shot:hover, .v2 .plate .shot:hover, .v2 a.plate.zoom:hover .shot{ transform:none !important; filter:none !important }
+  .v2 .ipad{ background:none !important; padding:0 !important; border-radius:0 !important; transform:none !important }
+  .v2 .ipad .shotslot, .v2 .shotslot{ border-radius:6px; box-shadow:none !important; transform:none !important }
+  .v2 .uicard--sm{ transform:none !important; box-shadow:0 0 0 1px var(--rule) !important }
+  .v2 .ovcard{ box-shadow:none !important; transform:none !important; background:var(--paper) !important; border-radius:6px !important }
+  .v2 .vidbox{ background:var(--prod-pale) !important; border-radius:8px !important }
+  .v2 .shotwrap, .v2 .heroshot{ box-shadow:none !important; transform:none !important }
+  .v2 .chip:hover, .v2 .tag:hover{ rotate:0deg }
+
+  /* OnSkin only: every italic phrase (and the upright accent words in headings) takes the leaf green */
+  [data-gx="os"] :is(em, i), .v2[data-gx="os"] main :is(em, i){ color:#5FA236 }
+</style>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;500&amp;display=swap">
+<link rel="stylesheet" href="assets/matcha-peek.css">
+<link rel="stylesheet" href="assets/chrome.css">
+<link rel="stylesheet" href="assets/csb.css">
+</head>
+<body>
+<div id="dc-root"><div class="sc-host"><div class="v2" data-gx="os"><a class="sr-only" href="#context">Skip to the case study</a><header class="lp-top">
+  <div class="lp-wrap lp-top-in">
+    <a class="lp-mark" href="index.html" aria-label="Wendy Wong, home">wendy · wong</a>
+    <nav class="lp-nav" aria-label="Primary">
+      <ul>
+        <li><a href="index.html#work" aria-current="page">work</a></li>
+        <li><a href="About.html">about</a></li>
+        <li class="hide-sm"><a href="https://drive.google.com/file/d/1AveoptPHp1-q52pO3ydA9Q-p1F_3DOo4/view?usp=sharing" target="_blank" rel="noopener">resume <span class="ext" aria-hidden="true">↗</span></a></li>
+        <li><a href="Contact.html">contact</a></li>
+      </ul>
+    </nav>
+  </div></header><nav class="cs-rail" id="cs-rail" aria-label="Case study sections">
+  <ul>
+    <li><a href="#context" data-sec="context">Context</a></li>
+    <li><a href="#audit" data-sec="audit">Existing problems</a></li>
+    <li><a href="#frame" data-sec="frame">The reframe</a></li>
+    <li><a href="#story" data-sec="story">Storyboards</a></li>
+    <li><a href="#log" data-sec="log">Build log</a></li>
+    <li><a href="#screens" data-sec="screens">What testers said</a></li>
+    <li><a href="#next" data-sec="next">What I took from it</a></li>
+    <li><a href="#see-next" data-sec="see-next">See next</a></li>
+  </ul></nav><main class="cs" id="top"><div class="sc-host"><div class="" data-gx="os" style="display: contents;"><div class="" style="display: contents;"><div class="cs-col">
+    <div class="cs-cover lp-media lp-media--mock os-cover gx gx-sweep">
+      <img class="gx-art" src="assets/gx/art-bottles.webp" alt="" aria-hidden="true" style="width: 47.6%; height: auto; left: 46.4%;">
+      <span class="lp-phone" role="img" aria-label="OnSkin on an iPhone, scanning a shelf and marking the products that suit you" style="width: 23.4%; height: auto; left: 34.8%; bottom: -19.1%; position: absolute;"><img src="assets/onskin/scan-screen.webp" alt=""></span>
+    </div>
+
+    <div class="cs-head">
+      <div>
+        <p class="cs-flag">OnSkin · UX researcher and designer</p>
+        <h1 class="cs-title">Redesigning skincare from shelf to stock, with products compared at a glance</h1>
+        <dl class="cs-meta">
+          <div class="wide"><dt>Role</dt><dd>Sole UX researcher and designer. I ran the interviews and the usability sessions, then designed everything they pointed at.</dd></div>
+          <div><dt>Duration</dt><dd>Nov 2024 to Jan 2025</dd></div>
+        </dl>
+      </div>
+      <div>
+        <p class="cs-summary">OnSkin could read a product's ingredients and tell you whether it suited your skin. In front of a shelf of ten, that took three to five minutes and no comparison at the end of it, so people gave up mid-aisle. So I stopped designing a scanner and designed the routine instead: the whole loop a product goes through once it is in someone's hands.</p>
+        <ul class="cs-pills" aria-label="Topics"><li>Mobile</li><li>AI scanning</li><li>UX research</li></ul>
+        <a class="cs-skip" href="#frame"><i aria-hidden="true">↓</i>Skip to solution</a>
+      </div>
+    </div>
+
+    <section class="cs-sec" id="context" aria-labelledby="ctx-h" style="margin-top: var(--s-7);">
+    <p class="cs-label" id="ctx-h">Context</p>
+    <div class="cs-two" style="margin-top: 0px;">
+      <div>
+        <h2>The problem</h2>
+        <p>OnSkin read one bottle at a time. In front of a shelf of ten that took <em>three to five minutes</em> and ended with a rating, not a comparison, so <em>shoppers gave up mid-aisle</em> and the app had nothing to say once the product was bought.</p>
+      </div>
+      <div>
+        <h2>The solution</h2>
+        <p>I redesigned it around the whole routine: <em>scan the shelf in one pass</em>, answer which of these suits you with a reason per claim, then <em>track stock and expiry</em> and <em>generate usage guidance</em> from everything already owned.</p>
+      </div>
+    </div>
+    <p class="cs-label" style="margin-top: var(--s-7);">Impact</p>
+      <div class="cs-impact">
+        
+        <div><b style="color: rgb(95, 162, 54);">85%</b><span>less time scanning, 3 to 5 min → 30 sec, five products</span></div><div><b style="color: rgb(95, 162, 54);">3 features</b><span>shipped as one platform</span></div>
+        <div><b style="color: rgb(95, 162, 54);">past checkout</b><span>where no competitor went</span></div>
+        
+        
+        
+      </div>
+    <p class="cs-label" style="margin-top: var(--s-7);">Original vs final</p>
+    <div class="cs-side">
+      <div class="cs-cmp" style="--ar: 4/5;">
+        <div class="cs-cmp-a"><img class="mock mock--phone" src="assets/mock/onskin-before-single-scan-r2.webp" alt="Original: the original OnSkin scanner narrowing down a single product" loading="lazy" data-zoom=""></div>
+        <div class="cs-cmp-b"><img class="mock mock--phone" src="assets/mock/onskin-after-multi-scan-r3.webp" alt="Final version: the redesigned scan reading every product in frame with skin-match labels" loading="lazy" data-zoom=""></div>
+        <span class="cs-cmp-tag a" data-om-label="Original">Original</span><span class="cs-cmp-tag b">Redesigned</span>
+        <span class="cs-cmp-line" aria-hidden="true"></span>
+        <input class="cs-cmp-range" type="range" min="0" max="100" aria-label="Drag to compare the original and final version of the scan" value="50">
+        <span class="cs-cmp-knob" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l-6 6 6 6M15 6l6 6-6 6"></path></svg></span>
+      </div>
+      <div>
+        <h3>Point at the shelf, get a verdict on all of it</h3>
+        <p>One pass over the shelf, every bottle labelled, a comparison at the end of it.</p>
+      </div>
+    </div>
+  </section>
+  </div><div><hr class="bleed-rule"></div><section class="wrap band" id="audit" aria-labelledby="audit-h" style="padding-top: var(--s-6);">
+  <p class="cs-label">EXISTING PROBLEMS</p>
+  <div class="cs-st"><h2 id="audit-h">Three ways the old screens failed the shopper</h2><p>I walked the existing app through a real shop before touching anything. It failed in three places,
+      and every one of them was about the routine rather than the ingredient list.</p></div>
+  <div class="grid reveal-stagger" style="margin-top: var(--s-5); row-gap: var(--s-5); align-items: start;">
+    <figure class="col-4" style="margin: 0px;">
+      <div class="plate" style="aspect-ratio: 304 / 430; height: auto; display: flex; align-items: center; justify-content: center;"><img class="mock mock--phone-sm" src="assets/mock/onskin-v1-convenience-pair.webp" alt="Original app in two phones: scanning one product at a time, then a No Matches Found dead end" loading="lazy" data-zoom="" style="max-height: 100%; object-fit: contain;"><span class="spark" aria-hidden="true"></span></div><span class="fig">fig. 06 · one bottle per scan</span>
+      <figcaption style="margin-top: var(--s-3);">
+        <p class="t-micro" style="margin: 0px; color: var(--accent); letter-spacing: 0.1em;">Convenience</p>
+        <p class="t-h3" style="margin: 6px 0px 0px; color: rgb(95, 162, 54);">One bottle per scan, and a dead end when it misses</p>
+        <p class="t-small" style="margin: var(--s-2) 0 0; color: var(--ink-2);">Three to five minutes to work through a shelf of ten, ending in "No matches found" with nothing to compare. Shoppers gave up mid-aisle.</p>
+      </figcaption>
+    </figure>
+    <figure class="col-4" style="margin: 0px;">
+      <div class="plate" style="aspect-ratio: 304 / 430; height: auto; display: flex; align-items: center; justify-content: center;"><img class="mock mock--phone-sm" src="assets/mock/onskin-v1-information-r2.webp" alt="Original product details screen showing a safety rating and ingredient list" loading="lazy" data-zoom="" style="max-width: 100%;"><span class="spark" aria-hidden="true"></span></div><span class="fig">fig. 07 · ingredients only</span>
+      <figcaption style="margin-top: var(--s-3);">
+        <p class="t-micro" style="margin: 0px; color: var(--accent); letter-spacing: 0.1em;">Information</p>
+        <p class="t-h3" style="margin: 6px 0px 0px; color: rgb(95, 162, 54);">An ingredient list is not an answer</p>
+        <p class="t-small" style="margin: var(--s-2) 0 0; color: var(--ink-2);">A number, a rating and a list of chemicals. Nothing about whether to buy it, when to use it, or what it clashes with.</p>
+      </figcaption>
+    </figure>
+    <figure class="col-4" style="margin: 0px;">
+      <div class="plate" style="aspect-ratio: 304 / 430; height: auto; display: flex; align-items: center; justify-content: center;"><img class="mock mock--phone-sm" src="assets/mock/onskin-v1-suggestions-r2.webp" alt="Original match screen saying not a match with warnings and no alternatives" loading="lazy" data-zoom="" style="max-width: 100%;"><span class="spark" aria-hidden="true"></span></div><span class="fig">fig. 08 · a dead-end verdict</span>
+      <figcaption style="margin-top: var(--s-3);">
+        <p class="t-micro" style="margin: 0px; color: var(--accent); letter-spacing: 0.1em;">Suggestions</p>
+        <p class="t-h3" style="margin: 6px 0px 0px; color: rgb(95, 162, 54);">A verdict with nowhere to go</p>
+        <p class="t-small" style="margin: var(--s-2) 0 0; color: var(--ink-2);">"Not a match", a wall of warnings, and no alternative to move to. The app closed the question instead of answering it.</p>
+      </figcaption>
+    </figure>
+  </div>
+
+  <div class="grid reveal" style="margin-top: var(--s-5); row-gap: var(--s-4);">
+    <div class="col-6">
+      <p class="t-micro" style="margin: 0px; color: var(--ink-3); letter-spacing: 0.1em;">What the aisle actually asks</p>
+      <ul style="list-style: none; margin: var(--s-3) 0 0; padding: 0px; display: grid; gap: var(--s-2);">
+        <li class="t-body" style="color: var(--ink-2);">Ten products in view, all plausible, all at once.</li>
+        <li class="t-body" style="color: var(--ink-2);">A decision in under a minute, standing up, one hand full.</li>
+        <li class="t-body" style="color: var(--ink-2);">"Which of these", not "is this one safe".</li>
+        <li class="t-body" style="color: var(--ink-2);">And then: how do I use it, and when does it expire.</li>
+      </ul>
+    </div>
+    <div class="col-6">
+      <p class="t-micro" style="margin: 0px; color: var(--accent); letter-spacing: 0.1em;">What OnSkin v1 answered</p>
+      <ul style="list-style: none; margin: var(--s-3) 0 0; padding: 0px; display: grid; gap: var(--s-2);">
+        <li class="t-body" style="color: var(--ink-2);">One product per scan, three to five minutes for the shelf.</li>
+        <li class="t-body" style="color: var(--ink-2);">A rating and an ingredient list, no comparison between them.</li>
+        <li class="t-body" style="color: var(--ink-2);">"Not a match", with no alternative offered.</li>
+        <li class="t-body" style="color: var(--ink-2);">Nothing at all once the bottle was bought.</li>
+      </ul>
+    </div>
+  </div>
+
+  <p class="t-h3 reveal" style="margin: var(--s-5) 0 0; max-width: none; color: var(--ink); text-align: center;">
+    All three failures share one cause: the app stopped at choosing a product. Skincare is buying, using
+    and storing too, and it served none of those.
+  </p>
+  </section><div><hr class="bleed-rule"></div><section class="wrap band" id="frame" aria-labelledby="frame-h" style="padding-top: var(--s-6);">
+  <div class="grid">
+    <div class="col-6 reveal">
+      <p class="cs-label">the reframe</p>
+  <div class="cs-st"><h2 id="frame-h" style="text-align: left; color: var(--ink, #17181a);">The gap was never product choice, <em>it was the whole lifecycle</em></h2></div>
+      <p class="t-body" style="margin: var(--s-3) 0 0; color: var(--ink-2);">
+        Affinity mapping the interviews grouped every pain into four stages of one process: the skin
+        problem itself, selecting products, using them, and storing them. Three of those four had no
+        support in the app at all.
+      </p>
+      <p class="t-micro ink3" style="margin: var(--s-4) 0 var(--s-2); letter-spacing: 0.1em; font-size: 20px; color: rgb(95, 162, 54);">The skincare routine, end to end</p>
+      <ol style="list-style: none; display: flex; flex-wrap: wrap; gap: var(--s-2) var(--s-3); align-items: center; margin: 0px; padding: 0px;">
+        <li class="t-h3" style="margin: 0px;">Compare</li>
+        <li class="t-h3" aria-hidden="true" style="margin: 0px; color: var(--accent);">→</li>
+        <li class="t-h3" style="margin: 0px;">Buy</li>
+        <li class="t-h3" aria-hidden="true" style="margin: 0px; color: var(--accent);">→</li>
+        <li class="t-h3" style="margin: 0px;">Apply</li>
+        <li class="t-h3" aria-hidden="true" style="margin: 0px; color: var(--accent);">→</li>
+        <li class="t-h3" style="margin: 0px;">Store</li>
+      </ol>
+      <p class="t-small" style="margin: var(--s-2) 0 0; color: var(--ink-2); font-size: 17px;">
+        The old app only served the first step. Every decision below is about holding the other three.
+      </p>
+    </div>
+    <div class="col-6 reveal" style="align-self: center;">
+      <div class="plate"><img class="shot" src="assets/onskin/affinity-map.png" alt="Affinity map grouping interview findings into skin problems and needs, selecting products, using products and storing products"><span class="spark" aria-hidden="true"></span></div><span class="fig">fig. 01 · the affinity map</span>
+      <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-start; gap: 8px; margin-top: var(--s-3);">
+        <span class="chip">affinity mapping</span>
+        <span class="chip">C-BOX prioritisation</span>
+        <span class="chip">iterative usability testing</span>
+        <span class="chip">information architecture</span>
+      </div>
+      
+    </div>
+  </div>
+
+  <div class="grid reveal" style="margin-top: var(--s-6);">
+    <div class="col-6" style="align-self: center;">
+      <h3 class="t-h3" style="margin: 0px;">Then a C-BOX decided which ideas were worth building</h3>
+      <p class="t-body" style="margin: var(--s-3) 0 0; color: var(--ink-2);">
+        The lifecycle told me where the pain was. The C-BOX told me what to do about it: every idea plotted
+        critical against feasible, and only the top-right corner survived.
+      </p>
+    </div>
+    <div class="col-6">
+      <div class="plate"><img class="shot" src="assets/onskin/cbox.png" alt="C-BOX grid plotting feature ideas against critical and feasible axes"><span class="spark" aria-hidden="true"></span></div><span class="fig">fig. 02 · the C-BOX</span>
+      
+    </div>
+  </div></section><div><hr class="bleed-rule"></div></div></div></div><div class="sc-host"><div class="" data-gx="os" style="display: contents;"><div class="" style="display: contents;"><section class="wrap band" id="story" aria-labelledby="story-h" style="padding-top: var(--s-6);">
+  <p class="cs-label">storyboards</p>
+  <div class="cs-st"><h2 id="story-h">I drew Jollie's day before I drew a single screen</h2><p>Storyboarding was the cheapest way to kill bad ideas. Drawing the moment before drawing the screen forced every feature to name the failure it prevents.</p></div>
+
+  <div class="reveal-stagger" style="margin-top: var(--s-5); display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: var(--s-4); align-items: start;">
+    <figure style="margin: 0px;">
+      <img class="shot" src="assets/onskin/sketch-shopping.png" alt="Four-panel storyboard: Jollie facing a shelf of options, scanning, comparing, buying" style="display: block; margin: 0px;"><span class="fig">fig. 03 · in the shop</span>
+      <figcaption class="t-small" style="margin-top: var(--s-2); color: var(--ink-2);"><strong style="color: var(--ink); font-weight: 500;">In the shop.</strong> Too many options, no comparative context. <br><br>Decision: scan the whole shelf in one pass</figcaption>
+    </figure>
+    <figure style="margin: 0px;">
+      <img class="shot" src="assets/onskin/sketch-stock.png" alt="Four-panel storyboard: adding a product to stock, expiry recorded, reminder six months later, product thrown away" style="display: block; margin: 0px;"><span class="fig">fig. 04 · six months later</span>
+      <figcaption class="t-small" style="margin-top: var(--s-2); color: var(--ink-2);"><strong style="color: var(--ink); font-weight: 500;">Six months later.</strong> The reaction comes from the bottle she forgot. <br><br>Decision: track stock and expiry automatically<br></figcaption>
+    </figure>
+    <figure style="margin: 0px;">
+      <img class="shot" src="assets/onskin/sketch-usage.png" alt="Three-panel storyboard: not knowing how to use the product, the app suggesting sequence and amount, remembering sunscreen" style="display: block; margin: 0px;"><span class="fig">fig. 05 · at the mirror</span>
+      <figcaption class="t-small" style="margin-top: var(--s-2); color: var(--ink-2);"><strong style="color: var(--ink); font-weight: 500;">At the mirror.</strong> Right product, wrong order and amount. <br><br>Decision: generate guidance from her whole shelf, not the bottle in hand</figcaption>
+    </figure>
+  </div></section><div><hr class="bleed-rule"></div><section class="wrap band" id="log" aria-labelledby="log-h" style="padding-top: var(--s-6);">
+  <p class="cs-label">build log</p>
+  <div class="cs-st"><h2 id="log-h">Four decisions, <em>and what each one changed</em></h2></div>
+
+  <div class="reveal-stagger" style="margin-top: var(--s-5);">
+    <div class="grid" style="row-gap: var(--s-3); padding: var(--s-5) 0;">
+      <div class="col-5" style="display: flex; flex-direction: column; justify-content: center;">
+        <p class="t-micro" style="margin: 0px; color: var(--accent); letter-spacing: 0.1em;">Decision 1 · scan in parallel</p>
+        <h3 class="t-h3" style="margin: var(--s-2) 0 0;">The camera reads every bottle in frame, not one at a time</h3>
+        <ul style="list-style: none; margin: var(--s-3) 0 0; padding: 0px; display: grid; gap: 8px;">
+          <li class="t-small" style="color: var(--ink-2); padding-left: 16px; position: relative;"><span aria-hidden="true" style="position: absolute; left: 0px; color: var(--accent);">·</span> Five products read in <strong style="color: var(--ink); font-weight: 500;">30 seconds</strong>, down from 3 to 5 minutes.</li>
+          <li class="t-small" style="color: var(--ink-2); padding-left: 16px; position: relative;"><span aria-hidden="true" style="position: absolute; left: 0px; color: var(--accent);">·</span> <strong style="color: var(--ink); font-weight: 500;">85%</strong> less time in the aisle per shelf.</li>
+          <li class="t-small" style="color: var(--ink-2); padding-left: 16px; position: relative;"><span aria-hidden="true" style="position: absolute; left: 0px; color: var(--accent);">·</span> One pass replaces ten scans, and the comparison comes with it.</li>
+        </ul>
+        
+      </div>
+      <div class="col-7" style="align-self: center;">
+        <div class="plate"><img class="shot" src="assets/onskin/scan-multi.png" alt="Multi-product scan labelling every bottle in frame" style="width: min(100%, 300px);"><span class="spark" aria-hidden="true"></span></div><span class="fig">fig. 09 · scanning the shelf</span>
+      </div>
+    </div>
+    <div class="grid" style="row-gap: var(--s-3); padding: var(--s-5) 0; border-top: 1px solid var(--rule);">
+      <div class="col-5" style="display: flex; flex-direction: column; justify-content: center;">
+        <p class="t-micro" style="margin: 0px; color: var(--accent); letter-spacing: 0.1em;">Decision 2 · compare, then save</p>
+        <h3 class="t-h3" style="margin: var(--s-2) 0 0;">Products are compared side by side</h3>
+        <ul style="list-style: none; margin: var(--s-3) 0 0; padding: 0px; display: grid; gap: 8px;">
+          <li class="t-small" style="color: var(--ink-2); padding-left: 16px; position: relative;"><span aria-hidden="true" style="position: absolute; left: 0px; color: var(--accent);">·</span> <strong style="color: var(--ink); font-weight: 500;">Compare</strong> puts the scanned products side by side, so the question becomes "which of these", not "is this one safe".</li>
+          <li class="t-small" style="color: var(--ink-2); padding-left: 16px; position: relative;"><span aria-hidden="true" style="position: absolute; left: 0px; color: var(--accent);">·</span> Every product carries a <strong style="color: var(--ink); font-weight: 500;">skin-match score</strong> with a reason per claim.</li>
+          <li class="t-small" style="color: var(--ink-2); padding-left: 16px; position: relative;"><span aria-hidden="true" style="position: absolute; left: 0px; color: var(--accent);">·</span> The verdict, "these products suit you", sits above the ingredient list, so the list is reference, not the decision.</li>
+          <li class="t-small" style="color: var(--ink-2); padding-left: 16px; position: relative;"><span aria-hidden="true" style="position: absolute; left: 0px; color: var(--accent);">·</span> <strong style="color: var(--ink); font-weight: 500;">Save comparison for later</strong> keeps the shortlist, so she can leave the aisle and decide at home. <strong style="color: var(--ink); font-weight: 500;">Change products</strong> swaps one item without rescanning the shelf.</li>
+        </ul>
+        
+      </div>
+      <div class="col-7" style="align-self: center;">
+        <div class="plate"><img class="shot" src="assets/onskin/verdict-skinmatch.png" alt="Skin match comparison of two products with per-claim reasons" style="width: min(100%, 300px);"><span class="spark" aria-hidden="true"></span></div><span class="fig">fig. 10 · the skin match</span>
+      </div>
+    </div>
+    <div class="grid" style="row-gap: var(--s-3); padding: var(--s-5) 0; border-top: 1px solid var(--rule);">
+      <div class="col-5" style="display: flex; flex-direction: column; justify-content: center;">
+        <p class="t-micro" style="margin: 0px; color: var(--accent); letter-spacing: 0.1em;">Decision 3 · own the shelf at home</p>
+        <h3 class="t-h3" style="margin: var(--s-2) 0 0;">The product continues past purchase, into stock and expiry</h3>
+        <ul style="list-style: none; margin: var(--s-3) 0 0; padding: 0px; display: grid; gap: 8px;">
+          <li class="t-small" style="color: var(--ink-2); padding-left: 16px; position: relative;"><span aria-hidden="true" style="position: absolute; left: 0px; color: var(--accent);">·</span> Expiry tracked from purchase date and period-after-opening, per product type.</li>
+          <li class="t-small" style="color: var(--ink-2); padding-left: 16px; position: relative;"><span aria-hidden="true" style="position: absolute; left: 0px; color: var(--accent);">·</span> Restock and throw-away alerts land <strong style="color: var(--ink); font-weight: 500;">before</strong> the product turns.</li>
+          <li class="t-small" style="color: var(--ink-2); padding-left: 16px; position: relative;"><span aria-hidden="true" style="position: absolute; left: 0px; color: var(--accent);">·</span> <strong style="color: var(--ink); font-weight: 500;">0 of 7</strong> competitor apps did anything after checkout.</li>
+        </ul>
+        
+      </div>
+      <div class="col-7" style="align-self: center;">
+        <div class="plate"><img class="shot" src="assets/onskin/screens-stock.png" alt="Add to stock flow with expiry and restock reminders" style="width: min(100%, 600px);"><span class="spark" aria-hidden="true"></span></div><span class="fig">fig. 11 · into stock</span>
+      </div>
+    </div>
+    <div class="grid" style="row-gap: var(--s-3); padding: var(--s-5) 0; border-top: 1px solid var(--rule);">
+      <div class="col-5" style="display: flex; flex-direction: column; justify-content: center;">
+        <p class="t-micro" style="margin: 0px; color: var(--accent); letter-spacing: 0.1em;">Decision 4 · routine, not product</p>
+        <h3 class="t-h3" style="margin: var(--s-2) 0 0;">Usage guidance comes from the whole shelf, not the bottle in hand</h3>
+        <ul style="list-style: none; margin: var(--s-3) 0 0; padding: 0px; display: grid; gap: 8px;">
+          <li class="t-small" style="color: var(--ink-2); padding-left: 16px; position: relative;"><span aria-hidden="true" style="position: absolute; left: 0px; color: var(--accent);">·</span> Sequence, amount and timing generated from the user's whole stock list.</li>
+          <li class="t-small" style="color: var(--ink-2); padding-left: 16px; position: relative;"><span aria-hidden="true" style="position: absolute; left: 0px; color: var(--accent);">·</span> Interaction warnings across products, not per bottle.</li>
+          <li class="t-small" style="color: var(--ink-2); padding-left: 16px; position: relative;"><span aria-hidden="true" style="position: absolute; left: 0px; color: var(--accent);">·</span> Sunscreen and clashing actives are flagged at the moment of use.</li>
+        </ul>
+        
+      </div>
+      <div class="col-7" style="align-self: center;">
+        <div class="plate"><img class="shot" src="assets/onskin/usage-when.png" alt="When to use: sequence, amount and cautions for the product" style="width: min(100%, 300px);"><span class="spark" aria-hidden="true"></span></div><span class="fig">fig. 12 · when to use</span>
+      </div>
+    </div>
+  </div></section><div><hr class="bleed-rule"></div><section class="wrap band" id="screens" aria-labelledby="screens-h" style="padding-top: var(--s-6);">
+  <p class="cs-label">what testers said</p>
+  <div class="cs-st"><h2 id="screens-h">Two sessions, <em>one verdict each</em></h2></div>
+  <div class="quoteplate reveal" style="margin-top: var(--s-4);">
+    <div class="quotecard">
+      <div class="grid" style="row-gap: var(--s-5);">
+        <div class="col-6">
+          <p class="t-h3" style="margin: 0px;">"I will use it more often since I won't need to scan products one by one."</p>
+          <p class="t-micro ink3" style="margin: var(--s-3) 0 0;">P1, usability session</p>
+        </div>
+        <div class="col-6">
+          <p class="t-h3" style="margin: 0px;">"I love that it reminds me when to throw away expired products. I always got allergies because of that."</p>
+          <p class="t-micro ink3" style="margin: var(--s-3) 0 0;">P2, usability session</p>
+        </div>
+      </div>
+    </div>
+  </div>
+  <span class="fig">fig. 13 · what testers said</span></section><div><hr class="bleed-rule"></div><section class="wrap band" id="next" aria-labelledby="next-h" style="padding-top: var(--s-6);">
+  <div class="grid">
+    <div class="col-7 reveal">
+      <p class="cs-label">what I took from it</p>
+  <div class="cs-st"><h2 id="next-h" style="text-align: left;">AI's value here was context, <em>not retrieval</em></h2></div>
+      <p class="t-body" style="margin: var(--s-3) 0 0; color: var(--ink-2);">
+        Ingredient data mattered, it just was not the missing piece. What people could not get anywhere was
+        context: what to do on a Tuesday night with the four bottles they already own. Every feature also
+        feeds the next one, so more stock means better guidance, which makes stock worth keeping current.
+      </p>
+      <p class="t-body" style="margin: var(--s-3) 0 0; color: var(--ink-2);">
+        Open and honest: two participants is thin evidence for three feature sets. The next round is a
+        two-week diary study on whether people keep their stock list accurate once the novelty wears off.
+      </p>
+      <div style="display: flex; gap: var(--s-3); flex-wrap: wrap; margin-top: var(--s-4);">
+        <a class="btn" href="Contact.html">Tell me where this breaks <span aria-hidden="true">→</span></a>
+        <a class="btn btn--outline" href="index.html#work">Back to the work</a>
+      </div>
+    </div>
+    <div class="col-5 reveal" style="display: flex; flex-direction: column; align-items: flex-end; gap: 8px; justify-content: flex-end;">
+      <span class="chip">mobile UX</span>
+      <span class="chip">information architecture</span>
+      <span class="chip">consumer health</span>
+      <span class="chip">explainable AI</span>
+    </div>
+  </div></section><div class="cs-col">
+    <section class="cs-next" id="see-next" aria-labelledby="sn-h">
+      <p class="cs-label" id="sn-h">See next</p>
+      <div class="cs-fan">
+        <a class="lp-card" tabindex="-1" aria-hidden="true" data-gx="cs" href="CogniSpeakCommunity.html">
+          <div class="lp-media lp-media--photo" style="aspect-ratio: 16 / 10;">
+            <img src="assets/csc/community-thumb.webp" alt="The CogniSpeak community edition: a participant's invitation on an iPad, and the staff console on a laptop sending invitations and tracking who has started">
+            
+            <span class="lp-tags" aria-hidden="true"><span>Service system</span><span>Field testing</span><span>Admin portal</span></span>
+          </div>
+          <h3 class="lp-cap">CogniSpeak Service: redesigning screening experience at community with clinicians</h3>
+        </a>
+        <a class="lp-card" data-gx="cs" href="CogniSpeak.html">
+          <div class="lp-media lp-media--csb gx gx-bloom" style="aspect-ratio: 16 / 10;">
+      <div class="csb-scene" role="img" aria-label="AI CogniSpeak: the shopping grid with ingredient tiles, the cart walking a route to the till, and the listening microphone">
+      <div class="csb-grid">
+      <svg class="csb-path" viewBox="0 0 600 400" preserveAspectRatio="none"><path d="M50 350 L50 250 L350 250 L350 50 L520 50"></path></svg>
+      <img src="assets/csb/tile-orange.png" alt="" style="grid-area: 1 / 2;"><img src="assets/csb/tile-apple.png" alt="" style="grid-area: 1 / 3;"><img src="assets/csb/tile-till.png" alt="" style="grid-area: 1 / 6;"><img src="assets/csb/tile-tomato.png" alt="" style="grid-area: 2 / 1;"><img src="assets/csb/tile-carrot.png" alt="" style="grid-area: 2 / 2;"><img src="assets/csb/tile-beef.png" alt="" style="grid-area: 2 / 4;"><img src="assets/csb/tile-chicken.png" alt="" style="grid-area: 2 / 5;"><img src="assets/csb/tile-egg.png" alt="" style="grid-area: 3 / 5;"><img src="assets/csb/tile-cheese.png" alt="" style="grid-area: 3 / 6;"><img src="assets/csb/tile-salt.png" alt="" style="grid-area: 4 / 3;"><img src="assets/csb/tile-fish.png" alt="" style="grid-area: 4 / 5;"><img src="assets/csb/tile-shrimp.png" alt="" style="grid-area: 4 / 6;">
+      <img class="cart" src="assets/csb/cart.png" alt="" style="grid-area: 4 / 1;">
+      </div>
+      <div class="csb-panel">
+      <span class="csb-ask">請收集所需食材</span>
+      <span class="csb-bar"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="20" r="1.5"></circle><circle cx="18" cy="20" r="1.5"></circle><path d="M2 3h3l2.6 12.4a1.6 1.6 0 0 0 1.6 1.3h8.6a1.6 1.6 0 0 0 1.6-1.2L22 7H6"></path></svg>購物車</span>
+      <div class="csb-mic"><b>聆聽中</b><span class="csb-ring"><svg viewBox="0 0 24 24" fill="none" stroke="#59AE5D" stroke-width="2.2" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3" fill="#59AE5D"></rect><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21"></path></svg></span></div>
+      </div>
+      </div>
+            
+            <span class="lp-tags" aria-hidden="true"><span>Voice UI</span><span>Cognitive screening</span><span>Product &amp; UX</span></span>
+          </div>
+          <h3 class="lp-cap">CogniSpeak Test: running clinician’s tests without the clinician</h3>
+        </a>
+      </div>
+    </section>
+  </div></div></div></div></main><footer class="lp-foot">
+  <div class="lp-wrap">
+    <div class="lp-foot-grid">
+      <div>
+        <h2><span class="hi-name">Design</span> is better <br>when it <span class="hi-name">listens</span></h2>
+        <p>Researched in clinics and community centres, prototyped with AI in the loop, and tested with the people it is for.</p>
+        <p class="clock" data-clock="">© Wendy Wong | Hong Kong</p>
+      </div>
+      <div class="lp-foot-cta">
+        <p class="k">Say hi</p>
+        <a class="big" href="mailto:wenwong1124@gmail.com">Let’s talk digital health →</a>
+      </div>
+    </div>
+    <ul class="lp-foot-links">
+      <li class="k">Elsewhere</li>
+      <li><a href="https://www.linkedin.com/in/wendy-wong-512918174/" rel="me noopener" target="_blank">LinkedIn ↗</a></li>
+      <li><a href="https://github.com/wenwong1124-commits" rel="me noopener" target="_blank">GitHub ↗</a></li>
+      <li><a href="https://drive.google.com/file/d/1AveoptPHp1-q52pO3ydA9Q-p1F_3DOo4/view?usp=sharing" target="_blank" rel="noopener">Resume ↗</a></li>
+      <li><a href="mailto:wenwong1124@gmail.com">Email ↗</a></li>
+    </ul>
+    <a class="mt-peek" href="mailto:wenwong1124@gmail.com?subject=Let%E2%80%99s%20matcha" aria-label="Let’s matcha: email me">
+      <span class="mt-note" aria-hidden="true">Let’s matcha!<svg class="mt-arrow" viewBox="0 0 70 64" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6 C 30 2, 52 14, 54 50"></path><path d="M44 42 L54 54 L62 41"></path></svg></span>
+      <img src="assets/matcha-heart.webp" alt="" draggable="false">
+    </a>
+  </div></footer></div></div></div>
+<script src="assets/boot-about.js"></script>
+<script src="assets/boot-onskin.js"></script>
+<script src="assets/cursor.js"></script>
+<script>
+(function(){
+  var raf=0;
+  function set(){
+    raf=0;
+    var d=document.documentElement;
+    var max=(d.scrollHeight-window.innerHeight)||1;
+    var p=Math.min(1,Math.max(0,window.scrollY/max));
+    d.style.setProperty('--scrollprog',p.toFixed(4));
+  }
+  function onScroll(){ if(!raf) raf=requestAnimationFrame(set); }
+  addEventListener('scroll',onScroll,{passive:true});
+  addEventListener('resize',onScroll);
+  set();
+})();
+</script>
+<script src="assets/site-v2.js"></script>
+<script src="assets/hero-orbit.js"></script>
+</body>
+</html>

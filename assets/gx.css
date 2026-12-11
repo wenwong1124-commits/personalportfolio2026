@@ -1,0 +1,353 @@
+@import url('https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&display=swap');
+/* Grain gradients for case studies.
+   Each case keeps its product colour (data-gx sets --k key, --k2 soft, --k3 a
+   companion tint, --pl the pale ground). A pattern is soft blurred colour on a
+   ::before layer, with film grain and dust on ::after; content sits above both.
+   Eight patterns: bloom, orbs, dots, ribbon, glow, rings, sweep, haze. */
+
+[data-gx="cs"]{ --k:#59AE5D; --k2:#9FD6A2; --k3:#D7EDA6; --pl:#F2F8F2 }
+[data-gx="de"]{ --k:#E89B1C; --k2:#F2C46B; --k3:#F6BFA4; --pl:#FDF5E6 }
+[data-gx="hs"]{ --k:#6C8BE6; --k2:#B8C8F8; --k3:#F6A28A; --pl:#F0F4FE }
+[data-gx="hk"]{ --k:#EF7233; --k2:#F7A57A; --k3:#F9D7A6; --pl:#FDF2EB }
+[data-gx="os"]{ --k:#1E2A5A; --k2:#5FA236; --k3:#A9D58A; --pl:#F2F6EC }
+
+.gx{ position:relative; isolation:isolate; overflow:hidden; background:var(--pl) }
+/* the ground is a rendered airbrush wash per case (gx/wash-*.webp): soft blobs, dissolved, grained.
+   Pattern classes reuse it with a different crop, flip or scale, so no two places look the same. */
+.gx::before{ content:""; position:absolute; inset:0; z-index:-2; pointer-events:none;
+  background:var(--pl) center / cover no-repeat; transform:var(--gxt, scale(1)); transform-origin:center; opacity:.65;
+  transition:transform 1.2s cubic-bezier(.2,.7,.2,1) }
+.gx::after{ content:""; position:absolute; inset:0; z-index:-1; pointer-events:none;
+  background:url(grain.png), url(dust.png); background-size:160px, 420px;
+  mix-blend-mode:soft-light; opacity:.23 }
+[data-gx="cs"] .gx::before, [data-gx="cs"].gx::before{ background-image:url(gx/wash-cs.webp) }
+[data-gx="de"] .gx::before, [data-gx="de"].gx::before{ background-image:url(gx/wash-de.webp) }
+[data-gx="hs"] .gx::before, [data-gx="hs"].gx::before{ background-image:url(gx/wash-hs.webp) }
+[data-gx="hk"] .gx::before, [data-gx="hk"].gx::before{ background-image:url(gx/wash-hk.webp) }
+[data-gx="os"] .gx::before, [data-gx="os"].gx::before{ background-image:url(gx/wash-os.webp) }
+.gx-bloom{ --gxt:scale(1) }
+.gx-orbs{ --gxt:scaleX(-1) }
+.gx-dots{ --gxt:scale(1.5) translate(-12%, 8%) }
+.gx-ribbon{ --gxt:rotate(180deg) }
+.gx-glow{ --gxt:scaleY(-1) }
+.gx-rings{ --gxt:scale(1.35) translate(10%, -6%) }
+.gx-sweep{ --gxt:scale(-1.2, 1.2) }
+.gx-haze{ --gxt:scale(1.8) }
+
+/* the case illustration: soft vector shapes, dissolved edges, on the wash */
+.gx-art{ display:block; width:100%; height:100%; object-fit:contain }
+.cs-cover--lockup .pic--art{ min-height:300px }
+.cs-cover--lockup .pic--art img{ position:absolute; inset:0; width:100%; height:100%; object-fit:contain; object-position:50% 60%; padding:4% 4% 0 !important; box-sizing:border-box }
+
+/* panels on case pages: the same wash, quieter, a different crop per panel type */
+[data-gx] .cs-panel, [data-gx] .cs-scr, [data-gx] .cs-wall, [data-gx] .stp-media{ position:relative; isolation:isolate; overflow:hidden }
+[data-gx] .cs-panel::before, [data-gx] .cs-scr::before, [data-gx] .cs-wall::before, [data-gx] .stp-media::before{
+  content:""; position:absolute; inset:0; z-index:-2; pointer-events:none; background:var(--pl) center / cover no-repeat; opacity:var(--gxo, .49); transform:var(--gxt, scale(1)) }
+[data-gx="cs"] :is(.cs-panel, .cs-scr, .cs-wall, .stp-media)::before{ background-image:url(gx/wash-cs.webp) }
+[data-gx="de"] :is(.cs-panel, .cs-scr, .cs-wall, .stp-media)::before{ background-image:url(gx/wash-de.webp) }
+[data-gx="hs"] :is(.cs-panel, .cs-scr, .cs-wall, .stp-media)::before{ background-image:url(gx/wash-hs.webp) }
+[data-gx="hk"] :is(.cs-panel, .cs-scr, .cs-wall, .stp-media)::before{ background-image:url(gx/wash-hk.webp) }
+[data-gx="os"] :is(.cs-panel, .cs-scr, .cs-wall, .stp-media)::before{ background-image:url(gx/wash-os.webp) }
+[data-gx] .cs-panel{ --gxo:.36; --gxt:scale(1.6) translate(14%, 10%) }
+[data-gx] .cs-scr{ --gxo:.52; --gxt:scaleX(-1) }
+[data-gx] .cs-wall{ --gxo:.46; --gxt:rotate(180deg) scale(1.2) }
+[data-gx] .stp-media{ --gxo:.52; --gxt:scale(1.4) translate(-10%, -8%) }
+[data-gx] .cs-panel::after, [data-gx] .cs-scr::after, [data-gx] .cs-wall::after, [data-gx] .stp-media::after{
+  content:""; position:absolute; inset:0; z-index:-1; pointer-events:none;
+  background:url(grain.png), url(dust.png); background-size:160px, 420px; mix-blend-mode:soft-light; opacity:.19 }
+
+/* landing cards: the case illustration on its wash */
+.lp-media--art{ display:flex; align-items:center; justify-content:center; padding:4% 6% 0 }
+.lp-media--art > img.gx-art{ width:100%; height:100%; object-fit:contain; object-position:50% 70% }
+
+@media (prefers-reduced-motion:no-preference){
+  .lp-card:hover .gx::before{ transform:var(--gxt, scale(1)) scale(1.06) }
+  .lp-card:hover .gx-art{ transform:translateY(-4px) }
+  .gx-art{ transition:transform .8s cubic-bezier(.2,.7,.2,1) }
+}
+
+/* landing cards with the product: the wash stays, the case illustration drifts in a corner,
+   the real screen sits in front, bleeding off the bottom edge */
+.lp-media--mock{ display:block }
+.lp-media.lp-media--mock > img.gx-art{ position:absolute; z-index:0; width:58%; height:auto; inset:auto -8% auto auto; top:-6%;
+  object-fit:contain; opacity:.9; transform:none }
+.lp-media.lp-media--mock > :is(img,video).lp-shot{ display:block; position:absolute; z-index:1; left:50%; bottom:0; top:auto; width:78%; height:auto; max-height:88%;
+  object-fit:contain; object-position:50% 100%; transform:translateX(-50%); border-radius:12px 12px 0 0; max-width:74%;
+  box-shadow:0 26px 50px -22px rgba(30,30,40,.42), 0 0 0 1px rgba(30,30,40,.06);
+  transition:transform .8s cubic-bezier(.2,.7,.2,1) }
+.lp-media.lp-media--mock > img.lp-shot--tall{ width:auto; height:86%; max-height:none; max-width:70% }
+.lp-media.lp-media--mock > img.lp-shot--phone{ border-radius:22px 22px 0 0; height:88% }
+.lp-media.lp-media--mock > img.lp-shot--device{ width:auto; height:92%; max-height:none; bottom:-14%; border-radius:0; box-shadow:none;
+  filter:drop-shadow(0 22px 30px rgba(60,40,10,.28)) }
+@media (prefers-reduced-motion:no-preference){
+  .lp-card:hover .lp-media.lp-media--mock > :is(img,video).lp-shot{ transform:translateX(-50%) translateY(-6px) }
+  .lp-card:hover .lp-media.lp-media--mock > img.gx-art{ transform:translateY(-4px) rotate(-2deg) }
+}
+
+/* landing card: a real device photo with the product screens mapped into it.
+   The photo (transparent screens) sits on top; each screen is a flat element
+   warped onto its screen with matrix3d, inside a 1586x992 stage that scales
+   to the card width. The phone page scrolls on its own. */
+.lp-media--devices{ container-type:inline-size; display:block; background:#C8D2C2 }
+/* the card is 11:12 and the photo fills it by height (cover); the stage is shifted so
+   both screens (photo x 465 to 1339) sit centred in the crop, 909px of the photo wide */
+.dv-stage{ position:absolute; left:0; top:0; width:1586px; height:992px; transform-origin:0 0;
+  transform:scale(tan(atan2(100cqw, 909.333px))) translateX(-447.333px) }
+.dv-scr{ position:absolute; left:0; top:0; overflow:hidden; background:#fff; transform-origin:0 0; backface-visibility:hidden }
+.dv-scr img{ display:block; width:100%; height:auto }
+.dv-scr--tab{ width:768px; height:1127px;
+  transform:matrix3d(0.596845,0.102877,0,1.99777e-05,-0.121728,0.586386,0,-2.06928e-05,0,0,1,0,589.817,108.843,0,1) }
+.dv-scr--phone{ width:393px; height:852px;
+  transform:matrix3d(0.498558,0.0951721,0,-2.60359e-05,-0.115705,0.499655,0,-9.10994e-06,0,0,1,0,1131.17,274.191,0,1) }
+.dv-scroll{ padding-top:50px; background:#F7FAF7 }
+.dv-photo{ position:absolute; inset:0; width:1586px; height:992px; z-index:2; pointer-events:none }
+@media (prefers-reduced-motion:no-preference){
+  .dv-scroll{ animation:dv-scroll 37s cubic-bezier(.45,0,.55,1) infinite }
+}
+@keyframes dv-scroll{
+  0%, 8%   { transform:translateY(0) }
+  46%, 54% { transform:translateY(calc(852px - 100%)) }
+  92%, 100%{ transform:translateY(0) }
+}
+/* the phone's status area stays put while the page scrolls under it */
+.dv-scr--phone::after{ content:""; position:absolute; left:0; right:0; top:0; height:58px; z-index:1; pointer-events:none;
+  background:linear-gradient(#F7FAF7 0 44px, rgba(247,250,247,0)) }
+
+/* image-only thumbnails zoom in slightly on hover: plain photos (via .lp-media > img)
+   and the device photo, scaled about its centre */
+.lp-media--photo > img{ object-position:center }
+@media (prefers-reduced-motion:no-preference){
+  .dv-stage{ transition:scale .9s cubic-bezier(.2,.7,.2,1), translate .9s cubic-bezier(.2,.7,.2,1) }
+  .lp-card:hover .dv-stage, .lp-card:focus-visible .dv-stage{ scale:1.035; translate:-1.75cqw -1.909cqw }
+}
+
+/* case studies use the landing page type: headings in Figtree (via --serif), body stays Jost (--sans).
+   Only the font changes; sizes, layout and components are untouched. Figtree has no true italic,
+   so emphasis inside headings stays upright and keeps its colour. */
+[data-gx]{ --serif:"Figtree", var(--sans) }
+[data-gx] :is(h1, h2, h3, h4, .cs-title, .t-display, .t-h1, .t-h2, .t-h3){ letter-spacing:-.015em }
+[data-gx] :is(h1, h2, h3, h4, .cs-title, .t-display, .t-h1, .t-h2, .t-h3) :is(em, i){ font-style:normal }
+[data-gx] .cs-ladder .n{ font-style:normal }
+/* page titles carry the landing hero weight; section headings the landing section weight */
+[data-gx] :is(h1, .cs-title, .t-display, .cs-cover h2, .csb-copy h2){ font-weight:600 }
+[data-gx] :is(h2, h3, h4){ font-weight:500 }
+[data-gx] :is(.cs-cover h2, .csb-copy h2){ font-weight:600 }
+
+/* landing card: a plain looping video, full bleed, same hover zoom as the photo cards */
+.lp-media--video{ background:#111 }
+.lp-media--video > video{ display:block; position:absolute; inset:0; width:100%; height:100%; object-fit:cover; transform:scale(1.03) }
+@media (prefers-reduced-motion:no-preference){
+  .lp-media--video > video{ transition:transform .9s cubic-bezier(.2,.7,.2,1) }
+  .lp-card:hover .lp-media--video > video{ transform:scale(1.066) }
+}
+
+/* landing card: a cut-out collage (transparent PNG) on a soft orange wash */
+.lp-media--collage{ background:radial-gradient(70% 60% at 28% 22%, rgba(255,255,255,.75), rgba(255,255,255,0) 62%),
+  linear-gradient(155deg, #FFF6EF 0%, #FDE4D0 55%, #F9CBA7 100%) }
+.lp-media.lp-media--collage > img{ object-fit:contain; padding:6% 7% 5%; box-sizing:border-box; filter:drop-shadow(0 14px 22px rgba(170,90,30,.16)) }
+
+/* landing card: a screen inside a CSS iPhone (titanium rim, black bezel, dynamic island, side buttons) */
+.lp-media.lp-media--mock > .lp-phone{ position:absolute; z-index:1; left:50%; bottom:5%; height:88%; aspect-ratio:1000/2120;
+  transform:translateX(-50%); box-sizing:border-box; padding:.9% 1%; border-radius:13% / 6.2%;
+  background:#111214; box-shadow:0 0 0 1.5px #8d9096, 0 0 0 3px #2a2b2f, 0 30px 50px -22px rgba(20,25,40,.5);
+  transition:transform .8s cubic-bezier(.2,.7,.2,1) }
+.lp-phone > img{ display:block; width:100%; height:100%; object-fit:cover; object-position:50% 0; border-radius:12.2% / 5.8% }
+.lp-phone::before{ content:""; position:absolute; left:50%; top:2.6%; width:30%; height:3.3%; transform:translateX(-50%);
+  border-radius:999px; background:#000; z-index:2 }
+.lp-phone::after{ content:""; position:absolute; right:-2.6%; top:22%; width:1.6%; height:11%; border-radius:0 3px 3px 0; background:#5e6066 }
+@media (prefers-reduced-motion:no-preference){
+  .lp-card:hover .lp-media.lp-media--mock > .lp-phone{ transform:translateX(-50%) translateY(-6px) }
+}
+
+/* ---------- landing bento: CogniSpeak x3 + Dementia featured 2x2, then rows of three ---------- */
+.lp-grid.lp-grid--feature{ grid-template-columns:repeat(6,minmax(0,1fr)); grid-auto-rows:auto; row-gap:var(--lp-gap); align-items:stretch }
+.lp-grid--feature > .lp-card{ grid-column:span 2; margin-bottom:0 }
+.lp-grid--feature > a.lp-card{ display:flex; flex-direction:column }
+.lp-grid--feature > .lp-card[hidden]{ display:none }
+.lp-grid--feature > .lp-card[data-size="lg"]{ grid-column:span 3 }
+.lp-grid--feature > .lp-card--note{ grid-column:span 2 }
+@media (max-width:1000px){
+  .lp-grid.lp-grid--feature{ grid-template-columns:repeat(2,minmax(0,1fr)) }
+  .lp-grid--feature > .lp-card, .lp-grid--feature > .lp-card[data-size="lg"]{ grid-column:span 1 }
+}
+@media (max-width:640px){ .lp-grid.lp-grid--feature{ grid-template-columns:1fr } }
+/* the device photo in a wide featured card: a 1280px crop that still holds both screens */
+.lp-grid--feature .lp-media--devices .dv-stage{ transform:scale(tan(atan2(100cqw, 1280px))) translateX(-262px) }
+@media (prefers-reduced-motion:no-preference){
+  .lp-grid--feature .lp-card:hover .lp-media--devices .dv-stage{ scale:1.035; translate:-1.75cqw -1.09cqw }
+}
+
+/* landing card: the image agent loop, drawn on a 400x300 stage that scales with the card */
+.lp-media--loop{ container-type:inline-size; display:block }
+.lo-stage{ position:absolute; left:0; top:0; width:400px; height:300px; transform-origin:0 0; transform:scale(tan(atan2(100cqw, 400px)));
+  font-family:"Figtree", var(--sans); color:#1F3A21 }
+.lo-wires{ position:absolute; inset:0; width:400px; height:300px; overflow:visible }
+.lo-wires path{ fill:none; stroke:#59AE5D; stroke-width:2; stroke-linecap:round; stroke-dasharray:5 5 }
+.lo-wires .lo-back{ stroke:#2E7A32; stroke-width:2.2 }
+.lo-chip, .lo-node{ position:absolute; display:flex; align-items:center; gap:7px; background:rgba(255,255,255,.88);
+  box-shadow:0 0 0 1px rgba(46,122,50,.16), 0 10px 22px -14px rgba(30,60,30,.45); -webkit-backdrop-filter:blur(6px); backdrop-filter:blur(6px) }
+.lo-chip svg, .lo-node > svg{ flex:none; width:15px; height:15px; color:#59AE5D }
+.lo-prompt{ left:28px; top:28px; height:30px; padding:0 13px; border-radius:999px; font-size:13px; font-weight:500 }
+.lo-prompt b{ font-weight:700; color:#2E7A32 }
+.lo-agent{ left:24px; top:128px; width:122px; height:56px; padding:0 12px; border-radius:14px }
+.lo-agent > svg{ width:22px; height:22px }
+.lo-node span{ display:flex; flex-direction:column; line-height:1.15 }
+.lo-node b{ font-size:14px; font-weight:700 }
+.lo-node small{ font-size:11px; color:#4E6B50 }
+.lo-grid{ position:absolute; left:194px; top:36px; display:grid; grid-template-columns:repeat(2,88px); gap:10px }
+.lo-tile{ position:relative; display:block; width:88px; height:88px; padding:6px; box-sizing:border-box; border-radius:12px; background:#fff;
+  box-shadow:0 0 0 1px rgba(46,122,50,.12), 0 10px 18px -12px rgba(30,60,30,.4) }
+.lo-tile img{ display:block; width:100%; height:100%; object-fit:contain; border-radius:7px }
+.lo-tile::after{ position:absolute; right:-6px; top:-6px; width:22px; height:22px; border-radius:50%; display:grid; place-items:center;
+  font:700 12px/1 "Figtree", sans-serif; color:#fff; box-shadow:0 0 0 2px #fff }
+.lo-tile.is-keep::after{ content:"\2713"; background:#59AE5D }
+.lo-tile.is-drop::after{ content:"\2715"; background:#D9534F }
+.lo-tile.is-fix::after{ content:"\270E"; background:#E89B1C }
+.lo-review{ left:194px; top:242px; width:186px; height:42px; padding:0 12px; border-radius:999px; gap:0 }
+.lo-review i{ flex:none; width:18px; height:18px; margin-right:-5px; border-radius:50%; box-shadow:0 0 0 2px #fff; background:#9FD6A2 }
+.lo-review i:nth-child(2){ background:#F2C46B } .lo-review i:nth-child(3){ background:#B8C8F8; margin-right:8px }
+.lo-review b{ font-size:13px } .lo-review small{ font-size:10.5px }
+.lo-tag{ position:absolute; left:74px; top:252px; padding:2px 8px; border-radius:999px; background:#2E7A32; color:#fff; font-size:11px; font-weight:600; letter-spacing:.02em }
+@media (prefers-reduced-motion:no-preference){
+  .lo-wires .lo-flow{ animation:lo-walk 1.4s linear infinite }
+  .lo-wires .lo-back{ animation:lo-walk 1.4s linear infinite reverse }
+  .lo-tile{ animation:lo-draft 7s cubic-bezier(.2,.7,.2,1) infinite both }
+  .lo-tile:nth-child(2){ animation-delay:.25s } .lo-tile:nth-child(3){ animation-delay:.5s } .lo-tile:nth-child(4){ animation-delay:.75s }
+  .lo-tile::after{ animation:lo-mark 7s cubic-bezier(.2,.7,.2,1) infinite both }
+  .lo-tile:nth-child(2)::after{ animation-delay:.25s } .lo-tile:nth-child(3)::after{ animation-delay:.5s } .lo-tile:nth-child(4)::after{ animation-delay:.75s }
+  .lo-tile.is-drop{ animation-name:lo-draft-drop }
+  .lp-card:hover .lo-stage .lo-agent{ transform:translateY(-3px) }
+  .lo-agent{ transition:transform .6s cubic-bezier(.2,.7,.2,1) }
+}
+@keyframes lo-walk{ to{ stroke-dashoffset:-20 } }
+@keyframes lo-draft{ 0%{ opacity:0; transform:scale(.82) } 8%, 88%{ opacity:1; transform:scale(1) } 96%, 100%{ opacity:0; transform:scale(.92) } }
+@keyframes lo-draft-drop{ 0%{ opacity:0; transform:scale(.82) } 8%, 38%{ opacity:1; transform:scale(1) } 48%, 88%{ opacity:.38; transform:scale(.94) } 96%, 100%{ opacity:0; transform:scale(.92) } }
+@keyframes lo-mark{ 0%, 30%{ opacity:0; transform:scale(.4) } 38%, 88%{ opacity:1; transform:scale(1) } 96%, 100%{ opacity:0 } }
+.lo-stage .lo-tile img{ position:static !important; inset:auto !important; width:100% !important; height:100% !important; max-width:none !important; padding:0 !important; margin:0 !important; transform:none !important }
+
+/* scene drafts: two illustrated test scenes stacked on the right, review under the agent on the left */
+.lo-stage--scenes .lo-agent{ top:112px; width:124px }
+.lo-stage--scenes .lo-grid{ left:202px; top:12px; grid-template-columns:186px; gap:8px }
+.lo-stage--scenes .lo-tile{ width:186px; height:138px; padding:4px; border-radius:10px }
+.lo-stage--scenes .lo-tile img{ object-fit:cover !important; border-radius:7px }
+.lo-stage--scenes .lo-review{ left:24px; top:228px; width:162px }
+.lo-stage--scenes .lo-tag{ left:-17px; top:189px; transform:rotate(-90deg); transform-origin:center }
+@media (prefers-reduced-motion:no-preference){
+  .lo-stage--scenes .lo-tile:nth-child(2), .lo-stage--scenes .lo-tile:nth-child(2)::after{ animation-delay:.4s }
+}
+
+/* moving links: dashes flow faster and a dot travels along each link, in the direction of the loop */
+.lo-dot{ position:absolute; left:0; top:0; width:7px; height:7px; border-radius:50%; background:#59AE5D; z-index:3;
+  box-shadow:0 0 0 2px rgba(255,255,255,.9), 0 0 10px 2px rgba(89,174,93,.55); offset-anchor:center; offset-rotate:0deg; pointer-events:none }
+.lo-dot--1{ offset-path:path("M84 60 V110") }
+.lo-dot--2{ offset-path:path("M148 140 H200") }
+.lo-dot--3{ offset-path:path("M200 222 H192 V249 H186") }
+.lo-dot--4, .lo-dot--4b{ offset-path:path("M24 249 Q12 249 12 237 V55 Q12 43 24 43 H28"); background:#2E7A32 }
+@media (prefers-reduced-motion:no-preference){
+  .lo-wires .lo-flow, .lo-wires .lo-back{ animation:lo-walk .9s linear infinite }
+  .lo-dot{ animation:lo-travel 1.6s cubic-bezier(.45,0,.55,1) infinite }
+  .lo-dot--2{ animation-delay:.4s } .lo-dot--3{ animation-delay:.8s }
+  .lo-dot--4{ animation-duration:3.2s; animation-delay:1.2s } .lo-dot--4b{ animation-duration:3.2s; animation-delay:2.8s }
+}
+@media (prefers-reduced-motion:reduce){ .lo-dot{ display:none } }
+@keyframes lo-travel{ 0%{ offset-distance:0%; opacity:0 } 10%{ opacity:1 } 90%{ opacity:1 } 100%{ offset-distance:100%; opacity:0 } }
+
+/* the photo popup on the home mark is retired on every page */
+.photo-flick{ display:none !important }
+
+/* landing card: a website scroll recording inside a browser window, on a soft sage wash.
+   The view keeps the recording's 16:10 shape, so the page is never cropped at the sides */
+.lp-media--web{ display:block; background:radial-gradient(80% 70% at 22% 18%, rgba(255,255,255,.8), rgba(255,255,255,0) 60%),
+  linear-gradient(150deg, #F4F7F1 0%, #E1EBDB 55%, #C9DBC0 100%) }
+.wb-win{ position:absolute; left:6%; right:6%; bottom:0; display:flex; flex-direction:column; overflow:hidden;
+  border-radius:12px 12px 0 0; background:#fff; box-shadow:0 0 0 1px rgba(40,60,35,.10), 0 28px 50px -24px rgba(30,50,25,.45);
+  transition:transform .8s cubic-bezier(.2,.7,.2,1) }
+.wb-bar{ flex:none; display:flex; align-items:center; gap:6px; height:28px; padding:0 12px; background:#F3F4F1; border-bottom:1px solid rgba(40,60,35,.08) }
+.wb-bar i{ width:9px; height:9px; border-radius:50%; background:#E6685E }
+.wb-bar i:nth-child(2){ background:#F2BE4A } .wb-bar i:nth-child(3){ background:#5FBE5A }
+.wb-bar span{ flex:1; max-width:62%; margin:0 auto; transform:translateX(-14px); height:17px; border-radius:999px; background:#fff;
+  font:500 10.5px/17px "Figtree", var(--sans); color:#5b6458; text-align:center; letter-spacing:.01em; box-shadow:0 0 0 1px rgba(40,60,35,.08) }
+.wb-view{ position:relative; flex:none; aspect-ratio:16/10; overflow:hidden; background:#fff }
+.wb-view > video{ position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:50% 0 }
+@media (prefers-reduced-motion:no-preference){
+  .lp-card:hover .wb-win{ transform:translateY(-6px) }
+}
+
+/* case cover: a full-bleed photo with the product on the device and a white headline in the
+   bottom-right corner: two set lines, right-aligned, over a soft dark corner fade */
+.cs-cover.cs-hero{ position:relative; aspect-ratio:1875/839; background:#5a3a22; container-type:inline-size }
+.cs-hero > img{ position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:50% 50% }
+.cs-hero::after{ content:""; position:absolute; inset:0; pointer-events:none;
+  background:radial-gradient(62% 58% at 100% 100%, rgba(30,16,6,.62), rgba(30,16,6,.28) 55%, rgba(30,16,6,0) 100%) }
+.cs-hero-txt{ position:absolute; z-index:1; right:3cqw; bottom:3.4cqw; color:#fff; text-align:right;
+  text-shadow:0 2px 20px rgba(30,15,5,.5), 0 1px 3px rgba(30,15,5,.3) }
+.cs-hero-txt h2{ margin:0; font-family:"Figtree", var(--sans); font-weight:400; font-size:var(--hs, min(40px, 4cqw)); line-height:1.34; letter-spacing:-.01em; color:#fff }
+.cs-hero-txt h2 > :is(span, em){ display:block; white-space:nowrap }
+[data-gx] .cs-hero-txt h2 em{ font-style:normal; color:#fff }
+.cs-hero-txt p{ margin:.8em 0 0; font-family:"Figtree", var(--sans); font-weight:400; font-size:var(--hl, 1.25cqw); line-height:1.3; color:rgba(255,255,255,.92) }
+@media (max-width:700px){
+  .cs-cover.cs-hero{ aspect-ratio:4/3 }
+  .cs-hero > img{ object-position:60% 50% }
+  .cs-hero::after{ background:linear-gradient(0deg, rgba(30,16,6,.66) 0%, rgba(30,16,6,.28) 34%, rgba(30,16,6,0) 56%) }
+  .cs-hero-txt{ right:16px; bottom:14px; --hs:5.7cqw; --hl:3.3cqw }
+}
+
+/* every case study cover banner: a tight 4px corner */
+.cs-cover, [data-gx] .cs-cover, .cs-cover.csb{ border-radius:4px }
+/* a photo cover with no heading: no corner fade */
+.cs-hero--plain::after{ content:none }
+/* HKFYG cover: the thumbnail's hexagon photos as one wide row on the same soft orange wash */
+.cs-cover.cs-hero--hex{ background:radial-gradient(70% 60% at 28% 22%, rgba(255,255,255,.75), rgba(255,255,255,0) 62%),
+  linear-gradient(155deg, #FFF6EF 0%, #FDE4D0 55%, #F9CBA7 100%) }
+.cs-hero--hex > img{ object-fit:contain; filter:drop-shadow(0 18px 26px rgba(170,90,30,.18)) }
+@media (max-width:700px){ .cs-cover.cs-hero--hex{ aspect-ratio:16/9 } }
+
+/* CogniSpeak Visuals cover: the whole loop drawn wide on a 960x430 stage that fills the banner
+   (prompt, agent, two drafted scenes, human review, and the feedback line back to the prompt).
+   Phones get the original 4:3 loop. */
+.cs-cover.lo-cover{ position:relative; aspect-ratio:1875/839; container-type:inline-size; overflow:hidden }
+.lo-cover .lo-stage--narrow{ display:none }
+.lo-stage.lo-stage--wide{ width:960px; height:430px; transform:scale(tan(atan2(100cqw, 960px))) }
+.lo-stage--wide .lo-wires{ width:960px; height:430px }
+.lo-stage--wide .lo-prompt{ left:28px; top:197px; height:36px; padding:0 16px; font-size:15px; box-sizing:border-box; min-width:136px; justify-content:center }
+.lo-stage--wide .lo-agent{ left:194px; top:180px; width:162px; height:70px; padding:0 14px; border-radius:16px }
+.lo-stage--wide .lo-agent > svg{ width:24px; height:24px }
+.lo-stage--wide .lo-agent b{ font-size:16px } .lo-stage--wide .lo-agent small{ font-size:12.5px }
+.lo-stage--wide .lo-grid{ left:420px; top:44px; grid-template-columns:222px; gap:14px }
+.lo-stage--wide .lo-tile{ width:222px; height:166px; padding:5px; border-radius:12px }
+.lo-stage--wide .lo-tile img{ object-fit:cover !important; border-radius:8px }
+.lo-stage--wide .lo-tile::after{ width:26px; height:26px; font-size:14px; right:-8px; top:-8px }
+.lo-stage--wide .lo-review{ left:700px; top:190px; width:220px; height:50px; padding:0 16px }
+.lo-stage--wide .lo-review b{ font-size:15px } .lo-stage--wide .lo-review small{ font-size:12px }
+.lo-stage--wide .lo-review i{ width:20px; height:20px }
+.lo-stage--wide .lo-tag{ left:416px; top:398px; font-size:12px; padding:2px 10px }
+.lo-stage--wide .lo-wd--1{ offset-path:path("M164 215 H194") }
+.lo-stage--wide .lo-wd--2{ offset-path:path("M356 215 H384 Q392 215 392 207 V135 Q392 127 400 127 H418") }
+.lo-stage--wide .lo-wd--2b{ offset-path:path("M356 215 H384 Q392 215 392 223 V299 Q392 307 400 307 H418") }
+.lo-stage--wide .lo-wd--3{ offset-path:path("M642 127 H664 Q672 127 672 135 V207 Q672 215 680 215 H698") }
+.lo-stage--wide .lo-wd--3b{ offset-path:path("M642 307 H664 Q672 307 672 299 V223 Q672 215 680 215 H698") }
+.lo-stage--wide .lo-wd--4, .lo-stage--wide .lo-wd--4b{ offset-path:path("M810 242 V396 Q810 408 798 408 H106 Q94 408 94 396 V236"); background:#2E7A32 }
+@media (prefers-reduced-motion:no-preference){
+  .lo-stage--wide .lo-wd--2, .lo-stage--wide .lo-wd--2b{ animation-delay:.4s }
+  .lo-stage--wide .lo-wd--3, .lo-stage--wide .lo-wd--3b{ animation-delay:.8s }
+  .lo-stage--wide .lo-wd--4{ animation-duration:3.6s; animation-delay:1.2s } .lo-stage--wide .lo-wd--4b{ animation-duration:3.6s; animation-delay:3s }
+  .lo-stage--wide .lo-tile:nth-child(2), .lo-stage--wide .lo-tile:nth-child(2)::after{ animation-delay:.4s }
+}
+@media (max-width:700px){
+  .cs-cover.lo-cover{ aspect-ratio:4/3 }
+  .lo-cover .lo-stage--wide{ display:none } .lo-cover .lo-stage--narrow{ display:block }
+}
+
+/* OnSkin cover: the thumbnail's iPhone mockup, large, with the bottles illustration behind it */
+.cs-cover.os-cover{ position:relative; aspect-ratio:1875/839 }
+.lp-media.os-cover > img.gx-art{ width:36%; right:6%; left:auto; top:-8%; inset:auto 6% auto auto; opacity:.9 }
+.lp-media.os-cover > .lp-phone{ height:90%; bottom:0; border-bottom-left-radius:0; border-bottom-right-radius:0 }
+@media (max-width:700px){ .cs-cover.os-cover{ aspect-ratio:4/3 } .lp-media.os-cover > img.gx-art{ width:56% } }
+
+/* Framed device images: no card fill, ring or radius behind the phone/iPad frame */
+html .v2 img.shot.shot:is([src*="onskin/scan-multi"],[src*="onskin/verdict-skinmatch"],[src*="onskin/screens-stock"],[src*="onskin/usage-when"],[src*="4ae646223463cfbf"],[src*="eb5374bcd9299ebb"]),
+html .v2 a.plate.zoom:hover img.shot.shot:is([src*="4ae646223463cfbf"],[src*="eb5374bcd9299ebb"]){
+  background:transparent !important; box-shadow:none !important; border-radius:0 !important; border:0 !important }
+/* Phone report videos: clip to the frame silhouette so the square screen never shows past the rounded rim */
+html .v2 video.mock.mock:is([src*="mock/report-above"],[src*="mock/report-attention"]){
+  clip-path:inset(0.9% 1.8% round 17.9% / 8.75%); background:transparent !important }

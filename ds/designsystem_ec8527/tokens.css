@@ -1,0 +1,66 @@
+/* Wendy Portfolio Design System — generated from tokens.json */
+:root, [data-theme="light"] {
+  --paper: #ffffff;
+  --paper-sunk: #f6f6f5;
+  --grid-line: rgba(23,24,26,.038);
+  --ink: #17181a;
+  --ink-2: #5a5d61;
+  --ink-3: #696c70;
+  --ink-hover: #2c2e31;
+  --select: #ebebea;
+  --accent: #b84a1b;
+  --accent-vivid: #c2531f;
+  --accent-wash: rgba(184,74,27,.14);
+  --tint-1: #c7cbf2;
+  --tint-2: #efea85;
+  --tint-3: #cdaee0;
+  --tint-4: #aeddc4;
+  --tint-5: #f4c3b4;
+  --sticker-blue: #2c5ce8;
+  --sticker-lime: #c8ed3a;
+  --fam-1: #b84a1b;
+  --fam-2: #1f4e7a;
+  --fam-3: #17181a;
+  --rule: #e9e9e7;
+  --rule-strong: #d6d5d2;
+}
+:root {
+  --u: 8px;
+  --s-1: 4px;
+  --s-2: 8px;
+  --s-3: 16px;
+  --s-4: 24px;
+  --s-5: 32px;
+  --s-6: 48px;
+  --s-7: 64px;
+  --s-8: 96px;
+  --s-9: 128px;
+  --s-10: 192px;
+  --grid-size: 72px;
+  --container: 1120px;
+  --radius: 2px;
+  --radius-card: 16px;
+  --radius-pill: 999px;
+  --font-serif: "Cormorant Garamond", Garamond, "EB Garamond", Georgia, "Times New Roman", serif;
+  --font-sans: "Jost", Figtree, "Helvetica Neue", Helvetica, Arial, system-ui, sans-serif;
+  --font-hand: Caveat, "Segoe Script", "Bradley Hand", cursive;
+}
+.t-hero { font-family: var(--font-serif); font-size: 120px; line-height: 1; font-weight: 400; letter-spacing: -0.018em; }
+.t-display { font-family: var(--font-serif); font-size: 80px; line-height: 1; font-weight: 400; letter-spacing: -0.015em; }
+.t-metric { font-family: var(--font-serif); font-size: 48px; line-height: 1; font-weight: 500; letter-spacing: -0.01em; }
+.t-h1 { font-family: var(--font-serif); font-size: 48px; line-height: 1.05; font-weight: 500; letter-spacing: -0.012em; }
+.t-h2 { font-family: var(--font-serif); font-size: 36px; line-height: 1.1; font-weight: 500; letter-spacing: -0.008em; }
+.t-h3 { font-family: var(--font-serif); font-size: 28px; line-height: 1.18; font-weight: 500; letter-spacing: -0.005em; }
+.t-sub { font-family: var(--font-sans); font-size: 20px; line-height: 1.4; font-weight: 300; letter-spacing: -0.01em; font-style: italic; }
+.t-body { font-family: var(--font-sans); font-size: 17px; line-height: 1.65; font-weight: 400; }
+.t-small { font-family: var(--font-sans); font-size: 15px; line-height: 1.55; font-weight: 400; }
+.t-micro { font-family: var(--font-sans); font-size: 11px; line-height: 1.45; font-weight: 500; letter-spacing: 0.1em; }
+.t-caption { font-family: var(--font-sans); font-size: 13px; line-height: 1.5; font-weight: 400; letter-spacing: 0.005em; }
+.t-tag { font-family: var(--font-sans); font-size: 11px; line-height: 1; font-weight: 500; letter-spacing: 0.08em; }
+@font-face { font-family: "Figtree"; src: url("fonts/Figtree-Italic.woff2") format("woff2"); font-weight: 300 600; font-style: italic; font-display: swap; }
+@font-face { font-family: "Figtree"; src: url("fonts/Figtree-Regular.woff2") format("woff2"); font-weight: 300 700; font-style: normal; font-display: swap; }
+@font-face { font-family: "Caveat"; src: url("fonts/Caveat-Regular.woff2") format("woff2"); font-weight: 400 700; font-style: normal; font-display: swap; }
+@font-face { font-family: "Cormorant Garamond"; src: url("fonts/CormorantGaramond-Italic.woff2") format("woff2"); font-weight: 300 700; font-style: italic; font-display: swap; }
+@font-face { font-family: "Cormorant Garamond"; src: url("fonts/CormorantGaramond-Regular.woff2") format("woff2"); font-weight: 300 700; font-style: normal; font-display: swap; }
+@font-face { font-family: "Jost"; src: url("fonts/Jost-Italic.woff2") format("woff2"); font-weight: 100 900; font-style: italic; font-display: swap; }
+@font-face { font-family: "Jost"; src: url("fonts/Jost-Regular.woff2") format("woff2"); font-weight: 100 900; font-style: normal; font-display: swap; }

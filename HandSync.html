@@ -1,0 +1,840 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HandSync case study · Wendy Wong</title>
+<style>html,body{height:100%;margin:0}#dc-root,#dc-root>.sc-host{height:100%}@media print{#dc-root,#dc-root>.sc-host{height:auto}}</style>
+<style>main .t-body,main .t-small,main .t-h1,main .t-h2,main .t-h3,main .t-display,main .t-hero,main p,main li{max-width:none}</style>
+<link rel="stylesheet" href="ds/designsystem_ec8527/styles.css">
+<link rel="stylesheet" href="assets/gx.css">
+<style>
+  /* scroll progress on the top bar */
+  .scrollprog{ position:absolute; left:0; bottom:-1px; height:2px; width:100%;
+    transform:scaleX(var(--scrollprog,0)); transform-origin:left center;
+    background:var(--accent-vivid); pointer-events:none;
+    transition:transform 90ms linear }
+  @media (prefers-reduced-motion:reduce){ .scrollprog{ transition:none } }
+
+  /* section labels read larger than the system default */
+  main .t-micro, .t-micro{ font-size:.9rem }
+  main .sec-head .kicker, .sec-head .kicker{ font-size:1.0625rem }
+
+  html, body { margin: 0; background-color: var(--paper);
+    background-image:linear-gradient(var(--grid-line) 1px, transparent 1px),linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
+    background-size: var(--grid-size) var(--grid-size); }
+  .photo-flick{ transform-origin:88% 0%;
+    transform:rotate(-78deg) scale(.55); opacity:0; pointer-events:none;
+    filter:drop-shadow(0 8px 14px rgba(23,24,26,.18));
+    transition:transform 460ms cubic-bezier(.18,1.5,.4,1), opacity 160ms var(--ease) }
+  .brand-hook:hover .photo-flick, .brand-hook:focus-within .photo-flick{
+    transform:rotate(-6deg) scale(1); opacity:1 }
+  .sec-head .kicker::before{ content:"– " }
+  p.t-body{ line-height:1.65 }
+  section p + p{ margin-top:var(--s-3) }
+  section.band{ padding-block:var(--s-7); position:relative }
+  section.wrap.band{ padding-inline:var(--margin) }
+  .fig{ display:block; margin-top:var(--s-2); text-align:center;
+    font-family:var(--hand); font-size:1.0625rem; color:var(--ink-3) }
+  .metrics{ transition:border-color var(--dur-reveal) var(--ease) }
+  .metrics:hover{ border-top-color:var(--accent-vivid) }
+  .metrics .metric{ position:relative;
+    transition:transform var(--dur-reveal) var(--ease), color var(--dur-reveal) var(--ease) }
+  .metrics .metric:hover{ transform:rotate(-1deg) translateY(-3px) }
+  .metrics .metric:hover .t-metric{ color:var(--accent-vivid) }
+  .ovcard{ position:relative; background:var(--paper); border-radius:var(--radius-card);
+    padding:var(--s-6) var(--s-5) var(--s-5); display:flex; flex-direction:column;
+    gap:var(--s-2); box-shadow:0 18px 40px -22px rgba(23,24,26,.4);
+    transition:transform var(--dur-enter) var(--ease), box-shadow var(--dur-enter) var(--ease) }
+  .ovcard:hover{ transform:translateY(-6px); box-shadow:0 26px 50px -24px rgba(23,24,26,.5) }
+  .ovcard::before{ content:""; position:absolute; top:-9px; left:50%; width:86px; height:18px;
+    transform:translateX(-50%) rotate(-1.5deg); background:var(--tape, var(--tint-2)) }
+  .ovlabel{ display:block; text-align:center; font-family:var(--hand); font-size:1.25rem;
+    color:var(--accent); margin-bottom:var(--s-3) }
+  .ovcard p{ margin:0; text-align:center; overflow-wrap:anywhere }
+  .ovcard p + p{ margin-top:0 }
+  .ovcard .t-h3 + .t-body{ margin-top:-4px }
+  .ovcard .t-body + .t-h3{ margin-top:var(--s-3) }
+  .ovcard em{ font-style:normal; color:var(--accent-vivid); font-weight:500 }
+  .hs-plate{ position:relative; margin-top:var(--s-3); padding:var(--s-6) var(--s-5);
+    border-radius:var(--radius-card); background-color:var(--accent-vivid);
+    background-image:linear-gradient(rgba(255,255,255,.4) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,255,255,.4) 1px, transparent 1px);
+    background-size:132px 132px; background-position:center;
+    display:flex; align-items:center; justify-content:center; overflow:visible }
+  .hs-plate--wide{ padding:var(--s-4) }
+  .hs-plate, .hs-plate *{ font-family:var(--sans); text-transform:none;
+    white-space:normal; letter-spacing:normal }
+  .hs-plate .panel-lab{ text-transform:uppercase; letter-spacing:.08em }
+  .hs-plate .t-micro{ letter-spacing:.02em }
+  @media (max-width:600px){ .hs-plate, .hs-plate--wide{ padding:var(--s-3) } }
+  .hs-plate--quiet{ background-color:var(--paper-sunk); background-image:none }
+  .panel{ background:var(--paper); border-radius:var(--radius-card);
+    padding:var(--s-5); position:relative; z-index:1; width:100%; min-width:0;
+    display:flex; flex-direction:column; gap:var(--s-4) }
+  .panel > *{ margin:0 }
+  .panel > .panel-lab{ margin:0 }
+  @media (max-width:600px){ .panel{ padding:var(--s-4) } }
+  .panel-lab{ margin:0; font-size:12px; letter-spacing:.08em;
+    text-transform:uppercase; color:var(--ink-3); overflow-wrap:anywhere }
+  .panel .t-micro, .panel .t-small, .panel .lab{ overflow-wrap:anywhere }
+  .panel p{ max-width:100% }
+  .vidframe{ position:relative; width:100%; aspect-ratio:var(--ar, 16/10);
+    border-radius:var(--radius-card); overflow:hidden; background:#111; z-index:1 }
+  .vidframe iframe{ position:absolute; inset:0; width:100%; height:100%; border:0; display:block }
+  .clipcard{ display:grid; gap:var(--s-2) }
+  .shotslot{ display:block; width:100%; aspect-ratio:var(--ar, 9/16); border-radius:var(--radius-card);
+    overflow:hidden; background:var(--paper); position:relative; z-index:1 }
+  .shotslot image-slot{ display:block; width:100%; height:100% }
+  .livefit{ overflow:hidden }
+  .livefit iframe{ position:absolute; top:0; left:0; width:1024px; height:768px; border:0;
+    display:block; transform-origin:0 0; transform:scale(var(--k, 1)) }
+  .shotslot{ transition:transform 420ms cubic-bezier(.2,.7,.2,1), box-shadow var(--dur-enter) var(--ease) }
+  .shotslot:hover{ transform:translateY(-6px); box-shadow:0 22px 40px -22px rgba(23,24,26,.45) }
+  .ipad{ transition:transform 420ms cubic-bezier(.2,.7,.2,1) }
+  .ipad:hover{ transform:translateY(-5px) rotate(-.6deg) }
+  .ipad:hover .shotslot{ transform:none; box-shadow:none }
+  .clipcard .shotslot{ background:var(--paper) }
+  .panel{ transition:transform var(--dur-enter) var(--ease) }
+  .hs-plate:hover .panel{ transform:translateY(-3px) }
+  .cmprow .t-small{ transition:color var(--dur-reveal) var(--ease) }
+  .logrow-hs{ position:relative }
+  .logrow-hs:hover p:first-child{ color:var(--accent-vivid) }
+  .verstep{ transform:translateY(0) }
+  .verstep:hover .v{ color:var(--accent-vivid) }
+  .ipad{ position:relative; padding:14px; border-radius:22px; background:var(--ink); z-index:1 }
+  .ipad .shotslot{ border-radius:12px }
+  .ipad-cam{ position:absolute; top:6px; left:50%; transform:translateX(-50%);
+    width:6px; height:6px; border-radius:50%; background:rgba(255,255,255,.4) }
+  .verline{ display:grid; gap:var(--s-5) var(--s-4); margin-top:var(--s-5);
+    grid-template-columns:repeat(4,minmax(0,1fr)) }
+  @media (max-width:820px){ .verline{ grid-template-columns:repeat(2,minmax(0,1fr)) } }
+  .verstep{ border-top:2px solid var(--rule); padding-top:var(--s-3); position:relative;
+    transition:border-top-color var(--dur-reveal) var(--ease) }
+  .verstep:hover{ border-top-color:var(--accent-vivid) }
+  .verstep[data-now="1"]{ border-top-color:var(--accent-vivid) }
+  .verstep .v{ font-family:var(--hand); font-size:1.375rem; color:var(--accent) }
+  .phasebar{ display:flex; width:100%; height:34px; border-radius:var(--radius-pill);
+    overflow:hidden; background:var(--paper-sunk) }
+  .phasebar span{ display:flex; align-items:center; justify-content:center;
+    font-size:12px; color:var(--ink); padding:0 var(--s-2); text-align:center;
+    overflow:hidden; white-space:nowrap; text-overflow:ellipsis }
+  .chart{ display:grid; gap:var(--s-3); min-width:0 }
+  .chartrow{ display:grid; grid-template-columns:minmax(0,1fr); gap:5px; min-width:0;
+    transition:transform var(--dur-reveal) var(--ease) }
+  .chartrow:hover{ transform:translateX(4px) }
+  .chartrow .lab{ display:flex; flex-wrap:wrap; justify-content:space-between;
+    align-items:baseline; gap:2px var(--s-3); min-width:0 }
+  .chartrow .lab > *{ min-width:0; overflow-wrap:anywhere }
+  .panel > div > div, .panel svg{ min-width:0; max-width:100% }
+  .track{ height:14px; border-radius:var(--radius-pill); background:var(--paper-sunk);
+    overflow:hidden; position:relative }
+  .track > span{ display:block; height:100%; border-radius:var(--radius-pill);
+    background:var(--fill, var(--tint-2)); width:var(--w, 0%);
+    transition:width 720ms cubic-bezier(.2,.7,.2,1) }
+  .track .cut{ position:absolute; top:-4px; bottom:-4px; width:1px;
+    background:var(--ink); opacity:.45 }
+  .cols{ display:grid; gap:var(--s-4) }
+  .colgroup{ display:flex; gap:var(--s-3); align-items:flex-end; height:170px;
+    border-bottom:1px solid var(--rule-strong); min-width:0 }
+  .colgroup .col{ flex:1; display:flex; flex-direction:column; justify-content:flex-end;
+    height:100%; gap:6px; transition:transform var(--dur-reveal) var(--ease) }
+  .colgroup .col:hover{ transform:translateY(-4px) }
+  .colgroup .col > b{ display:block; border-radius:2px 2px 0 0; background:var(--fill, var(--tint-2));
+    height:var(--h, 0%); transition:height 720ms cubic-bezier(.2,.7,.2,1) }
+  .colgroup .col > span{ text-align:center; line-height:1.35 }
+  .cols{ padding-bottom:var(--s-2) }
+  .splitrow{ display:grid; grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);
+    gap:var(--s-2) var(--s-4); align-items:center; padding:var(--s-3) 0;
+    border-top:1px solid var(--rule);
+    transition:border-top-color var(--dur-reveal) var(--ease) }
+  .splitrow:hover{ border-top-color:var(--accent) }
+  .splitrow .axis{ font-family:var(--hand); color:var(--accent); font-size:1.125rem;
+    white-space:nowrap; text-align:center }
+  .splitrow .end--right{ text-align:right }
+  .splitrow, .splitrow > *{ min-width:0 }
+  .splitrow .end{ overflow-wrap:anywhere }
+  .panel .splitrow{ grid-template-columns:minmax(0,1fr); row-gap:2px; padding:var(--s-3) 0 }
+  @media (max-width:700px){ .splitrow{ grid-template-columns:minmax(0,1fr); row-gap:2px }
+    .splitrow .axis, .splitrow .end--right{ text-align:left } }
+  .panel .splitrow .axis{ text-align:left }
+  .panel .splitrow .end--right{ text-align:left; color:var(--ink) }
+  .cmprow, .cmprow > *{ min-width:0 }
+  .cmprow{ display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);
+    gap:var(--s-2) var(--s-5); padding:var(--s-4) 0; border-top:1px solid var(--rule);
+    align-items:start; border-radius:var(--radius-card);
+    transition:background-color var(--dur-reveal) var(--ease) }
+  .cmprow:hover{ background-color:var(--paper-sunk) }
+  .cmprow p{ overflow-wrap:anywhere }
+  @media (max-width:780px){ .cmprow{ grid-template-columns:1fr } }
+  .pipe{ display:flex; flex-wrap:wrap; align-items:center; gap:8px }
+  .pipe{ gap:var(--s-2) }
+  .pipe .step{ display:inline-flex; align-items:center; padding:9px 14px;
+    border-radius:var(--radius-pill); background:var(--paper-sunk); font-size:13.5px;
+    color:var(--ink); white-space:normal; overflow-wrap:anywhere;
+    transition:transform var(--dur-reveal) var(--ease) }
+  .pipe .step:hover{ transform:translateY(-2px) }
+  .pipe .step[data-mine="1"]{ background:var(--tint-4) }
+  .pipe .arw{ color:var(--accent); font-size:13px }
+  .codeblock{ margin:var(--s-3) 0 0; padding:var(--s-4); border-radius:var(--radius-card);
+    background:var(--paper-sunk); min-width:0; max-width:100%; overflow-x:auto }
+  .codeblock pre{ margin:0; font-family:ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size:13px; line-height:1.7; color:var(--ink);
+    white-space:pre-wrap; overflow-wrap:anywhere; min-width:0 }
+  .codeblock .cm{ color:var(--ink-3) }
+  .logrow-hs{ display:grid; grid-template-columns:minmax(0,1.1fr) minmax(0,1.3fr) minmax(0,1.1fr);
+    gap:var(--s-2) var(--s-5); padding:var(--s-4) 0; border-top:1px solid var(--rule);
+    align-items:start;
+    transition:background-color var(--dur-reveal) var(--ease) }
+  .logrow-hs:hover{ background-color:var(--paper-sunk) }
+  .logrow-hs p{ overflow-wrap:anywhere }
+  @media (max-width:820px){ .logrow-hs{ grid-template-columns:1fr } }
+  .callout{ border-top:2px solid var(--accent-vivid); padding-top:var(--s-4);
+    margin-top:var(--s-5); display:flex; flex-direction:column; gap:var(--s-3) }
+  .callout > *{ margin:0 }
+  .clipcard{ gap:var(--s-3) }
+  .clipcard > .hs-plate{ margin-top:0 }
+  section .grid > [class*="col-"] > .hs-plate:first-child{ margin-top:0 }
+  .chip{ transition:transform var(--dur-reveal) var(--ease), border-color var(--dur-reveal) var(--ease), color var(--dur-reveal) var(--ease) }
+  .chip:hover{ transform:translateY(-2px); border-color:var(--accent); color:var(--accent) }
+  .btn{ transition:transform var(--dur-reveal) var(--ease) }
+  .btn:hover{ transform:translateY(-2px) }
+  .sec-head .kicker{ display:inline-block; overflow:hidden;
+    clip-path:inset(0 100% 0 0); transition:clip-path 520ms cubic-bezier(.2,.7,.2,1) }
+  .sec-head .kicker[data-in="1"]{ clip-path:inset(0 0 0 0) }
+  h1.t-display[data-wait], h2.t-h2[data-wait], h3.t-h3[data-wait]{
+    opacity:0; transform:translateY(14px) }
+  h1.t-display, h2.t-h2, h3.t-h3{
+    transition:opacity 520ms var(--ease), transform 620ms cubic-bezier(.2,.7,.2,1) }
+  #readbar{ position:fixed; inset:0 0 auto 0; height:2px; z-index:60;
+    background:var(--accent-vivid); transform:scaleX(0); transform-origin:0 50%;
+    will-change:transform }
+  @media (prefers-reduced-motion: reduce){
+    h1.t-display, h2.t-h2, h3.t-h3{ opacity:1; transform:none; transition:none }
+    .chip, .btn, .chartrow, .colgroup .col, .pipe .step{ transition:none }
+  }
+
+  /* synchronised type sizes across every page: no body copy under 16px */
+  main .t-body, main p.t-body, main .ovcard p.t-body{ font-size:1.0625rem; line-height:1.65 }
+  main .t-small, main li.t-small, #log .t-small, #survey .t-small,
+  #approaches figcaption{ font-size:1rem; line-height:1.6 }
+  main .t-micro, main .fig, main .uirow i{ font-size:1rem }
+  main .uirow b{ font-size:1.0625rem }
+  main .sec-head .kicker{ font-size:1.0625rem }
+  main .metrics .metric .t-micro{ font-size:.9375rem; letter-spacing:.06em }
+  main .chip, main .tag{ font-size:.9375rem }
+
+  .hs-src{ display:flex; align-items:center; gap:12px; margin-top:var(--s-4); padding:12px 16px; border-radius:var(--radius-card);
+    background:var(--prod-pale); color:var(--ink); text-decoration:none; width:fit-content; max-width:100%;
+    transition:translate .35s cubic-bezier(.2,.7,.2,1), box-shadow .35s ease }
+  .hs-src > span:last-child{ display:grid; gap:2px }
+  .hs-src b{ font-weight:500 }
+  .hs-src-ic{ display:grid; place-items:center; width:40px; height:40px; flex:none; border-radius:12px; background:var(--paper); color:var(--accent) }
+  .hs-src:hover{ translate:0 -3px; box-shadow:0 14px 28px -16px rgba(23,24,26,.25) }
+  /* desktop monitor frame */
+  .deskmock{ display:block; width:100%; max-width:980px; margin:0 auto; text-decoration:none }
+  .deskmock .dm-scr{ position:relative; background:#16171a; padding:clamp(6px,1.1vw,14px); border-radius:clamp(10px,1.4vw,18px);
+    box-shadow:0 24px 48px -24px rgba(23,24,26,.35), 0 2px 6px rgba(23,24,26,.08) }
+  .deskmock .dm-scr > img, .deskmock .dm-scr > video{ display:block; width:100%; height:auto; aspect-ratio:16/10; object-fit:cover;
+    border-radius:clamp(3px,.4vw,6px); background:#f6f4f0 }
+  .deskmock .dm-neck{ width:14%; height:clamp(22px,4.2vw,56px); margin:0 auto; background:linear-gradient(180deg,#b9bcc1,#d4d6da) }
+  .deskmock .dm-foot{ width:28%; height:clamp(5px,.7vw,9px); margin:0 auto; border-radius:8px 8px 3px 3px; background:#c6c8cc }
+  .deskmock .dm-tag{ position:absolute; left:50%; bottom:4%; transform:translateX(-50%); background:var(--ink); color:var(--paper);
+    padding:6px 14px; border-radius:var(--radius-pill); letter-spacing:.08em; white-space:nowrap }
+
+  .hst-card p span.pb{ background:#E6E8EE; color:var(--ink-2) }
+  /* problem scenes */
+  .hst-card .hsv p{ font-size:11px; line-height:1.3 } .hst-card .hsv p.hsv-x2{ color:#B54A3C } .hst-card .hsv p.hsv-cap{ color:var(--ink-3) }
+  .hsv-chip.bad{ background:#FBE9E6; color:#B54A3C }
+  .hsv-chip.pbad{ animation:hsvBad 5s ease-in-out infinite }
+  @keyframes hsvBad{ 0%,30%{ background:#EEF0F5; color:var(--ink-2) } 45%,72%{ background:#FBE9E6; color:#B54A3C } 92%,100%{ background:#EEF0F5; color:var(--ink-2) } }
+  .hv.pulse{ animation:hsvPulse 3s ease-in-out infinite }
+  @keyframes hsvPulse{ 0%,100%{ transform:scale(1) } 50%{ transform:scale(1.06) } }
+  .hsv-x-big{ display:grid; place-items:center; width:56px; height:56px; border-radius:50%; background:#FBE9E6; color:#B54A3C; font-size:28px; line-height:1; animation:hsvPop 3s ease-out infinite }
+  @keyframes hsvPop{ 0%,35%{ transform:scale(0); opacity:0 } 45%{ transform:scale(1.15); opacity:1 } 55%,90%{ transform:scale(1); opacity:1 } 100%{ opacity:0 } }
+  .hv.slide{ animation:hsvSlide 4s ease-in-out infinite }
+  @keyframes hsvSlide{ 0%{ transform:translate(-14px,18px); opacity:.4 } 30%,100%{ transform:none; opacity:1 } }
+  .hsv-half.wrong{ animation:hsvWrong 4s ease-in-out infinite }
+  .hsv-half.wrong .hv{ opacity:1 }
+  @keyframes hsvWrong{ 0%,30%{ background:transparent } 40%,90%{ background:#FBE9E6; border-color:#D98477; color:#B54A3C } 100%{ background:transparent } }
+  .hsv-x2{ position:absolute; left:0; right:0; bottom:8px; margin:0; text-align:center; font-size:11px; color:#B54A3C }
+  .hsv-row .f.res{ width:42px; height:48px; border-color:#D98477; background:#FBE9E6 }
+  .hsv-row .f.res .flip{ position:absolute; inset:0; display:grid; place-items:center }
+  .hsv-row .f.res .flip .hv{ height:28px }
+  .hsv-row .f.res .flip.a{ animation:hsvFlipA .9s steps(1) infinite } .hsv-row .f.res .flip.b{ animation:hsvFlipB .9s steps(1) infinite }
+  @keyframes hsvFlipA{ 0%{ opacity:1 } 50%{ opacity:0 } }
+  @keyframes hsvFlipB{ 0%{ opacity:0 } 50%{ opacity:1 } }
+  .hsv-time .f.res.zero{ width:auto; padding:0 10px; font-size:15px; font-weight:500; color:#B54A3C; animation:hsvZero 3s ease-out infinite }
+  @keyframes hsvZero{ 0%,30%{ opacity:0; transform:scale(.7) } 40%,92%{ opacity:1; transform:scale(1) } 100%{ opacity:0 } }
+  .hsv-time .arr{ font-size:15px }
+  @media (prefers-reduced-motion:reduce){ .hsv-chip.pbad, .hv.pulse, .hsv-x-big, .hv.slide, .hsv-half.wrong, .hsv-row .f.res .flip, .hsv-time .f.res.zero{ animation:none } .hsv-row .f.res .flip.b{ opacity:0 } }
+  /* testing hand vectors */
+  .hsv{ position:relative; aspect-ratio:240/140; margin-bottom:6px; border-radius:6px; background:var(--paper); display:flex; align-items:center; justify-content:center; gap:14px; padding:12px; overflow:hidden }
+  .hsv .hv{ display:block; width:auto; height:72px; max-width:100% }
+  .hsv-col{ position:relative; display:grid; justify-items:center; gap:8px }
+  .hsv-two{ gap:28px }
+  .hsv-chip{ font-size:12px; line-height:1; padding:5px 9px; border-radius:999px; background:#EEF0F5; color:var(--ink-2); white-space:nowrap }
+  .hsv-chip.ok{ background:color-mix(in srgb, var(--accent) 14%, #fff); color:var(--accent) }
+  .hsv-old{ position:absolute; top:calc(100% + 6px); left:50%; translate:-50% 0; white-space:nowrap; font-size:11px; color:#C4584A; text-decoration:line-through; opacity:0; animation:hsvOld 5s ease-in-out infinite }
+  .hv.tilt{ animation:hsvTilt 5s ease-in-out infinite }
+  @keyframes hsvTilt{ 0%,15%{ transform:rotate(0) } 45%,70%{ transform:rotate(-70deg) } 95%,100%{ transform:rotate(0) } }
+  @keyframes hsvOld{ 0%,35%{ opacity:0 } 45%,70%{ opacity:1 } 85%,100%{ opacity:0 } }
+  .hv.stiff{ clip-path:inset(0 0 0 0) }
+  .hsv-meter{ position:relative; height:92px; display:flex; align-items:flex-end; gap:8px }
+  .hsv-meter i{ position:relative; display:block; width:16px; height:100%; border-radius:8px; background:#E3E7F2; overflow:hidden }
+  .hsv-meter i b{ position:absolute; left:0; right:0; bottom:0; height:78%; background:var(--accent); border-radius:8px; transform-origin:bottom; animation:hsvFill 4s ease-out infinite }
+  .hsv-meter em{ position:absolute; left:-6px; bottom:calc(50% - 1px); width:28px; height:2px; background:var(--ink); font-style:normal; font-size:0 }
+  .hsv-meter em::after{ content:"0.5"; position:absolute; left:32px; top:-8px; font-size:11px; color:var(--ink-3) }
+  .hsv-meter strong{ position:absolute; left:24px; top:-2px; font-weight:500; font-size:12px; color:var(--accent); white-space:nowrap }
+  @keyframes hsvFill{ 0%{ transform:scaleY(0) } 45%,100%{ transform:scaleY(1) } }
+  .hsv-screen{ gap:0; padding:10px 10px 34px; align-items:stretch }
+  .hsv-half{ flex:1; display:grid; place-items:center; align-content:center; gap:6px; border:1.5px solid #D5DAE6; font-size:11px; color:var(--ink-3) }
+  .hsv-half:first-child{ border-radius:8px 0 0 8px; border-right-style:dashed } .hsv-half:nth-child(2){ border-radius:0 8px 8px 0; border-left:0 }
+  .hsv-half .hv{ height:54px; opacity:.45 }
+  .hsv-half.on{ animation:hsvOn 4s ease-in-out infinite } .hsv-half.on .hv{ opacity:1 }
+  @keyframes hsvOn{ 0%,25%{ background:transparent } 40%,85%{ background:color-mix(in srgb, var(--accent) 14%, transparent); border-color:var(--accent) } 100%{ background:transparent } }
+  .hsv-x{ position:absolute; left:0; right:0; bottom:6px; margin:0; text-align:center; font-size:11px; color:#C4584A; text-decoration:line-through }
+  .hsv-row{ gap:4px; flex-wrap:nowrap; align-content:center; padding:10px 8px 28px }
+  .hsv-row .f{ position:relative; display:grid; place-items:center; flex:none; width:32px; height:40px; border-radius:8px; border:1.5px solid #D5DAE6; background:#fff }
+  .hsv-row .f .hv{ height:24px }
+  .hsv-row .f.odd{ border-color:#C4584A; border-style:dashed }
+  .hsv-row .f[style]{ animation:hsvFrame 5s ease-in-out infinite; animation-delay:calc(var(--i) * .3s) }
+  @keyframes hsvFrame{ 0%,100%{ opacity:.5 } 8%,60%{ opacity:1 } }
+  .hsv-row .f.win{ width:42px; height:48px; border-color:var(--accent); background:color-mix(in srgb, var(--accent) 12%, #fff) } .hsv-row .f.win .hv{ height:30px }
+  .hsv-row .arr{ color:var(--ink-3); font-size:16px }
+  .hsv-cap{ position:absolute; left:0; right:0; bottom:8px; margin:0; text-align:center; font-size:11px; color:var(--ink-3) }
+  .hsv-time{ flex-wrap:nowrap; gap:8px; padding:10px }
+  .hsv-time .f{ width:44px; height:50px } .hsv-time .f .hv{ height:32px }
+  .hsv-time small{ position:absolute; top:calc(100% + 5px); left:50%; translate:-50% 0; white-space:nowrap; font-size:10.5px; color:var(--ink-3) }
+  .hsv-time .f.faded{ opacity:.45; border-style:dashed }
+  .hsv-time .hold{ position:relative; display:block; width:54px; height:10px; border-radius:5px; background:#E3E7F2 }
+  .hsv-time .hold i{ position:absolute; inset:0; border-radius:5px; background:var(--accent); transform-origin:left; animation:hsvHold 4s linear infinite }
+  @keyframes hsvHold{ 0%,25%{ transform:scaleX(0) } 70%,100%{ transform:scaleX(1) } }
+  .hsv-time .done{ font-size:20px; color:var(--accent); animation:hsvDone 4s linear infinite }
+  @keyframes hsvDone{ 0%,70%{ background:#fff; color:var(--accent) } 74%,100%{ background:var(--accent); color:#fff } }
+  @media (max-width:400px){ .hsv-time{ gap:4px } .hsv-time .hold{ width:30px } .hsv-time small{ font-size:9.5px } }
+  @media (prefers-reduced-motion:reduce){ .hv.tilt, .hsv-old, .hsv-meter i b, .hsv-half.on, .hsv-row .f[style], .hsv-time .hold i, .hsv-time .done{ animation:none } .hsv-old{ opacity:1 } }
+  /* testing visuals */
+  .hst-grid{ display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr)); gap:var(--lp-gap, 24px); margin-top:var(--s-5) }
+  .hst-card{ padding:clamp(16px,2vw,24px); border-radius:8px; background:var(--prod-pale, #EEF2FF); display:grid; gap:8px; align-content:start }
+  .hst-card svg{ width:100%; height:auto; aspect-ratio:240/140; overflow:hidden; margin-bottom:6px; background:var(--paper); border-radius:6px }
+  .hst-card b{ font-weight:500; font-size:18px; line-height:1.3; color:var(--ink) }
+  .hst-card p{ margin:0; font-size:15px; line-height:1.55; color:var(--ink-2) }
+  .hst-card p span{ display:inline-block; margin-right:6px; padding:1px 8px; border-radius:999px; background:var(--accent); color:#fff; font-size:12px; letter-spacing:.06em; text-transform:uppercase; vertical-align:1px }
+  .hst-t{ font-family:var(--sans); font-size:11px; fill:var(--ink-3) } .hst-ok{ fill:var(--accent); font-weight:500 } .hst-bad{ fill:#C4584A; text-decoration:line-through }
+  .hst-ring{ fill:none; stroke:#C9CEDB; stroke-width:1.5; stroke-dasharray:4 4 } .hst-ring--on{ stroke:var(--accent); stroke-dasharray:none; stroke-width:2 }
+  .hst-bone, .hst-f{ stroke:var(--ink-2); stroke-width:6; stroke-linecap:round; fill:none } .hst-bent{ stroke-linejoin:round }
+  .hst-j{ fill:#fff; stroke:var(--ink-2); stroke-width:2.5 } .hst-tip{ fill:var(--accent) } .hst-w{ fill:var(--ink) }
+  .hst-finger{ transform-origin:60px 125px; animation:hstTilt 5s ease-in-out infinite }
+  @keyframes hstTilt{ 0%,15%{ transform:rotate(0deg) } 45%,65%{ transform:rotate(100deg) } 95%,100%{ transform:rotate(0deg) } }
+  .hst-palm{ fill:#E3E7F2 } .hst-track{ fill:#E3E7F2 } .hst-fill{ fill:var(--accent); transform-box:fill-box; transform-origin:bottom; animation:hstFill 4s ease-out infinite }
+  @keyframes hstFill{ 0%{ transform:scaleY(0) } 45%,85%{ transform:scaleY(.78) } 100%{ transform:scaleY(.78) } }
+  .hst-cut{ stroke:var(--ink); stroke-width:2 }
+  .hst-screen{ fill:#F3F5FA; stroke:#D5DAE6 } .hst-mid{ stroke:#D5DAE6; stroke-dasharray:4 4 }
+  .hst-slot{ fill:none; stroke:#C9CEDB; stroke-width:3 } .hst-slot--on{ stroke:var(--accent); animation:hstSlot 4s ease-in-out infinite }
+  @keyframes hstSlot{ 0%,30%{ fill:transparent } 45%,85%{ fill:color-mix(in srgb, var(--accent) 22%, transparent) } 100%{ fill:transparent } }
+  .hst-hand circle{ fill:var(--ink-2) } .hst-hand{ animation:hstMove 4s ease-in-out infinite }
+  @keyframes hstMove{ 0%{ transform:translate(-30px,34px) } 40%,85%{ transform:translate(0,0) } 100%{ transform:translate(-30px,34px) } }
+  .hst-frames rect{ fill:#fff; stroke:#D5DAE6; stroke-width:2 } .hst-frames text, .hst-win text{ font-size:18px; text-anchor:middle }
+  .hst-frames .odd rect{ stroke:#C4584A; stroke-dasharray:4 3 }
+  .hst-frames g{ animation:hstFrame 5s ease-in-out infinite; animation-delay:calc(var(--i) * .35s) }
+  @keyframes hstFrame{ 0%,100%{ opacity:.45 } 8%,60%{ opacity:1 } }
+  .hst-arrow{ fill:none; stroke:var(--ink-3); stroke-width:2; stroke-linecap:round; stroke-linejoin:round }
+  .hst-win rect{ fill:color-mix(in srgb, var(--accent) 18%, #fff); stroke:var(--accent); stroke-width:2 }
+  .hst-line{ stroke:#D5DAE6; stroke-width:4; stroke-linecap:round } .hst-old{ stroke:#C9CEDB; stroke-width:4; stroke-dasharray:3 5 }
+  .hst-holdbg{ fill:#E3E7F2 } .hst-hold{ fill:var(--accent); transform-box:fill-box; transform-origin:left; animation:hstHold 4s linear infinite }
+  @keyframes hstHold{ 0%,30%{ transform:scaleX(0) } 70%,100%{ transform:scaleX(1) } }
+  .hst-done{ fill:#fff; stroke:var(--accent); stroke-width:3; animation:hstDone 4s linear infinite }
+  @keyframes hstDone{ 0%,70%{ fill:#fff } 74%,100%{ fill:var(--accent) } }
+  @media (prefers-reduced-motion:reduce){ .hst-finger, .hst-fill, .hst-slot--on, .hst-hand, .hst-frames g, .hst-hold, .hst-done{ animation:none } .hst-fill{ transform:scaleY(.78) } }
+  /* model explainer */
+  .hsm-pair{ display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:var(--lp-gap, 24px); margin-top:var(--s-5) }
+  @media (max-width:760px){ .hsm-pair{ grid-template-columns:1fr } }
+  .hsm-card{ margin:0; padding:clamp(12px,1.6vw,20px); border-radius:8px; background:var(--prod-pale, #EEF2FF); display:grid; gap:var(--s-3) }
+  .hsm-img{ position:relative; width:100%; aspect-ratio:1600/960; border-radius:6px; overflow:hidden; background:#ddd }
+  .hsm-img img, .hsm-img svg{ position:absolute; inset:0; width:100%; height:100%; display:block; object-fit:cover }
+  .hsm-card figcaption{ display:grid; gap:4px; padding:0 4px }
+  .hsm-card figcaption b{ font-weight:500; color:var(--ink); font-size:17px }
+  .hsm-card figcaption span{ font-size:15px; line-height:1.55; color:var(--ink-2) }
+  .hsm-card.is-win figcaption b{ color:var(--accent) }
+  .hsm-box{ fill:none; stroke:#fff; stroke-width:5; stroke-dasharray:18 12 }
+  .hsm-tag rect{ fill:var(--ink) } .hsm-tag text{ fill:#fff; font-size:32px; font-family:var(--sans) }
+  .hsm-bone{ stroke:#5B7CFA; stroke-width:6; stroke-linecap:round; stroke-dasharray:var(--l); stroke-dashoffset:var(--l); animation:hsmDraw 7s ease-in-out infinite }
+  .hsm-dot{ fill:#fff; stroke:#3D5BE0; stroke-width:5; transform-box:fill-box; transform-origin:center; opacity:0; animation:hsmPop 7s ease-out infinite; animation-delay:calc(var(--i) * .05s) }
+  .hsm-call line{ stroke:#fff; stroke-width:3 } .hsm-call rect{ fill:var(--ink) } .hsm-call text{ fill:#fff; font-size:30px; font-family:var(--sans) }
+  .hsm-call{ opacity:0; animation:hsmCall 7s ease-out infinite }
+  @keyframes hsmPop{ 0%{opacity:0;transform:scale(.2)} 8%{opacity:1;transform:scale(1)} 84%{opacity:1;transform:scale(1)} 95%,100%{opacity:0;transform:scale(.6)} }
+  @keyframes hsmDraw{ 0%,26%{stroke-dashoffset:var(--l)} 46%,84%{stroke-dashoffset:0} 95%,100%{stroke-dashoffset:var(--l)} }
+  @keyframes hsmCall{ 0%,46%{opacity:0} 54%,84%{opacity:1} 95%,100%{opacity:0} }
+  .hsm-flow{ display:flex; flex-wrap:wrap; align-items:center; justify-content:center; gap:8px; margin-top:var(--s-6) }
+  .hsm-flow .arw{ color:var(--ink-3) }
+  .hsm-step{ --c:var(--ink-2); padding:9px 14px; border-radius:999px; font-size:14px; line-height:1.2; color:var(--c); background:var(--paper); box-shadow:0 0 0 1px var(--rule-strong, #d7d7d7) inset;
+    animation:hsmStep 9.6s ease-in-out infinite; animation-delay:calc(var(--i) * 1.2s) }
+  .hsm-step.mine{ --c:var(--accent); box-shadow:0 0 0 1.5px var(--accent) inset }
+  @keyframes hsmStep{ 0%{background:var(--paper);color:var(--c)} 3%,10%{background:var(--accent);color:#fff;translate:0 -3px} 14%,100%{background:var(--paper);color:var(--c);translate:0 0} }
+  .hsm-legend{ display:flex; justify-content:center; align-items:center; gap:8px; margin:var(--s-3) 0 0; font-size:14px; color:var(--ink-3) }
+  .hsm-legend i{ display:inline-block; width:12px; height:12px; border-radius:50%; box-shadow:0 0 0 1px var(--rule-strong, #d7d7d7) inset; margin-left:10px }
+  .hsm-legend i.b{ box-shadow:0 0 0 1.5px var(--accent) inset }
+  @media (prefers-reduced-motion:reduce){ .hsm-bone{ animation:none; stroke-dashoffset:0 } .hsm-dot, .hsm-call{ animation:none; opacity:1 } .hsm-step{ animation:none } }
+  /* rebuild 2026-11-27 */
+  .cs-table{ width:100%; margin-top:var(--s-5); border-collapse:collapse; font-size:16px }
+  .cs-table th, .cs-table td{ padding:12px 14px; border-bottom:1px solid var(--rule); text-align:left; vertical-align:top; line-height:1.5 }
+  .cs-table th{ font-weight:500; font-size:13px; letter-spacing:.12em; text-transform:uppercase; color:var(--ink-3) }
+  .cs-table td:first-child{ color:var(--ink-2) }
+  .cs-table td.win{ color:var(--ink); font-weight:500 }
+  @media (max-width:600px){ .cs-table{ font-size:14px } .cs-table th, .cs-table td{ padding:10px 8px } }
+  .cs-bullets{ margin:var(--s-3) 0 0; padding:0; list-style:none; display:grid; gap:10px }
+  .cs-bullets li{ position:relative; padding-left:20px; font-size:16px; line-height:1.6; color:var(--ink-2) }
+  .cs-bullets li::before{ content:""; position:absolute; left:2px; top:.72em; width:8px; height:1.5px; background:var(--accent-vivid) }
+  .cs-bullets b{ color:var(--ink); font-weight:500 }
+  .cs-note{ margin-top:var(--s-5); padding-top:var(--s-3); border-top:1px solid var(--rule); font-size:14px; line-height:1.6; color:var(--ink-3) }
+  .cs-note a{ color:var(--accent); }
+  .hs-src{ display:flex; align-items:center; gap:12px; margin:var(--s-5) auto 0; padding:12px 16px; border-radius:var(--radius-card); background:var(--prod-pale); color:var(--ink); text-decoration:none; width:fit-content; max-width:100% }
+  .hs-src > span:last-child{ display:grid; gap:2px } .hs-src b{ font-weight:500 }
+  .hs-src-ic{ display:grid; place-items:center; width:40px; height:40px; flex:none; border-radius:12px; background:var(--paper); color:var(--accent) }
+  .deskmock{ display:block; width:100%; max-width:980px; margin:0 auto }
+  .deskmock .dm-scr{ position:relative; background:#16171a; padding:clamp(6px,1.1vw,14px); border-radius:clamp(10px,1.4vw,18px); box-shadow:0 24px 48px -24px rgba(23,24,26,.35) }
+  .deskmock .dm-scr > video{ display:block; width:100%; height:auto; aspect-ratio:16/10; object-fit:cover; border-radius:clamp(3px,.4vw,6px); background:#f6f4f0 }
+  .deskmock .dm-neck{ width:14%; height:clamp(22px,4.2vw,56px); margin:0 auto; background:linear-gradient(180deg,#b9bcc1,#d4d6da) }
+  .deskmock .dm-foot{ width:28%; height:clamp(5px,.7vw,9px); margin:0 auto; border-radius:8px 8px 3px 3px; background:#c6c8cc }
+</style>
+<style>
+  /* HandSync product colours, sampled from the game screens: the periwinkle progress bar #6C8BE6 (light end #B8C8F8),
+     a deeper blue #3557B7 for text, on the game's cool pale ground; the Match green stays in the screens themselves */
+  .v2{ --accent:#3557B7; --accent-vivid:#6C8BE6; --prod-pale:#F0F4FE; --prod-panel:#E1E9FC; --prod-on-dark:#A9BEF5 }
+
+  /* case tints follow the product palette too */
+  .v2{ --tint-1:#DCE5FB; --tint-2:#E8EEFD; --tint-3:#D3DEF8; --tint-4:#E4ECFC; --tint-5:#CBD8F7; --accent-wash:color-mix(in srgb, var(--accent-vivid) 16%, transparent) }
+  /* v3 holders: every screen sits flat on the product's pale ground; no bezel, tape, tilt, spark or shadow */
+  .v2 .plate, .v2 .hs-plate, .v2 a.plate.zoom, .v2 a.plate.crop{ background:var(--prod-pale) !important; background-image:none !important;
+    border:0 !important; box-shadow:none !important; border-radius:8px !important; padding:clamp(16px, 3vw, 40px) !important }
+  .v2 .plate::before, .v2 .plate::after, .v2 .hs-plate::before, .v2 .hs-plate::after,
+  .v2 .ovcard::before, .v2 .spark, .v2 .zoomhint, .v2 .ipad-cam, .v2 .keys{ display:none !important }
+  .v2 .shot, .v2 .plate .shot, .v2 .plate .trio .shot, .v2 .plate--quiet .shot, .v2 .device .shot{ transform:none !important; rotate:0deg !important;
+    filter:none !important; border:0 !important; border-radius:6px !important; box-shadow:0 0 0 1px rgba(23,24,26,.06) !important; background:#fff }
+  .v2 .shot:hover, .v2 .plate .shot:hover, .v2 a.plate.zoom:hover .shot{ transform:none !important; filter:none !important }
+  .v2 .ipad{ background:none !important; padding:0 !important; border-radius:0 !important; transform:none !important }
+  .v2 .ipad .shotslot, .v2 .shotslot{ border-radius:6px; box-shadow:none !important; transform:none !important }
+  .v2 .uicard--sm{ transform:none !important; box-shadow:0 0 0 1px var(--rule) !important }
+  .v2 .ovcard{ box-shadow:none !important; transform:none !important; background:var(--paper) !important; border-radius:6px !important }
+  .v2 .vidbox{ background:var(--prod-pale) !important; border-radius:8px !important }
+  .v2 .shotwrap, .v2 .heroshot{ box-shadow:none !important; transform:none !important }
+  .v2 .chip:hover, .v2 .tag:hover{ rotate:0deg }
+</style>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;500&amp;display=swap">
+<link rel="stylesheet" href="assets/matcha-peek.css">
+<link rel="stylesheet" href="assets/chrome.css">
+<link rel="stylesheet" href="assets/csb.css">
+</head>
+<body>
+<div id="dc-root"><div class="sc-host"><div class="v2" data-gx="hs"><a class="sr-only" href="#context">Skip to the case study</a><header class="lp-top">
+  <div class="lp-wrap lp-top-in">
+    <a class="lp-mark" href="index.html" aria-label="Wendy Wong, home">wendy · wong</a>
+    <nav class="lp-nav" aria-label="Primary">
+      <ul>
+        <li><a href="index.html#work" aria-current="page">work</a></li>
+        <li><a href="About.html">about</a></li>
+        <li class="hide-sm"><a href="https://drive.google.com/file/d/1AveoptPHp1-q52pO3ydA9Q-p1F_3DOo4/view?usp=sharing" target="_blank" rel="noopener">resume <span class="ext" aria-hidden="true">↗</span></a></li>
+        <li><a href="Contact.html">contact</a></li>
+      </ul>
+    </nav>
+  </div></header><nav class="cs-rail" id="cs-rail" aria-label="Case study sections">
+  <ul>
+    <li><a href="#context" data-sec="context">Context</a></li>
+    <li><a href="#inspiration" data-sec="inspiration">Inspiration</a></li>
+    <li><a href="#brief" data-sec="brief">The brief</a></li>
+    <li><a href="#model" data-sec="model">The model</a></li>
+    <li><a href="#testing" data-sec="testing">Testing</a></li>
+    <li><a href="#interface" data-sec="interface">The interface</a></li>
+    <li><a href="#results" data-sec="results">The results</a></li>
+    <li><a href="#impact" data-sec="impact">Takeaway</a></li>
+    <li><a href="#see-next" data-sec="see-next">See next</a></li>
+  </ul></nav><main class="cs" id="top" data-synced="2026-11-27-problem-scenes">
+  <div class="cs-col">
+
+    <div class="sc-host"><div class="" data-gx="hs" style="display: contents;"><div class="" style="display: contents;"><div class="" style="display: contents;">
+    <div class="cs-cover cs-hero cs-hero--plain" style="background-color: transparent; background-image: none; aspect-ratio: 1951 / 806;">
+      <img src="assets/uploads/fd00a4deaeaf936286cf55c48fdbee92.webp" alt="Illustration: a fist and an open hand raised side by side over a periwinkle wave" width="1951" height="806" style="object-position: 50% 50%;">
+    </div>
+
+    <div class="cs-head">
+      <div>
+        <p class="cs-flag">HandSync · solo build with vibe coding</p>
+        <h1 class="cs-title">A Japanese hand exercise, rebuilt as a webcam test of bilateral coordination</h1>
+        <dl class="cs-meta">
+          <div><dt>Role</dt><dd>Solo: brief, model, testing, design</dd></div>
+          <div><dt>Duration</dt><dd>Mar to May 2026</dd></div>
+          <div class="wide"><dt>Scope</dt><dd>A browser game for adults 65 and over. Two hand shapes at once, one per hand, tracked on the device and scored per hand.</dd></div>
+        </dl>
+      </div>
+      <div>
+        <p class="cs-summary" style="font-weight: 400;">Older adults read a missed match as proof of their own decline, and few want their face on a server. So the product had to forgive stiff, tilted hands, never show a fail state, and keep every frame on the device. I used AI to write the code fast, then tested each build on real hands and directed every fix: the model, the thresholds, and what the results say.</p>
+        <ul class="cs-pills" aria-label="Topics"><li>Computer vision</li><li>Vibe coding</li><li>Cognitive health</li><li>Data analysis</li></ul>
+        <a class="cs-skip" href="#results"><i aria-hidden="true">↓</i>Skip to the results</a>
+      </div>
+    </div>
+
+    <section class="cs-sec" id="context" aria-labelledby="ctx-h" style="margin-top: var(--s-7);">
+      <p class="cs-label" id="ctx-h">Context</p>
+      <div class="cs-two" style="margin-top: 0px;">
+        <div>
+          <h2>The problem</h2>
+          <p>The exercise trains <em>divided attention and bilateral coordination</em>, but it needs a caller in the room and records nothing. Most digital brain training is screen taps, which leaves the hands out.</p>
+        </div>
+        <div>
+          <h2>What I decided</h2>
+          <p><em>Model:</em> finger landmarks over image labels, hands assigned by screen side, thresholds that forgive stiff and tilted hands. <em>Design:</em> outlines drawn where the hand goes, no fail state, and results that show each hand and the gap between them.</p>
+        </div>
+      </div>
+      <p class="cs-label" style="margin-top: var(--s-7);">Impact</p>
+      <div class="cs-impact">
+        <div><b>0.97</b><span>classifier confidence on a clean shape, 0.78 with three fingers open, under 0.5 rejected</span></div>
+        <div><b>4 measures</b><span>reaction, accuracy, coordination and consistency, per hand</span></div>
+        <div><b>5 + 500</b><span>frame vote and ms hold before any of the 5 hand shapes counts as a match</span></div>
+      </div>
+      <div class="cs-scr" style="margin-top: var(--s-6);">
+        <div class="deskmock">
+          <div class="dm-scr"><video data-autoplay="" src="assets/uploads/463c65155104efd44b70c30c9c8b20bb.mp4" poster="assets/uploads/a3c2f78ffe9cea6c9dc2f1e37248e3de.webp" autoplay="" playsinline="" preload="auto" aria-label="HandSync walkthrough in a desktop browser: camera check, the game, then the results"></video></div>
+          <div class="dm-neck"></div><div class="dm-foot"></div>
+        </div>
+        <span class="fig">fig. 01 · one full session, camera check to results</span>
+      </div>
+    </section>
+
+    <section class="cs-sec" id="inspiration" aria-labelledby="ins-h">
+      <p class="cs-label">Inspiration</p>
+      <div class="cs-st">
+        <h2 id="ins-h">A hand game from a Japanese day-care centre, <em>worth measuring</em></h2>
+      </div>
+      <div class="cs-side flip" style="display: flex; flex-wrap: wrap; align-items: center; gap: clamp(24px, 4vw, 56px);">
+        <div class="cs-scr" style="padding: var(--s-4); display: block; flex: 0 1 auto; width: fit-content; max-width: 100%; margin-inline: auto;">
+          <video data-autoplay="" src="assets/uploads/8cd92f5fe5b8d70ef1dbede500a61360.mp4" poster="assets/uploads/41632cb0d2e27acb025ce965abf0f77f.webp" autoplay="" playsinline="" preload="auto" aria-label="Residents at a Japanese day-care centre place both hands on hand shapes drawn on paper, a different shape for each hand" style="display: block; width: 423px; max-width: 100%; height: auto; aspect-ratio: 402 / 664; border-radius: 8px;"></video>
+        </div>
+        <div style="flex: 1 1 300px; min-width: 0px;">
+          <h3>Two hands, two different shapes</h3>
+          <p style="width: 100%;">Residents place each hand on a different shape drawn on paper, then switch. It trains attention and coordination, but it needs a caller in the room and nothing is recorded. On a webcam it runs alone, and every move becomes data.</p>
+          <a class="hs-src" href="https://www.instagram.com/reel/DVh-YalEwvX/" target="_blank" rel="noopener" style="margin: var(--s-4) 0 0; width: 100%;">
+            <span class="hs-src-ic" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="5"></rect><circle cx="12" cy="12" r="4"></circle><circle cx="17.5" cy="6.5" r=".6" fill="currentColor"></circle></svg></span>
+            <span><b>Video: @yuu_kari5220 ↗</b><span class="t-small" style="color: var(--ink-3);">Original reel on Instagram</span></span>
+          </a>
+          <p class="t-small" style="margin: var(--s-2) 0 0; color: var(--ink-3); width: 100%;"><a href="https://www.instagram.com/yuu_kari5220/" target="_blank" rel="noopener" style="color: var(--accent);">instagram.com/yuu_kari5220</a></p>
+        </div>
+      </div>
+      <div class="cs-panel" style="margin-top: var(--s-5);"><div class="cs-cards" style="--n: 2;">
+        <div><p class="k">Why digitise</p><b>More useful data</b><p>A caller sees roughly who kept up. The camera logs each hand on each pair: time to the right shape, the wrong shapes first, the gap between hands.</p></div>
+        <div><p class="k">What it trains</p><b>Bilateral coordination</b><p>Two different shapes at once makes the left and right sides work together. The gap between the hands is measured in milliseconds, which no one sees by eye.</p></div>
+        <div><p class="k">What it trains</p><b>Attention and switching</b><p>No shape repeats, so every pair means reading the prompt again, holding two targets and switching.</p></div>
+        <div><p class="k">Why digitise</p><b>No caller needed</b><p>A browser and a webcam at home. The pace adapts on its own and results arrive when the session ends.</p></div>
+      </div></div>
+    </section></div></div></div></div>
+
+    <div class="sc-host"><div class="" data-gx="hs" style="display: contents;"><div class="" style="display: contents;"><div class="" style="display: contents;">
+    <section class="cs-sec" id="brief" aria-labelledby="br-h">
+      <p class="cs-label">The brief</p>
+      <div class="cs-st">
+        <h2 id="br-h">Scoped <em>before the first prompt</em></h2>
+        <p>I wrote a mini PRD for a two-hour vibe coding workshop. It fixed who the game is for and what it may never say, before any code existed.</p>
+      </div>
+      <table class="cs-table">
+        <thead><tr><th style="width: 22%;">Brief</th><th>My decision</th><th>Why</th></tr></thead>
+        <tbody>
+          <tr><td>Users</td><td class="win">Adults 65 and over, at a webcam, at arm's length</td><td>A carer may help once. After that it has to work alone.</td></tr>
+          <tr><td>Language</td><td class="win">Never "dementia", "impairment" or "test"</td><td>Brain training and "your score this round". Warm, never clinical.</td></tr>
+          <tr><td>Shapes</td><td class="win">Rock, paper, scissors first, five later</td><td>Fewer choices to learn (Hick's law). Expand once detection is proven.</td></tr>
+          <tr><td>Classifier</td><td class="win">Rules on hand landmarks, not a model trained on live examples</td><td>No training data, every threshold readable. The known cost: stiff, arthritic hands.</td></tr>
+          <tr><td>Privacy</td><td class="win">Nothing leaves the browser</td><td>Camera consent has to feel safe before it is asked for.</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section class="cs-sec" id="model" aria-labelledby="mo-h">
+      <p class="cs-label">The model</p>
+      <div class="cs-st">
+        <h2 id="mo-h">Hugging Face sees a hand. <em>The game needs fingers</em></h2>
+        <p>The plan named a Hugging Face model. In the browser, its models look at the whole picture and give one answer, like "hand". A fist and a thumbs-up are both "hand". To tell them apart, the game has to know where every finger is.</p>
+      </div>
+      <div class="hsm-pair">
+        <figure class="hsm-card">
+          <div class="hsm-img"><img src="assets/uploads/e64650632a36a7668d7095e7af1147e2.webp" alt="" loading="lazy"><svg viewBox="0 0 1600 960" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Two real hands on a webcam, each inside one box labelled hand"><rect class="hsm-box" x="102" y="154" width="401" height="745" rx="10"></rect><g class="hsm-tag"><rect x="102" y="96" width="150" height="50" rx="8"></rect><text x="122" y="132">hand</text></g><rect class="hsm-box" x="1053" y="317" width="401" height="587" rx="10"></rect><g class="hsm-tag"><rect x="1053" y="259" width="150" height="50" rx="8"></rect><text x="1073" y="295">hand</text></g></svg></div>
+          <figcaption><b>What Hugging Face gives</b><span>One box per hand and one label. It knows a hand is there, not what the fingers are doing.</span></figcaption>
+        </figure>
+        <figure class="hsm-card is-win">
+          <div class="hsm-img"><img src="assets/uploads/e64650632a36a7668d7095e7af1147e2.webp" alt="" loading="lazy"><svg viewBox="0 0 1600 960" preserveAspectRatio="xMidYMid slice" role="img" aria-label="The same hands with 21 points on every joint and fingertip, linked into a skeleton"><g><line class="hsm-bone" x1="374" y1="849" x2="454" y2="740" style="--l: 137;"></line><line class="hsm-bone" x1="454" y1="740" x2="457" y2="596" style="--l: 146;"></line><line class="hsm-bone" x1="457" y1="596" x2="456" y2="503" style="--l: 95;"></line><line class="hsm-bone" x1="456" y1="503" x2="463" y2="422" style="--l: 83;"></line><line class="hsm-bone" x1="374" y1="849" x2="327" y2="485" style="--l: 369;"></line><line class="hsm-bone" x1="327" y1="485" x2="317" y2="360" style="--l: 127;"></line><line class="hsm-bone" x1="317" y1="360" x2="344" y2="282" style="--l: 85;"></line><line class="hsm-bone" x1="344" y1="282" x2="380" y2="223" style="--l: 71;"></line><line class="hsm-bone" x1="327" y1="485" x2="272" y2="499" style="--l: 59;"></line><line class="hsm-bone" x1="272" y1="499" x2="226" y2="356" style="--l: 152;"></line><line class="hsm-bone" x1="226" y1="356" x2="247" y2="263" style="--l: 97;"></line><line class="hsm-bone" x1="247" y1="263" x2="285" y2="194" style="--l: 81;"></line><line class="hsm-bone" x1="272" y1="499" x2="230" y2="544" style="--l: 64;"></line><line class="hsm-bone" x1="230" y1="544" x2="172" y2="416" style="--l: 143;"></line><line class="hsm-bone" x1="172" y1="416" x2="207" y2="337" style="--l: 88;"></line><line class="hsm-bone" x1="207" y1="337" x2="259" y2="281" style="--l: 78;"></line><line class="hsm-bone" x1="230" y1="544" x2="196" y2="613" style="--l: 79;"></line><line class="hsm-bone" x1="374" y1="849" x2="196" y2="613" style="--l: 298;"></line><line class="hsm-bone" x1="196" y1="613" x2="142" y2="517" style="--l: 112;"></line><line class="hsm-bone" x1="142" y1="517" x2="166" y2="456" style="--l: 68;"></line><line class="hsm-bone" x1="166" y1="456" x2="214" y2="414" style="--l: 66;"></line><line class="hsm-bone" x1="1299" y1="854" x2="1190" y2="788" style="--l: 129;"></line><line class="hsm-bone" x1="1190" y1="788" x2="1120" y2="662" style="--l: 146;"></line><line class="hsm-bone" x1="1120" y1="662" x2="1093" y2="554" style="--l: 113;"></line><line class="hsm-bone" x1="1093" y1="554" x2="1102" y2="475" style="--l: 82;"></line><line class="hsm-bone" x1="1299" y1="854" x2="1211" y2="545" style="--l: 323;"></line><line class="hsm-bone" x1="1211" y1="545" x2="1185" y2="427" style="--l: 123;"></line><line class="hsm-bone" x1="1185" y1="427" x2="1137" y2="374" style="--l: 74;"></line><line class="hsm-bone" x1="1137" y1="374" x2="1102" y2="357" style="--l: 41;"></line><line class="hsm-bone" x1="1211" y1="545" x2="1274" y2="544" style="--l: 65;"></line><line class="hsm-bone" x1="1274" y1="544" x2="1280" y2="386" style="--l: 160;"></line><line class="hsm-bone" x1="1280" y1="386" x2="1219" y2="376" style="--l: 64;"></line><line class="hsm-bone" x1="1219" y1="376" x2="1179" y2="416" style="--l: 59;"></line><line class="hsm-bone" x1="1274" y1="544" x2="1339" y2="564" style="--l: 70;"></line><line class="hsm-bone" x1="1339" y1="564" x2="1330" y2="421" style="--l: 145;"></line><line class="hsm-bone" x1="1330" y1="421" x2="1258" y2="454" style="--l: 81;"></line><line class="hsm-bone" x1="1258" y1="454" x2="1225" y2="522" style="--l: 78;"></line><line class="hsm-bone" x1="1339" y1="564" x2="1414" y2="605" style="--l: 87;"></line><line class="hsm-bone" x1="1299" y1="854" x2="1414" y2="605" style="--l: 276;"></line><line class="hsm-bone" x1="1414" y1="605" x2="1390" y2="493" style="--l: 117;"></line><line class="hsm-bone" x1="1390" y1="493" x2="1330" y2="505" style="--l: 63;"></line><line class="hsm-bone" x1="1330" y1="505" x2="1297" y2="558" style="--l: 64;"></line></g><g><circle class="hsm-dot" cx="374" cy="849" r="12" style="--i: 0;"></circle><circle class="hsm-dot" cx="454" cy="740" r="10" style="--i: 1;"></circle><circle class="hsm-dot" cx="457" cy="596" r="10" style="--i: 2;"></circle><circle class="hsm-dot" cx="456" cy="503" r="10" style="--i: 3;"></circle><circle class="hsm-dot" cx="463" cy="422" r="12" style="--i: 4;"></circle><circle class="hsm-dot" cx="327" cy="485" r="10" style="--i: 5;"></circle><circle class="hsm-dot" cx="317" cy="360" r="10" style="--i: 6;"></circle><circle class="hsm-dot" cx="344" cy="282" r="10" style="--i: 7;"></circle><circle class="hsm-dot" cx="380" cy="223" r="12" style="--i: 8;"></circle><circle class="hsm-dot" cx="272" cy="499" r="10" style="--i: 9;"></circle><circle class="hsm-dot" cx="226" cy="356" r="10" style="--i: 10;"></circle><circle class="hsm-dot" cx="247" cy="263" r="10" style="--i: 11;"></circle><circle class="hsm-dot" cx="285" cy="194" r="12" style="--i: 12;"></circle><circle class="hsm-dot" cx="230" cy="544" r="10" style="--i: 13;"></circle><circle class="hsm-dot" cx="172" cy="416" r="10" style="--i: 14;"></circle><circle class="hsm-dot" cx="207" cy="337" r="10" style="--i: 15;"></circle><circle class="hsm-dot" cx="259" cy="281" r="12" style="--i: 16;"></circle><circle class="hsm-dot" cx="196" cy="613" r="10" style="--i: 17;"></circle><circle class="hsm-dot" cx="142" cy="517" r="10" style="--i: 18;"></circle><circle class="hsm-dot" cx="166" cy="456" r="10" style="--i: 19;"></circle><circle class="hsm-dot" cx="214" cy="414" r="12" style="--i: 20;"></circle><circle class="hsm-dot" cx="1299" cy="854" r="12" style="--i: 21;"></circle><circle class="hsm-dot" cx="1190" cy="788" r="10" style="--i: 22;"></circle><circle class="hsm-dot" cx="1120" cy="662" r="10" style="--i: 23;"></circle><circle class="hsm-dot" cx="1093" cy="554" r="10" style="--i: 24;"></circle><circle class="hsm-dot" cx="1102" cy="475" r="12" style="--i: 25;"></circle><circle class="hsm-dot" cx="1211" cy="545" r="10" style="--i: 26;"></circle><circle class="hsm-dot" cx="1185" cy="427" r="10" style="--i: 27;"></circle><circle class="hsm-dot" cx="1137" cy="374" r="10" style="--i: 28;"></circle><circle class="hsm-dot" cx="1102" cy="357" r="12" style="--i: 29;"></circle><circle class="hsm-dot" cx="1274" cy="544" r="10" style="--i: 30;"></circle><circle class="hsm-dot" cx="1280" cy="386" r="10" style="--i: 31;"></circle><circle class="hsm-dot" cx="1219" cy="376" r="10" style="--i: 32;"></circle><circle class="hsm-dot" cx="1179" cy="416" r="12" style="--i: 33;"></circle><circle class="hsm-dot" cx="1339" cy="564" r="10" style="--i: 34;"></circle><circle class="hsm-dot" cx="1330" cy="421" r="10" style="--i: 35;"></circle><circle class="hsm-dot" cx="1258" cy="454" r="10" style="--i: 36;"></circle><circle class="hsm-dot" cx="1225" cy="522" r="12" style="--i: 37;"></circle><circle class="hsm-dot" cx="1414" cy="605" r="10" style="--i: 38;"></circle><circle class="hsm-dot" cx="1390" cy="493" r="10" style="--i: 39;"></circle><circle class="hsm-dot" cx="1330" cy="505" r="10" style="--i: 40;"></circle><circle class="hsm-dot" cx="1297" cy="558" r="12" style="--i: 41;"></circle></g><g><g class="hsm-call"><line x1="380" y1="223" x2="290" y2="213"></line><rect x="101" y="187" width="189" height="50" rx="25"></rect><text x="119" y="223">fingertip</text></g><g class="hsm-call"><line x1="317" y1="360" x2="167" y2="400"></line><rect x="46" y="374" width="121" height="50" rx="25"></rect><text x="64" y="410">joint</text></g><g class="hsm-call"><line x1="374" y1="849" x2="214" y2="849"></line><rect x="93" y="823" width="121" height="50" rx="25"></rect><text x="111" y="859">wrist</text></g></g></svg></div>
+          <figcaption><b>What the game needs: 21 points per hand</b><span>A dot on the wrist, every knuckle, every joint and every fingertip. Open fingers point away from the wrist, folded ones curl back, and that tells the shape.</span></figcaption>
+        </figure>
+      </div>
+      <ul class="cs-bullets" style="max-width: 760px; margin: var(--s-5) auto 0;">
+        <li><b>My call: MediaPipe.</b> It marks those 21 points on each hand, live, on the laptop itself. Nothing is uploaded.</li>
+        <li><b>Built to swap.</b> The game only asks "which shape is this?", so a Hugging Face model can plug in later without touching the game.</li>
+      </ul>
+      <div class="hsm-flow" aria-label="Each camera frame, step by step">
+        <span class="hsm-step" style="--i: 0;">Camera frame</span><span class="arw" aria-hidden="true">→</span><span class="hsm-step" style="--i: 1;">Find the hand</span><span class="arw" aria-hidden="true">→</span><span class="hsm-step" style="--i: 2;">Mark 21 points</span><span class="arw" aria-hidden="true">→</span><span class="hsm-step mine" style="--i: 3;">Left or right side?</span><span class="arw" aria-hidden="true">→</span><span class="hsm-step mine" style="--i: 4;">Which shape?</span><span class="arw" aria-hidden="true">→</span><span class="hsm-step mine" style="--i: 5;">Same answer 5 frames running?</span><span class="arw" aria-hidden="true">→</span><span class="hsm-step mine" style="--i: 6;">Held half a second?</span><span class="arw" aria-hidden="true">→</span><span class="hsm-step" style="--i: 7;">Match</span>
+      </div>
+      <p class="hsm-legend"><i class="g"></i>comes with the model <i class="b"></i>rules I set</p>
+    </section>
+
+    <section class="cs-sec" id="testing" aria-labelledby="te-h">
+      <p class="cs-label">Testing</p>
+      <div class="cs-st">
+        <h2 id="te-h">Five failures, <em>five decisions</em></h2>
+        <p>The first build expected a young hand, held straight up, opening fully. Real hands broke it in five ways. Each card shows what went wrong and the rule I added.</p>
+      </div>
+      <div class="hst-grid">
+        <div class="hst-card"><svg class="hsx hsx-lean" viewBox="0 0 240 140" role="img" aria-label="A hand tilts sideways. Upright, its fingertips point up and the move counts. Leaning, the up check fails and the move is missed.">
+  <defs><linearGradient id="hsxG1" x1="0" y1="1" x2="1" y2="0"><stop stop-color="#C9D8F6"></stop><stop offset=".55" stop-color="#7FA6F0"></stop></linearGradient></defs>
+  <line class="up" x1="94" y1="10" x2="94" y2="126" stroke="#C7CEDD" stroke-width="1.2" stroke-dasharray="3 4"></line>
+  <text x="100" y="18" class="t3">up</text>
+  <g class="rot">
+    <g transform="translate(62,28) scale(.9)"><path d="M56.1139 48.9545C57.446 49.1772 63.7368 45.6351 66.4271 43.8592C66.5635 43.7691 66.7085 43.6794 66.8668 43.5896C72.0269 40.6633 75.7599 39.7291 78.9628 44.0907C80.1916 45.8558 81.0584 49.6186 78.8829 50.0868C68.8378 52.9745 61.2433 63.1005 61.2433 63.1005C58.7025 66.0227 54.9313 71.8022 52.3488 74.6877C43.1625 84.9514 24.1984 86.4783 17.0771 74.6877C13.8045 69.2702 11.6596 56.4816 9.5629 50.5093C7.95489 45.9287 2.46934 32.4327 2.46934 32.4327C0.0169361 25.0755 7.57199 22.109 11.0923 29.5326L15.0963 38.7644C16.2598 41.4913 19.631 42.6188 18.9167 37.9531L14.5923 17.7822C12.991 9.09531 21.8909 6.64354 24.1367 16.1757L28.7909 38.7991C28.7909 39.5922 31.2256 45.2485 30.7047 35.2099L29.5319 9.79414C29.5319 -0.912024 39.4301 -0.279145 39.4301 9.79414L40.7145 37.6253C40.7145 37.6253 41.5696 44.0619 43.8979 37.6253L48.5261 11.7877C50.3706 4.03241 59.6268 6.80062 58.1138 14.3362L52.7989 44.0068C52.3489 46.4283 52.8622 48.9009 55.1831 48.9009L56.1139 48.9545Z" stroke="url(#hsxG1)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" fill="none"></path></g>
+    <line class="vec" x1="94" y1="100" x2="94" y2="46" stroke-width="2" stroke-linecap="round"></line>
+    <path class="vec-h" d="M89 52 L94 44 L99 52" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path>
+  </g>
+  <text x="146" y="40" class="t3">rule: fingertips</text>
+  <text x="146" y="52" class="t3">point up?</text>
+  <g class="s-ok"><rect x="142" y="66" width="92" height="24" rx="12" class="chip-ok"></rect><text x="188" y="82" text-anchor="middle" class="t-ok">yes: counted ✓</text></g>
+  <g class="s-bad"><rect x="142" y="66" width="92" height="24" rx="12" class="chip-bad"></rect><text x="188" y="82" text-anchor="middle" class="t-bad">no: missed ✗</text></g>
+  <text x="188" y="110" text-anchor="middle" class="t3 s-bad">same open hand</text></svg><b>Leaning hands didn't count</b><p><span class="pb">Problem</span> The game checked if fingertips pointed up. A hand leaning sideways failed.</p><p><span>Fix</span> Check that each fingertip is far from the wrist instead. That works at any angle.</p></div>
+        <div class="hst-card"><svg class="hsx hsx-stiff" viewBox="0 0 240 140" role="img" aria-label="An open hand with one stiff finger that stays bent. The count drops from 4 of 4 to 3 of 4 open, and the rule that needs all 4 rejects it.">
+  <defs><linearGradient id="hsxG2" x1="0" y1="1" x2="1" y2="0"><stop stop-color="#C9D8F6"></stop><stop offset=".55" stop-color="#7FA6F0"></stop></linearGradient></defs>
+  <g fill="#fff" stroke="url(#hsxG2)" stroke-width="2.4" stroke-linejoin="round">
+    <rect x="48" y="30" width="12" height="52" rx="6"></rect>
+    <rect x="62" y="22" width="12" height="60" rx="6"></rect>
+    <rect class="bend" x="76" y="26" width="12" height="56" rx="6"></rect>
+    <rect x="90" y="36" width="11" height="46" rx="5.5"></rect>
+    <rect x="26" y="62" width="12" height="38" rx="6" transform="rotate(-38 32 81)"></rect>
+    <rect x="42" y="70" width="62" height="50" rx="16"></rect>
+  </g>
+  <circle cx="54" cy="36" r="3" class="tip"></circle><circle cx="68" cy="28" r="3" class="tip"></circle><circle cx="95.5" cy="42" r="3" class="tip"></circle>
+  <circle cx="82" cy="32" r="3" class="tip tip-bend"></circle>
+  <text x="138" y="36" class="t3">fingers open</text>
+  <g class="s-ok"><text x="138" y="66" class="big ok">4/4</text></g>
+  <g class="s-bad"><text x="138" y="66" class="big bad">3/4</text></g>
+  <text x="138" y="82" class="t3">rule: needs 4/4</text>
+  <g class="s-ok"><rect x="136" y="92" width="94" height="24" rx="12" class="chip-ok"></rect><text x="183" y="108" text-anchor="middle" class="t-ok">open hand ✓</text></g>
+  <g class="s-bad"><rect x="136" y="92" width="94" height="24" rx="12" class="chip-bad"></rect><text x="183" y="108" text-anchor="middle" class="t-bad">not open ✗</text></g></svg><b>Stiff fingers didn't count</b><p><span class="pb">Problem</span> Older hands often can't open every finger fully, so the game said no.</p><p><span>Fix</span> Give each shape a score and pass anything over half. 3 of 4 fingers open is still an open hand.</p></div>
+        <div class="hst-card"><svg class="hsx hsx-mirror" viewBox="0 0 240 140" role="img" aria-label="The player raises their left hand. The camera image is mirrored, so the hand appears on the right of the screen, the model reads a right hand, and the right target lights instead of the left.">
+  <defs><linearGradient id="hsxG3" x1="0" y1="1" x2="1" y2="0"><stop stop-color="#C9D8F6"></stop><stop offset=".55" stop-color="#7FA6F0"></stop></linearGradient>
+    <path id="hsxHand" d="M56.1139 48.9545C57.446 49.1772 63.7368 45.6351 66.4271 43.8592C66.5635 43.7691 66.7085 43.6794 66.8668 43.5896C72.0269 40.6633 75.7599 39.7291 78.9628 44.0907C80.1916 45.8558 81.0584 49.6186 78.8829 50.0868C68.8378 52.9745 61.2433 63.1005 61.2433 63.1005C58.7025 66.0227 54.9313 71.8022 52.3488 74.6877C43.1625 84.9514 24.1984 86.4783 17.0771 74.6877C13.8045 69.2702 11.6596 56.4816 9.5629 50.5093C7.95489 45.9287 2.46934 32.4327 2.46934 32.4327C0.0169361 25.0755 7.57199 22.109 11.0923 29.5326L15.0963 38.7644C16.2598 41.4913 19.631 42.6188 18.9167 37.9531L14.5923 17.7822C12.991 9.09531 21.8909 6.64354 24.1367 16.1757L28.7909 38.7991C28.7909 39.5922 31.2256 45.2485 30.7047 35.2099L29.5319 9.79414C29.5319 -0.912024 39.4301 -0.279145 39.4301 9.79414L40.7145 37.6253C40.7145 37.6253 41.5696 44.0619 43.8979 37.6253L48.5261 11.7877C50.3706 4.03241 59.6268 6.80062 58.1138 14.3362L52.7989 44.0068C52.3489 46.4283 52.8622 48.9009 55.1831 48.9009L56.1139 48.9545Z" fill="none" stroke="url(#hsxG3)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"></path></defs>
+  <text x="50" y="22" text-anchor="middle" class="t3">you</text>
+  <g class="raise"><use href="#hsxHand" transform="translate(28,36) scale(.54)"></use></g>
+  <text x="50" y="104" text-anchor="middle" class="t-strong">your LEFT hand</text>
+  <text x="106" y="52" text-anchor="middle" class="t3">camera</text>
+  <text x="106" y="68" text-anchor="middle" class="arrow">⇄</text>
+  <text x="106" y="82" text-anchor="middle" class="t3">mirrors</text>
+  <rect x="130" y="16" width="102" height="86" rx="6" fill="none" stroke="#D5DAE6" stroke-width="1.5"></rect>
+  <g class="tgt-l"><rect x="135" y="21" width="44" height="76" rx="4" fill="none" stroke-width="1.5" stroke-dasharray="4 3"></rect><text x="157" y="33" text-anchor="middle" class="t3">left</text><text x="157" y="90" text-anchor="middle" class="t-ok s-bad">expected</text></g>
+  <g class="tgt-r"><rect x="183" y="21" width="44" height="76" rx="4" stroke-width="1.5"></rect><text x="205" y="90" text-anchor="middle" class="t-bad">lit ✗</text></g>
+  <text x="205" y="33" text-anchor="middle" class="t3">right</text>
+  <g class="shown"><use href="#hsxHand" transform="translate(222,38) scale(-.4,.4)"></use></g>
+  <text x="181" y="118" text-anchor="middle" class="t-bad s-bad">model reads</text>
+  <text x="181" y="131" text-anchor="middle" class="t-bad s-bad">“right hand”</text></svg><b>The wrong side lit up</b><p><span class="pb">Problem</span> The camera image is mirrored, so the model mixed up left and right hands.</p><p><span>Fix</span> Use where the hand is on screen. A hand on the left matches the left shape.</p></div>
+        <div class="hst-card"><div class="hsv hsv-row">
+          <span class="f"><img class="hv " src="assets/uploads/5169974da9f3552234089114d8a0292e.svg" alt="" loading="lazy"></span><span class="f"><img class="hv " src="assets/uploads/eb27223961e9e7b5f8c9401dbb0ea70f.svg" alt="" loading="lazy"></span><span class="f"><img class="hv " src="assets/uploads/5169974da9f3552234089114d8a0292e.svg" alt="" loading="lazy"></span><span class="f"><img class="hv " src="assets/uploads/eb27223961e9e7b5f8c9401dbb0ea70f.svg" alt="" loading="lazy"></span><span class="f"><img class="hv " src="assets/uploads/5169974da9f3552234089114d8a0292e.svg" alt="" loading="lazy"></span>
+          <span class="arr">→</span><span class="f res"><span class="flip a"><img class="hv " src="assets/uploads/5169974da9f3552234089114d8a0292e.svg" alt="" loading="lazy"></span><span class="flip b"><img class="hv " src="assets/uploads/eb27223961e9e7b5f8c9401dbb0ea70f.svg" alt="" loading="lazy"></span></span>
+          <p class="hsv-cap">answer flips each frame, never sticks</p>
+        </div><b>The answer kept flickering</b><p><span class="pb">Problem</span> Fist and thumbs-up look alike, so the answer jumped between them and a match never stuck.</p><p><span>Fix</span> Take a vote over the last 5 camera frames. The majority wins.</p></div>
+        <div class="hst-card"><div class="hsv hsv-row hsv-time">
+          <span class="f"><img class="hv " src="assets/uploads/5169974da9f3552234089114d8a0292e.svg" alt="" loading="lazy"><small>asks: fist</small></span><span class="arr">+</span>
+          <span class="f"><img class="hv " src="assets/uploads/5169974da9f3552234089114d8a0292e.svg" alt="" loading="lazy"><small>hand already fist</small></span><span class="arr">→</span>
+          <span class="f res bad zero">0.0 s<small>instant "match" ✗</small></span>
+        </div><b>Free points without trying</b><p><span class="pb">Problem</span> A hand already in the right shape matched instantly, with no real reaction.</p><p><span>Fix</span> The hand must change shape first, then hold it for half a second. Timing stops the moment the shape is made.</p></div>
+      </div>
+      <p class="cs-note">Every threshold moves toward forgiving, because a missed match feels personal. The vote and the hold keep that generosity from making the data meaningless.</p>
+    </section></div></div></div></div>
+
+    <div class="sc-host"><div class="" data-gx="hs" style="display: contents;"><div class="" style="display: contents;"><div class="" style="display: contents;">
+    <section class="cs-sec" id="interface" aria-labelledby="in-h">
+      <p class="cs-label">The interface</p>
+      <div class="cs-st">
+        <h2 id="in-h">Three changes testing forced, <em>before and after</em></h2>
+        <p>Attention the screen takes is stolen from what is being measured, so a confusing screen is a measurement error. Drag each image to compare.</p>
+      </div>
+
+      <div class="cs-side">
+        <div class="cs-cmp" style="--ar: 4/3;">
+          <div class="cs-cmp-a"><img src="assets/uploads/1f57c7ace8bea8a393cc8b631275d153.webp" alt="v4: camera feed on top, a card for each hand's target below it" loading="lazy"></div>
+          <div class="cs-cmp-b"><img src="assets/uploads/c8e6b496e4a3b0f2f985d09126ba32bd.webp" alt="Live build: thumb and open-hand outlines drawn on the mirrored camera feed" loading="lazy"></div>
+          <span class="cs-cmp-tag a">v4</span><span class="cs-cmp-tag b">Live build</span>
+          <span class="cs-cmp-line" aria-hidden="true"></span>
+          <input class="cs-cmp-range" type="range" min="0" max="100" aria-label="Drag to compare v4 and the live build" value="50">
+          <span class="cs-cmp-knob" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l-6 6 6 6M15 6l6 6-6 6"></path></svg></span>
+        </div>
+        <div>
+          <h3>Put the target where the hand goes</h3>
+          <p>Cards below the feed meant read, remember, look at your hands, compare, twice over. Outlines on the feed remove the memory step.</p>
+        </div>
+      </div>
+
+      <div class="cs-side flip">
+        <div class="cs-cmp" style="--ar: 16/9;">
+          <div class="cs-cmp-a"><img src="assets/uploads/ab8f9e69633a0c6f52dcfb5ec7adf7ea.webp" alt="v5: thumbs-up and open-hand outlines with the thumbs pointing outward" loading="lazy"></div>
+          <div class="cs-cmp-b"><img src="assets/uploads/c8d5e5ed71f6289ee9b7dd416f6a6e92.webp" alt="Live build: mirrored outlines with thumbs pointing to the middle and short labels" loading="lazy"></div>
+          <span class="cs-cmp-tag a">v5</span><span class="cs-cmp-tag b">Live build</span>
+          <span class="cs-cmp-line" aria-hidden="true"></span>
+          <input class="cs-cmp-range" type="range" min="0" max="100" aria-label="Drag to compare v5 and the live build outlines" value="50">
+          <span class="cs-cmp-knob" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l-6 6 6 6M15 6l6 6-6 6"></path></svg></span>
+        </div>
+        <div>
+          <h3>Draw hands the way they look to you</h3>
+          <p>Early outlines pointed thumbs outward, so a correct hand looked wrong. One left-hand drawing, mirrored for the right, now points both thumbs to the middle.</p>
+        </div>
+      </div>
+
+      <div class="cs-side">
+        <div class="cs-cmp" style="--ar: 7/8;">
+          <div class="cs-cmp-a"><img src="assets/uploads/c2153e2e23fb9c599621fd85b7ca5ff3.webp" alt="v6 report: summary numbers, a reaction-time line chart, hand-gap bars and a mix-up matrix" loading="lazy"></div>
+          <div class="cs-cmp-b"><img src="assets/uploads/cb1d01b3d7072cfcff468d141c51cc0e.webp" alt="Live report: overall 92%, reaction, hand sync and accuracy cards, left and right hand cards, shapes that got mixed up" loading="lazy"></div>
+          <span class="cs-cmp-tag a">v6</span><span class="cs-cmp-tag b">Live build</span>
+          <span class="cs-cmp-line" aria-hidden="true"></span>
+          <input class="cs-cmp-range" type="range" min="0" max="100" aria-label="Drag to compare the v6 and live reports" value="50">
+          <span class="cs-cmp-knob" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l-6 6 6 6M15 6l6 6-6 6"></path></svg></span>
+        </div>
+        <div>
+          <h3>Legible before credible</h3>
+          <p>v6 was charts and a matrix, where lower was better on some and higher on others. Same session data, now in plain cards: each measure against the age average, each hand on its own.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="cs-sec" id="results" aria-labelledby="re-h">
+      <p class="cs-label">The results</p>
+      <div class="cs-st">
+        <h2 id="re-h">Left hand, right hand, <em>and the two together</em></h2>
+        <p>I chose to record every trial per hand: the target, the time to the correct shape, and the wrong shapes made first. Ten pairs, five more if wanted.</p>
+      </div>
+      <div class="cs-side">
+        <div class="cs-scr" style="padding: var(--s-4);">
+          <video data-autoplay="" src="assets/uploads/2c6cb67b667087a5eec6d6ec2b7563f9.mp4" poster="assets/uploads/d598aa3e453a0e2649efb057288341ca.webp" autoplay="" playsinline="" preload="auto" aria-label="The results screen: overall score, reaction speed, hand sync, accuracy, each hand, and the shapes that got mixed up" style="display: block; width: 100%; height: auto; aspect-ratio: 766 / 700; border-radius: 8px;"></video>
+        </div>
+        <div>
+          <h3>Three ways to read one session</h3>
+          <ul class="cs-bullets">
+            <li><b>Each hand on its own.</b> Left 80% at 0.91 s, right 100% at 1.06 s. An average would hide that trade.</li>
+            <li><b>Bilateral coordination.</b> Hand sync is the gap between the two hands landing on the same pair. Small means they acted as one.</li>
+            <li><b>The mistakes.</b> Mixed-up shapes are counted by pair. A wrong shape matching the other hand's target means the hands copied each other.</li>
+          </ul>
+        </div>
+      </div>
+      <table class="cs-table">
+        <thead><tr><th style="width: 22%;">Measure</th><th>What it is</th><th>Weight</th></tr></thead>
+        <tbody>
+          <tr><td>Accuracy</td><td>Pairs matched by both hands in time</td><td class="win">40%</td></tr>
+          <tr><td>Reaction</td><td>Time to the first correct shape, scaled by age</td><td class="win">25%</td></tr>
+          <tr><td>Coordination</td><td>Gap between the two hands, 1200 ms down to 200 ms</td><td class="win">25%</td></tr>
+          <tr><td>Consistency</td><td>Spread of reaction times. Steady is a different signal from fast</td><td class="win">10%</td></tr>
+        </tbody>
+      </table>
+      <p class="cs-note">The age comparisons are simulated and labelled on screen. The maths is real, the curves are placeholders loosely shaped on published reaction-time research. Raw data exports as CSV per pair and JSON per attempt, so real norms can replace them.</p>
+    </section>
+
+    <section class="cs-sec" id="impact" aria-labelledby="im-h">
+      <p class="cs-label">Takeaway</p>
+      <ul class="cs-bullets">
+        <li><b>AI writes the code; it does not see a tilted hand.</b> Every fix came from watching it fail.</li>
+        <li><b>Thresholds are design decisions.</b> Each one is an argument about who the user is.</li>
+        <li><b>Say what the data cannot do.</b> Simulated norms are labelled, and it is a game, not a diagnosis.</li>
+      </ul>
+      <p class="cs-note">Next: try a Hugging Face model through the same interface, replace the norms with real data, add a single-hand warm-up, and track progress across sessions. <a href="https://wenwong1124-commits.github.io/handsync/" target="_blank" rel="noopener">Play it live ↗</a></p>
+    </section>
+
+    <section class="cs-next" id="see-next" aria-labelledby="sn-h">
+      <p class="cs-label" id="sn-h">See next</p>
+      <div class="cs-fan">
+        <a class="lp-card" tabindex="-1" aria-hidden="true" data-gx="cs" href="CogniSpeakResults.html">
+          <div class="lp-media lp-media--devices" style="aspect-ratio: 16 / 10;">
+            <div class="dv-stage" aria-hidden="true" style="left: 4px; top: -28px; position: absolute;">
+              <div class="dv-scr dv-scr--tab"><img src="assets/csc/kiosk-summary.png" alt=""></div>
+              <div class="dv-scr dv-scr--phone"><div class="dv-scroll"><img src="assets/csc/report-above.png" alt=""></div></div>
+              <img class="dv-photo" src="assets/csc/devices-photo.webp" alt="">
+            </div>
+            <span class="sr-only">An older adult holds an iPad showing the event result screen with its QR code, and a phone showing the full report page, scrolling.</span>
+            
+            <span class="lp-tags" aria-hidden="true"><span>Results design</span><span>Age-band norms</span><span>Data analysis</span></span>
+          </div>
+          <h3 class="lp-cap">CogniSpeak Results: a cognitive score that is dynamic to age and intuitive for elderly</h3>
+        </a>
+        <a class="lp-card" data-gx="cs" href="CogniSpeak.html">
+          <div class="lp-media lp-media--csb gx gx-bloom" style="aspect-ratio: 16 / 10;">
+      <div class="csb-scene" role="img" aria-label="AI CogniSpeak: the shopping grid with ingredient tiles, the cart walking a route to the till, and the listening microphone">
+      <div class="csb-grid">
+      <svg class="csb-path" viewBox="0 0 600 400" preserveAspectRatio="none"><path d="M50 350 L50 250 L350 250 L350 50 L520 50"></path></svg>
+      <img src="assets/csb/tile-orange.png" alt="" style="grid-area: 1 / 2;"><img src="assets/csb/tile-apple.png" alt="" style="grid-area: 1 / 3;"><img src="assets/csb/tile-till.png" alt="" style="grid-area: 1 / 6;"><img src="assets/csb/tile-tomato.png" alt="" style="grid-area: 2 / 1;"><img src="assets/csb/tile-carrot.png" alt="" style="grid-area: 2 / 2;"><img src="assets/csb/tile-beef.png" alt="" style="grid-area: 2 / 4;"><img src="assets/csb/tile-chicken.png" alt="" style="grid-area: 2 / 5;"><img src="assets/csb/tile-egg.png" alt="" style="grid-area: 3 / 5;"><img src="assets/csb/tile-cheese.png" alt="" style="grid-area: 3 / 6;"><img src="assets/csb/tile-salt.png" alt="" style="grid-area: 4 / 3;"><img src="assets/csb/tile-fish.png" alt="" style="grid-area: 4 / 5;"><img src="assets/csb/tile-shrimp.png" alt="" style="grid-area: 4 / 6;">
+      <img class="cart" src="assets/csb/cart.png" alt="" style="grid-area: 4 / 1;">
+      </div>
+      <div class="csb-panel">
+      <span class="csb-ask">請收集所需食材</span>
+      <span class="csb-bar"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="20" r="1.5"></circle><circle cx="18" cy="20" r="1.5"></circle><path d="M2 3h3l2.6 12.4a1.6 1.6 0 0 0 1.6 1.3h8.6a1.6 1.6 0 0 0 1.6-1.2L22 7H6"></path></svg>購物車</span>
+      <div class="csb-mic"><b>聆聽中</b><span class="csb-ring"><svg viewBox="0 0 24 24" fill="none" stroke="#59AE5D" stroke-width="2.2" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3" fill="#59AE5D"></rect><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21"></path></svg></span></div>
+      </div>
+      </div>
+            
+            <span class="lp-tags" aria-hidden="true"><span>Voice UI</span><span>Cognitive screening</span><span>Product &amp; UX</span></span>
+          </div>
+          <h3 class="lp-cap">CogniSpeak Test: running clinician’s tests without the clinician</h3>
+        </a>
+      </div>
+    </section></div></div></div></div>
+
+  </div></main><footer class="lp-foot">
+  <div class="lp-wrap">
+    <div class="lp-foot-grid">
+      <div>
+        <h2><span class="hi-name">Design</span> is better <br>when it <span class="hi-name">listens</span></h2>
+        <p>Researched in clinics and community centres, prototyped with AI in the loop, and tested with the people it is for.</p>
+        <p class="clock" data-clock="">© Wendy Wong | Hong Kong</p>
+      </div>
+      <div class="lp-foot-cta">
+        <p class="k">Say hi</p>
+        <a class="big" href="mailto:wenwong1124@gmail.com">Let’s talk digital health →</a>
+      </div>
+    </div>
+    <ul class="lp-foot-links">
+      <li class="k">Elsewhere</li>
+      <li><a href="https://www.linkedin.com/in/wendy-wong-512918174/" rel="me noopener" target="_blank">LinkedIn ↗</a></li>
+      <li><a href="https://github.com/wenwong1124-commits" rel="me noopener" target="_blank">GitHub ↗</a></li>
+      <li><a href="https://drive.google.com/file/d/1AveoptPHp1-q52pO3ydA9Q-p1F_3DOo4/view?usp=sharing" target="_blank" rel="noopener">Resume ↗</a></li>
+      <li><a href="mailto:wenwong1124@gmail.com">Email ↗</a></li>
+    </ul>
+    <a class="mt-peek" href="mailto:wenwong1124@gmail.com?subject=Let%E2%80%99s%20matcha" aria-label="Let’s matcha: email me">
+      <span class="mt-note" aria-hidden="true">Let’s matcha!<svg class="mt-arrow" viewBox="0 0 70 64" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6 C 30 2, 52 14, 54 50"></path><path d="M44 42 L54 54 L62 41"></path></svg></span>
+      <img src="assets/matcha-heart.webp" alt="" draggable="false">
+    </a>
+  </div></footer></div></div></div>
+<script src="./image-slot.js"></script>
+<script>
+(function(){
+  function fit(){
+    document.querySelectorAll('.livefit').forEach(function(b){
+      b.style.setProperty('--k', b.clientWidth / 1024);
+    });
+  }
+  addEventListener('resize', fit);
+  addEventListener('load', fit);
+  setTimeout(fit, 60); setTimeout(fit, 400); setTimeout(fit, 1200);
+})();
+</script>
+<script src="assets/boot-charts.js"></script>
+<script src="assets/boot-video.js"></script>
+<script src="assets/boot-about.js"></script>
+<script src="assets/boot-onskin.js"></script>
+<script src="assets/cursor.js"></script>
+<script>
+(function(){
+  var raf=0;
+  function set(){
+    raf=0;
+    var d=document.documentElement;
+    var max=(d.scrollHeight-window.innerHeight)||1;
+    var p=Math.min(1,Math.max(0,window.scrollY/max));
+    d.style.setProperty('--scrollprog',p.toFixed(4));
+  }
+  function onScroll(){ if(!raf) raf=requestAnimationFrame(set); }
+  addEventListener('scroll',onScroll,{passive:true});
+  addEventListener('resize',onScroll);
+  set();
+})();
+</script>
+<script src="assets/site-v2.js"></script>
+<script src="assets/hero-orbit.js"></script>
+</body>
+</html>

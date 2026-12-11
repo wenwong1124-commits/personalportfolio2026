@@ -1,0 +1,297 @@
+@import url('https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&display=swap');
+/* Aurora: the site theme for the landing, About and Contact pages (replaces Sky Ink).
+   A soft pastel aurora (pink, peach, lilac, mint, sky) behind everything; content sits
+   in big rounded white or aurora panels. Headings in Figtree, a rounded geometric sans.
+   Key words get coloured highlight pills. Navigation is a floating frosted icon dock.
+   Opt in with data-theme="aurora" on .v2 ("sky" and "peach" still work as aliases).
+   Case studies keep their own fonts and colours. */
+
+.v2:is([data-theme="aurora"],[data-theme="sky"],[data-theme="peach"]){
+  --serif:"Figtree", var(--sans);
+  --paper:#FFFFFF; --paper-sunk:#F6F6F8; --ink:#1D1D22; --ink-2:#55555E; --ink-3:#74747D;
+  --accent:#1D1D22; --accent-vivid:#7C5CE0; --rule:#ECECF0; --rule-strong:#D9D9E0; --tint-5:#7C5CE0;
+  --au-lilac:#CDB9F7; --au-peach:#F9C69B; --au-mint:#BCE7C3; --au-pink:#F7C3D3; --au-sky:#C3DDF8;
+  --au-card:#F7F7F9;
+  --au-aurora:radial-gradient(60% 70% at 12% 8%, rgba(250,205,190,.476), transparent 70%),
+              radial-gradient(55% 65% at 88% 12%, rgba(205,236,214,.448), transparent 70%),
+              radial-gradient(60% 70% at 85% 85%, rgba(195,221,248,.476), transparent 70%),
+              radial-gradient(55% 65% at 18% 90%, rgba(232,206,245,.476), transparent 70%),
+              radial-gradient(45% 50% at 50% 50%, rgba(247,214,232,.392), transparent 72%), #FBF4F7;
+  --au-page:radial-gradient(70% 50% at 100% 0%, rgba(247,190,205,.246), transparent 70%),
+            radial-gradient(60% 45% at 0% 30%, rgba(214,232,250,.246), transparent 70%),
+            radial-gradient(70% 50% at 100% 70%, rgba(250,205,215,.202), transparent 70%),
+            radial-gradient(60% 45% at 0% 100%, rgba(232,214,247,.224), transparent 70%), #FCFBFC;
+  --lp-foot-bg:transparent; --lp-foot-ink:#1D1D22; --lp-foot-ink-2:#55555E; --lp-foot-ink-3:#74747D;
+  background:var(--au-page); color:var(--ink) }
+.v2:is([data-theme="aurora"],[data-theme="sky"],[data-theme="peach"]) :is(h1, h2, h3, .t-display, .t-h1, .t-h2, .t-h3, .cs-label + h2){ font-family:var(--serif); letter-spacing:-.015em }
+
+/* ---------- the dock: a floating frosted pill of icon buttons ---------- */
+.v2:is([data-theme="aurora"],[data-theme="sky"],[data-theme="peach"]) .lp-top{ background:transparent; border-bottom:0; pointer-events:none; padding-top:14px }
+.v2:is([data-theme="aurora"],[data-theme="sky"],[data-theme="peach"]) .lp-top-in{ justify-content:center; height:auto; gap:6px; width:max-content; margin:0 auto; padding:6px;
+  pointer-events:auto; border-radius:20px; background:rgba(255,255,255,.72);
+  -webkit-backdrop-filter:blur(14px) saturate(1.3); backdrop-filter:blur(14px) saturate(1.3);
+  box-shadow:0 0 0 1px rgba(255,255,255,.9), 0 10px 30px -14px rgba(60,40,80,.35) }
+.v2:is([data-theme="aurora"],[data-theme="sky"],[data-theme="peach"]) .lp-nav ul{ gap:6px }
+.v2:is([data-theme="aurora"],[data-theme="sky"],[data-theme="peach"]) :is(.lp-mark, .lp-nav a){ position:relative; display:flex; align-items:center; justify-content:center; gap:0; line-height:0; width:42px; height:42px; padding:0;
+  border-radius:12px; background:#fff; box-shadow:0 0 0 1px var(--rule), 0 1px 2px rgba(0,0,0,.05);
+  font-size:0; color:var(--ink); text-decoration:none; transition:background-color .2s, transform .2s }
+.v2:is([data-theme="aurora"],[data-theme="sky"],[data-theme="peach"]) :is(.lp-mark, .lp-nav a)::before{ content:""; display:block; flex:none; margin:0; width:20px; height:20px; transform:none; background:currentColor;
+  -webkit-mask:var(--ico) center / contain no-repeat; mask:var(--ico) center / contain no-repeat }
+.v2:is([data-theme="aurora"],[data-theme="sky"],[data-theme="peach"]) :is(.lp-mark, .lp-nav a):hover{ background:#FFF5EC; transform:translateY(-2px); opacity:1 }
+.v2:is([data-theme="aurora"],[data-theme="sky"],[data-theme="peach"]) .lp-nav a[aria-current="page"]{ background:var(--au-peach); box-shadow:0 0 0 1px rgba(0,0,0,.04) }
+.v2:is([data-theme="aurora"],[data-theme="sky"],[data-theme="peach"]) .lp-nav a[aria-current="page"]::after{ content:none }
+.v2:is([data-theme="aurora"],[data-theme="sky"],[data-theme="peach"]) .lp-nav .ext{ display:none }
+.v2:is([data-theme="aurora"],[data-theme="sky"],[data-theme="peach"]) .lp-nav li + li.hide-sm, .v2:is([data-theme="aurora"],[data-theme="sky"],[data-theme="peach"]) .lp-nav li:nth-child(3){ margin-right:8px; padding-right:8px; border-right:1px solid var(--rule) }
+.v2:is([data-theme="aurora"],[data-theme="sky"],[data-theme="peach"]) .lp-mark{ --ico:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.8%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M3%2010.5%2012%203l9%207.5V20a1%201%200%200%201-1%201h-5v-6h-6v6H4a1%201%200%200%201-1-1z%22/%3E%3C/svg%3E") }
+.v2:is([data-theme="aurora"],[data-theme="sky"],[data-theme="peach"]) .lp-nav a[href*="#work"]{ --ico:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.8%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Crect%20x%3D%223%22%20y%3D%223%22%20width%3D%227.5%22%20height%3D%227.5%22%20rx%3D%221.5%22/%3E%3Crect%20x%3D%2213.5%22%20y%3D%223%22%20width%3D%227.5%22%20height%3D%227.5%22%20rx%3D%221.5%22/%3E%3Crect%20x%3D%223%22%20y%3D%2213.5%22%20width%3D%227.5%22%20height%3D%227.5%22%20rx%3D%221.5%22/%3E%3Crect%20x%3D%2213.5%22%20y%3D%2213.5%22%20width%3D%227.5%22%20height%3D%227.5%22%20rx%3D%221.5%22/%3E%3C/svg%3E") }
+.v2:is([data-theme="aurora"],[data-theme="sky"],[data-theme="peach"]) .lp-nav a[href="About.html"]{ --ico:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.8%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Ccircle%20cx%3D%2212%22%20cy%3D%2212%22%20r%3D%229%22/%3E%3Ccircle%20cx%3D%2212%22%20cy%3D%2210%22%20r%3D%223%22/%3E%3Cpath%20d%3D%22M6.6%2018.4a6.5%206.5%200%200%201%2010.8%200%22/%3E%3C/svg%3E") }
+.v2:is([data-theme="aurora"],[data-theme="sky"],[data-theme="peach"]) .lp-nav :is(a[href*=".pdf"], a[href*="drive.google.com"]){ --ico:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.8%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M14%203H6a1%201%200%200%200-1%201v16a1%201%200%200%200%201%201h12a1%201%200%200%200%201-1V8z%22/%3E%3Cpath%20d%3D%22M14%203v5h5M9%2013h6M9%2017h6%22/%3E%3C/svg%3E") }
+.v2:is([data-theme="aurora"],[data-theme="sky"],[data-theme="peach"]) .lp-nav a[href="Contact.html"]{ --ico:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.8%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Crect%20x%3D%223%22%20y%3D%225%22%20width%3D%2218%22%20height%3D%2214%22%20rx%3D%222%22/%3E%3Cpath%20d%3D%22m3.5%206.5%208.5%206.5%208.5-6.5%22/%3E%3C/svg%3E") }
+/* labels on hover */
+.v2:is([data-theme="aurora"],[data-theme="sky"],[data-theme="peach"]) :is(.lp-mark, .lp-nav a)::after{ position:absolute; top:calc(100% + 8px); left:50%; translate:-50% 0; padding:4px 9px; border-radius:8px;
+  background:var(--ink); color:#fff; font:500 12px/1 var(--sans); letter-spacing:.02em; white-space:nowrap;
+  opacity:0; pointer-events:none; transition:opacity .15s }
+.v2:is([data-theme="aurora"],[data-theme="sky"],[data-theme="peach"]) :is(.lp-mark, .lp-nav a):hover::after, .v2:is([data-theme="aurora"],[data-theme="sky"],[data-theme="peach"]) :is(.lp-mark, .lp-nav a):focus-visible::after{ opacity:1 }
+.v2:is([data-theme="aurora"],[data-theme="sky"],[data-theme="peach"]) .lp-mark::after{ content:"home" }
+.v2:is([data-theme="aurora"],[data-theme="sky"],[data-theme="peach"]) .lp-nav a[href*="#work"]::after{ content:"work" }
+.v2:is([data-theme="aurora"],[data-theme="sky"],[data-theme="peach"]) .lp-nav a[href="About.html"]::after{ content:"about" }
+.v2:is([data-theme="aurora"],[data-theme="sky"],[data-theme="peach"]) .lp-nav :is(a[href*=".pdf"], a[href*="drive.google.com"])::after{ content:"resume" }
+.v2:is([data-theme="aurora"],[data-theme="sky"],[data-theme="peach"]) .lp-nav a[href="Contact.html"]::after{ content:"contact" }
+.v2:is([data-theme="aurora"],[data-theme="sky"],[data-theme="peach"]) .scrollprog{ display:none }
+
+/* ---------- landing hero: a big rounded white panel; the claim sits straight on it ---------- */
+.v2:is([data-theme="aurora"],[data-theme="sky"],[data-theme="peach"]) .lp-hero{ margin-top:18px; padding:clamp(28px, 4vw, 56px); border-radius:40px; background:#FFFFFF;
+  box-shadow:none }
+.v2:is([data-theme="aurora"],[data-theme="sky"],[data-theme="peach"]) .lp-hero > div:first-child{ padding:0; border-radius:0; background:none; box-shadow:none }
+
+.v2:is([data-theme="aurora"],[data-theme="sky"],[data-theme="peach"]) .lp-hero h1{ font-weight:600; font-size:clamp(34px, 3.6vw, 52px); line-height:1.42 }
+
+/* highlight pills: lilac, peach, mint, pink, sky */
+.v2:is([data-theme="aurora"],[data-theme="sky"],[data-theme="peach"]) .lp-hero h1 em, .v2:is([data-theme="aurora"],[data-theme="sky"],[data-theme="peach"]) .ab-claim .hot, .v2:is([data-theme="aurora"],[data-theme="sky"],[data-theme="peach"]) #contact-h > span:not(.hi-name):not(.hi-emo), .v2:is([data-theme="aurora"],[data-theme="sky"],[data-theme="peach"]) .lp-foot h2 em{ font-style:normal; color:var(--ink);
+  background:var(--au-peach); padding:.02em .28em .06em; border-radius:.32em; margin:0 .02em;
+  -webkit-box-decoration-break:clone; box-decoration-break:clone }
+.v2:is([data-theme="aurora"],[data-theme="sky"],[data-theme="peach"]) .ab-claim .hot{ background:var(--au-lilac) }
+.v2:is([data-theme="aurora"],[data-theme="sky"],[data-theme="peach"]) #contact-h > span:not(.hi-name):not(.hi-emo){ background:var(--au-mint) }
+.v2:is([data-theme="aurora"],[data-theme="sky"],[data-theme="peach"]) .lp-foot h2 em{ background:var(--au-pink) }
+.v2:is([data-theme="aurora"],[data-theme="sky"],[data-theme="peach"]) .build-hook > span{ background:var(--au-mint); padding:0 .2em; border-radius:.3em }
+.v2:is([data-theme="aurora"],[data-theme="sky"],[data-theme="peach"]) .lp-org{ padding:2px 9px 2px 6px; border-radius:9px; background:var(--au-lilac) }
+.v2:is([data-theme="aurora"],[data-theme="sky"],[data-theme="peach"]) .lp-org:has(img[src*="hkfyg"]){ background:var(--au-pink) }
+.v2:is([data-theme="aurora"],[data-theme="sky"],[data-theme="peach"]) .lp-org:has(img[src*="ucl"]){ background:var(--au-mint) }
+
+/* ---------- the bento grid sits in one big white panel; the cards keep their own design ---------- */
+.v2:is([data-theme="aurora"],[data-theme="sky"],[data-theme="peach"]) .lp-card{ background:#FFFFFF; border-color:var(--rule) }
+.v2:is([data-theme="aurora"],[data-theme="sky"],[data-theme="peach"]) #work{ margin-top:clamp(28px, 4vw, 48px); padding:clamp(16px, 2vw, 24px); border-radius:40px; background:#fff;
+  box-shadow:0 24px 60px -40px rgba(80,50,90,.3) }
+.v2:is([data-theme="aurora"],[data-theme="sky"],[data-theme="peach"]) .lp-tabs{ padding:6px 8px 0 }
+.v2:is([data-theme="aurora"],[data-theme="sky"],[data-theme="peach"]) .lp-tabs button{ padding:6px 14px; border-radius:999px; color:var(--ink-2) }
+.v2:is([data-theme="aurora"],[data-theme="sky"],[data-theme="peach"]) .lp-tabs button::after{ content:none }
+.v2:is([data-theme="aurora"],[data-theme="sky"],[data-theme="peach"]) .lp-tabs button[aria-pressed="true"]{ background:var(--ink); color:#fff }
+.v2:is([data-theme="aurora"],[data-theme="sky"],[data-theme="peach"]) :is(.lp-tags span){ background:rgba(255,255,255,.55); color:var(--ink);
+  -webkit-backdrop-filter:blur(8px) saturate(1.2); backdrop-filter:blur(8px) saturate(1.2);
+  box-shadow:0 0 0 1px rgba(255,255,255,.75), 0 2px 8px -4px rgba(20,21,23,.22) }
+
+/* ---------- deco ---------- */
+.v2:is([data-theme="aurora"],[data-theme="sky"],[data-theme="peach"]) .lp-card--note{ background:var(--au-aurora); border-color:transparent; padding:clamp(22px, 2.4vw, 32px) }
+.v2:is([data-theme="aurora"],[data-theme="sky"],[data-theme="peach"]) .lp-card--note li{ background:rgba(255,255,255,.55); -webkit-backdrop-filter:blur(8px) saturate(1.2); backdrop-filter:blur(8px) saturate(1.2); box-shadow:0 0 0 1px rgba(255,255,255,.75), 0 2px 8px -4px rgba(20,21,23,.22) }
+.v2:is([data-theme="aurora"],[data-theme="sky"],[data-theme="peach"]) .pin{ background:#fff; border:1px solid var(--rule); border-radius:22px; box-shadow:0 14px 34px -22px rgba(80,50,90,.35) }
+.v2:is([data-theme="aurora"],[data-theme="sky"],[data-theme="peach"]) .pin > .tape{ position:absolute; z-index:2 }
+.v2:is([data-theme="aurora"],[data-theme="sky"],[data-theme="peach"]) .tape{ background:var(--au-lilac); border-radius:6px; opacity:.9 }
+.v2:is([data-theme="aurora"],[data-theme="sky"],[data-theme="peach"]) .tape--pink{ background:var(--au-peach) }
+.v2:is([data-theme="aurora"],[data-theme="sky"],[data-theme="peach"]) .tape--green{ background:var(--au-mint) }
+.v2:is([data-theme="aurora"],[data-theme="sky"],[data-theme="peach"]) .face{ border-radius:24px }
+.v2:is([data-theme="aurora"],[data-theme="sky"],[data-theme="peach"]) .face--front{ background:#fff }
+.v2:is([data-theme="aurora"],[data-theme="sky"],[data-theme="peach"]) .face--back{ background:var(--au-aurora) }
+
+/* ---------- labels and buttons ---------- */
+.v2:is([data-theme="aurora"],[data-theme="sky"],[data-theme="peach"]) main .tag{ background:transparent; border:1px solid var(--rule-strong); border-radius:8px; color:var(--ink-2);
+  text-transform:uppercase; letter-spacing:.06em; font-size:12px }
+.v2:is([data-theme="aurora"],[data-theme="sky"],[data-theme="peach"]) .strips .chip{ background:var(--au-lilac) }
+.v2:is([data-theme="aurora"],[data-theme="sky"],[data-theme="peach"]) .strips .chip:nth-child(3n+2){ background:var(--au-peach) }
+.v2:is([data-theme="aurora"],[data-theme="sky"],[data-theme="peach"]) .strips .chip:nth-child(3n){ background:var(--au-mint) }
+.v2:is([data-theme="aurora"],[data-theme="sky"],[data-theme="peach"]) .radio-row span{ border-radius:999px }
+.v2:is([data-theme="aurora"],[data-theme="sky"],[data-theme="peach"]) .radio-row input:checked + span{ background:var(--au-peach); border-color:transparent; color:var(--ink) }
+.v2:is([data-theme="aurora"],[data-theme="sky"],[data-theme="peach"]) .btn, .v2:is([data-theme="aurora"],[data-theme="sky"],[data-theme="peach"]) a.btn{ background:var(--ink); color:#fff; border:1px solid var(--ink); border-radius:14px;
+  transition:background-color .2s, transform .2s }
+.v2:is([data-theme="aurora"],[data-theme="sky"],[data-theme="peach"]) .btn:hover, .v2:is([data-theme="aurora"],[data-theme="sky"],[data-theme="peach"]) a.btn:hover{ background:#34343C; color:#fff; transform:translateY(-1px) }
+.v2:is([data-theme="aurora"],[data-theme="sky"],[data-theme="peach"]) .btn--outline, .v2:is([data-theme="aurora"],[data-theme="sky"],[data-theme="peach"]) a.btn--outline{ background:#fff; color:var(--ink); border-color:var(--rule-strong) }
+.v2:is([data-theme="aurora"],[data-theme="sky"],[data-theme="peach"]) .btn--outline:hover, .v2:is([data-theme="aurora"],[data-theme="sky"],[data-theme="peach"]) a.btn--outline:hover{ background:var(--au-peach); color:var(--ink); border-color:transparent }
+
+/* ---------- footer: a white rounded panel ---------- */
+.v2:is([data-theme="aurora"],[data-theme="sky"],[data-theme="peach"]) .lp-foot{ background:transparent; color:var(--ink); padding-top:clamp(40px, 5vw, 72px) }
+.v2:is([data-theme="aurora"],[data-theme="sky"],[data-theme="peach"]) .lp-foot > .lp-wrap{ padding:clamp(28px, 4vw, 56px); border-radius:40px; background:#FFFFFF; box-shadow:0 24px 60px -40px rgba(80,50,90,.3) }
+.v2:is([data-theme="aurora"],[data-theme="sky"],[data-theme="peach"]) .lp-foot-cta a.big{ color:var(--ink); border-bottom-color:var(--ink) }
+.v2:is([data-theme="aurora"],[data-theme="sky"],[data-theme="peach"]) .lp-foot-cta a.big:hover{ color:var(--ink); border-color:var(--ink) }
+.v2:is([data-theme="aurora"],[data-theme="sky"],[data-theme="peach"]) .lp-foot-links a:hover{ color:var(--accent-vivid) }
+
+@media (prefers-reduced-motion:reduce){ .v2:is([data-theme="aurora"],[data-theme="sky"],[data-theme="peach"]) :is(.lp-mark, .lp-nav a), .v2:is([data-theme="aurora"],[data-theme="sky"],[data-theme="peach"]) .btn{ transition:none } }
+
+/* the hero claim stays at three lines at most: the pill never splits, the measure is a touch wider */
+.v2:is([data-theme="aurora"],[data-theme="sky"],[data-theme="peach"]) .lp-hero > div:first-child{ max-width:720px }
+.v2:is([data-theme="aurora"],[data-theme="sky"],[data-theme="peach"]) .lp-hero h1 em{ white-space:nowrap }
+@media (max-width:1200px){ .v2:is([data-theme="aurora"],[data-theme="sky"],[data-theme="peach"]) .lp-hero h1{ font-size:clamp(30px, 3.3vw, 44px) } }
+
+/* About timeline in Figtree: the wider sans needs a wider year column so years clear the rail and dots */
+.v2:is([data-theme="aurora"],[data-theme="sky"],[data-theme="peach"]) .ab-time > li{ grid-template-columns:176px minmax(0,1fr) }
+.v2:is([data-theme="aurora"],[data-theme="sky"],[data-theme="peach"]) .ab-time > li::before{ left:150px }
+.v2:is([data-theme="aurora"],[data-theme="sky"],[data-theme="peach"]) .ab-year{ font-weight:600; font-size:clamp(34px, 2.8vw, 44px); letter-spacing:-.02em }
+.v2:is([data-theme="aurora"],[data-theme="sky"],[data-theme="peach"]) .ab-year::after{ left:144px; top:8px }
+.v2:is([data-theme="aurora"],[data-theme="sky"],[data-theme="peach"]) .ab-h2 em{ font-style:normal; color:var(--ink-3) }
+@media (max-width:860px){ .v2:is([data-theme="aurora"],[data-theme="sky"],[data-theme="peach"]) .ab-time > li{ grid-template-columns:1fr } }
+.v2:is([data-theme="aurora"],[data-theme="sky"],[data-theme="peach"]) .lp-foot h2{ line-height:1.46 }
+
+/* About's claim matches the landing hero heading: same size, weight, line and letter spacing */
+.v2:is([data-theme="aurora"],[data-theme="sky"],[data-theme="peach"]) .ab-claim{ font-weight:600; font-size:clamp(34px, 3.6vw, 52px); line-height:1.42; letter-spacing:-.015em }
+.v2:is([data-theme="aurora"],[data-theme="sky"],[data-theme="peach"]) .ab-claim .hot{ white-space:nowrap }
+@media (max-width:1200px){ .v2:is([data-theme="aurora"],[data-theme="sky"],[data-theme="peach"]) .ab-claim{ font-size:clamp(30px, 3.3vw, 44px) } }
+/* the footer panel lines up with the hero and bento panels above (same outer edges) */
+.v2:is([data-theme="aurora"],[data-theme="sky"],[data-theme="peach"]) .lp-foot > .lp-wrap{ box-sizing:border-box; max-width:none; margin-inline:auto;
+  width:min(calc(var(--lp-max) - 2 * var(--lp-pad)), calc(100% - 2 * var(--lp-pad))) }
+/* pills in headings take the heading's own weight */
+.v2:is([data-theme="aurora"],[data-theme="sky"],[data-theme="peach"]) .lp-hero h1 em, .v2:is([data-theme="aurora"],[data-theme="sky"],[data-theme="peach"]) .ab-claim .hot, .v2:is([data-theme="aurora"],[data-theme="sky"],[data-theme="peach"]) #contact-h > span:not(.hi-name):not(.hi-emo), .v2:is([data-theme="aurora"],[data-theme="sky"],[data-theme="peach"]) .lp-foot h2 em, .v2:is([data-theme="aurora"],[data-theme="sky"],[data-theme="peach"]) .build-hook > span{ font-weight:inherit }
+/* org pills by position (image URLs can be rewritten at runtime, so not by logo file):
+   CPII blue, HKFYG green, UCL purple; the headline pill is peach */
+.v2:is([data-theme="aurora"],[data-theme="sky"],[data-theme="peach"]) .lp-sub > .lp-org:nth-child(2){ background:var(--au-sky) }
+.v2:is([data-theme="aurora"],[data-theme="sky"],[data-theme="peach"]) .lp-sub > .lp-org:nth-child(4){ background:var(--au-mint) }
+.v2:is([data-theme="aurora"],[data-theme="sky"],[data-theme="peach"]) .lp-sub > .lp-org:nth-child(6){ background:var(--au-lilac) }
+/* the hero claim pill: the same peach as the active dock button */
+.v2:is([data-theme="aurora"],[data-theme="sky"],[data-theme="peach"]) .lp-hero h1 em{ background:var(--au-peach); box-shadow:none }
+/* footer panel sits flush on the bottom edge of the page: no bottom gap, square bottom corners */
+.v2:is([data-theme="aurora"],[data-theme="sky"],[data-theme="peach"]) .lp-foot{ padding-bottom:0 }
+.v2:is([data-theme="aurora"],[data-theme="sky"],[data-theme="peach"]) .lp-foot > .lp-wrap{ border-bottom-left-radius:0; border-bottom-right-radius:0 }
+/* Contact's headline matches the landing hero heading too */
+.v2:is([data-theme="aurora"],[data-theme="sky"],[data-theme="peach"]) #contact-h{ font-family:var(--serif); font-weight:600; font-size:clamp(34px, 3.6vw, 52px); line-height:1.42; letter-spacing:-.015em }
+.v2:is([data-theme="aurora"],[data-theme="sky"],[data-theme="peach"]) #contact-h > span:not(.hi-name):not(.hi-emo){ white-space:nowrap }
+@media (max-width:1200px){ .v2:is([data-theme="aurora"],[data-theme="sky"],[data-theme="peach"]) #contact-h{ font-size:clamp(30px, 3.3vw, 44px) } }
+/* contact card front: the three parts sit together in the middle, with tighter gaps */
+
+/* hero: coloured name + iOS style avatar */
+.v2:is([data-theme="aurora"],[data-theme="sky"],[data-theme="peach"]) .hi-name{ background:linear-gradient(100deg,#EE8546 0%,#E0679A 52%,#8E6BE8 100%); -webkit-background-clip:text; background-clip:text; color:transparent; -webkit-text-fill-color:transparent }
+.v2:is([data-theme="aurora"],[data-theme="sky"],[data-theme="peach"]) .lp-hero h1 .hi-ava{ display:inline-block; width:1.02em; height:1.02em; margin:0 .04em 0 .16em; vertical-align:-.16em; border-radius:50%; object-fit:cover; object-position:50% 28%;
+  background:linear-gradient(160deg,#FCE3CF,#E9DDFB); border:.06em solid #fff; box-shadow:0 0 0 1px rgba(23,24,26,.08), 0 .08em .22em rgba(23,24,26,.16) }
+.v2:is([data-theme="aurora"],[data-theme="sky"],[data-theme="peach"]) .hi-emo{ font-style:normal; -webkit-text-fill-color:initial }
+
+/* hero v3: frosted text box on the left, turning case carousel on the right */
+.v2:is([data-theme="aurora"],[data-theme="sky"],[data-theme="peach"]) .lp-hero{ background:transparent; grid-template-columns:minmax(0,1.32fr) minmax(0,1fr); gap:clamp(16px,2.4vw,40px); align-items:center }
+.v2:is([data-theme="aurora"],[data-theme="sky"],[data-theme="peach"]) .lp-hero > div:first-child{ justify-self:start; width:fit-content; max-width:680px; padding:clamp(24px,2.6vw,38px) clamp(26px,2.8vw,42px); border-radius:32px;
+  background:rgba(255,255,255,.58); -webkit-backdrop-filter:blur(18px) saturate(1.15); backdrop-filter:blur(18px) saturate(1.15);
+  border:1px solid rgba(255,255,255,.85); box-shadow:0 18px 48px rgba(70,50,110,.08), 0 2px 6px rgba(70,50,110,.04) }
+.v2:is([data-theme="aurora"],[data-theme="sky"],[data-theme="peach"]) .lp-hero h1{ font-size:clamp(30px, 3.05vw, 46px) }
+.v2:is([data-theme="aurora"],[data-theme="sky"],[data-theme="peach"]) .ho{ position:relative; display:grid; gap:6px; justify-items:center }
+.v2:is([data-theme="aurora"],[data-theme="sky"],[data-theme="peach"]) .ho-stage{ position:relative; width:100%; height:clamp(400px,34vw,500px); touch-action:pan-y; cursor:grab; outline:none; user-select:none; -webkit-user-select:none }
+.v2:is([data-theme="aurora"],[data-theme="sky"],[data-theme="peach"]) .ho-stage.is-drag{ cursor:grabbing }
+.v2:is([data-theme="aurora"],[data-theme="sky"],[data-theme="peach"]) .ho-stage:focus-visible{ outline:2px solid var(--ink); outline-offset:6px; border-radius:24px }
+.v2:is([data-theme="aurora"],[data-theme="sky"],[data-theme="peach"]) .ho-card{ position:absolute; left:50%; top:50%; width:clamp(124px,11vw,166px); aspect-ratio:1/1.04; box-sizing:border-box; padding:8px 8px 0; border-radius:20px;
+  background:var(--ho-c); display:flex; flex-direction:column; gap:7px; text-decoration:none; color:var(--ink);
+  box-shadow:0 14px 30px rgba(60,40,90,.14), inset 0 0 0 1px rgba(255,255,255,.55); will-change:transform; transform:translate(-50%,-50%) }
+.v2:is([data-theme="aurora"],[data-theme="sky"],[data-theme="peach"]) .ho-card img{ display:block; width:100%; flex:1; min-height:0; object-fit:cover; border-radius:14px; background:#fff; pointer-events:none }
+.v2:is([data-theme="aurora"],[data-theme="sky"],[data-theme="peach"]) .ho-card span{ padding:0 3px 8px; font-size:12px; font-weight:500; line-height:1.2; white-space:nowrap; overflow:hidden; text-overflow:ellipsis }
+.v2:is([data-theme="aurora"],[data-theme="sky"],[data-theme="peach"]) .ho-card:focus-visible{ outline:2px solid var(--ink); outline-offset:3px; border-radius:2px }
+.v2:is([data-theme="aurora"],[data-theme="sky"],[data-theme="peach"]) .ho-stage:not(.is-on) .ho-card:nth-child(n+2){ opacity:0 }
+.v2:is([data-theme="aurora"],[data-theme="sky"],[data-theme="peach"]) .ho-hint{ margin:0; font-size:13px; color:var(--ink-3); letter-spacing:.02em }
+@media (max-width:900px){ .v2:is([data-theme="aurora"],[data-theme="sky"],[data-theme="peach"]) .lp-hero{ grid-template-columns:1fr } .v2:is([data-theme="aurora"],[data-theme="sky"],[data-theme="peach"]) .ho-stage{ height:360px } }
+
+/* hero v3.1: the orbit runs a half circle on the right and passes behind the text card */
+@media (min-width:901px){
+  .v2:is([data-theme="aurora"],[data-theme="sky"],[data-theme="peach"]) .lp-hero{ position:relative; min-height:clamp(590px,50vw,730px) }
+  .v2:is([data-theme="aurora"],[data-theme="sky"],[data-theme="peach"]) .lp-hero > div:first-child{ grid-column:1; grid-row:1; position:relative; z-index:2; align-self:end }
+  .v2:is([data-theme="aurora"],[data-theme="sky"],[data-theme="peach"]) .ho{ grid-column:1 / -1; grid-row:1; align-self:stretch; position:relative; z-index:1; display:block }
+  .v2:is([data-theme="aurora"],[data-theme="sky"],[data-theme="peach"]) .ho-stage{ height:100%; min-height:clamp(590px,50vw,730px) }
+  .v2:is([data-theme="aurora"],[data-theme="sky"],[data-theme="peach"]) .ho-hint{ position:absolute; right:8px; bottom:-6px }
+}
+
+/* orbit cards v2: no images or text, soft two-tone gradient tiles, 20% larger */
+.v2:is([data-theme="aurora"],[data-theme="sky"],[data-theme="peach"]) .ho-card{ width:clamp(149px,13.2vw,199px); padding:0; border-radius:2px;
+  background:radial-gradient(120% 90% at 22% 14%, rgba(255,255,255,.5), rgba(255,255,255,0) 58%), linear-gradient(145deg, var(--ho-c) 8%, var(--ho-c2, var(--ho-c)) 96%);
+  box-shadow:0 14px 30px rgba(60,40,90,.12), inset 0 0 0 1px rgba(255,255,255,.6) }
+
+/* hover: gradient words shift their colours and lift; colour pills lift, tilt and glow; emoji wiggle */
+.v2:is([data-theme="aurora"],[data-theme="sky"],[data-theme="peach"]) .hi-name{ display:inline-block; background-image:linear-gradient(100deg,#EE8546 0%,#E0679A 25%,#8E6BE8 50%,#E0679A 75%,#EE8546 100%); background-size:200% 100%; background-position:0% 50% }
+.v2:is([data-theme="aurora"],[data-theme="sky"],[data-theme="peach"]) .hi-emo{ display:inline-block }
+.v2:is([data-theme="aurora"],[data-theme="sky"],[data-theme="peach"]) .ab-claim .hot, .v2:is([data-theme="aurora"],[data-theme="sky"],[data-theme="peach"]) #contact-h > span:not(.hi-name):not(.hi-emo), .v2:is([data-theme="aurora"],[data-theme="sky"],[data-theme="peach"]) .lp-foot h2 em, .v2:is([data-theme="aurora"],[data-theme="sky"],[data-theme="peach"]) .build-hook > span{ display:inline-block }
+@media (hover:hover) and (prefers-reduced-motion:no-preference){
+  .v2:is([data-theme="aurora"],[data-theme="sky"],[data-theme="peach"]) .hi-name{ transition:background-position .9s cubic-bezier(.2,.7,.2,1), transform .35s cubic-bezier(.2,.8,.25,1.4) }
+  .v2:is([data-theme="aurora"],[data-theme="sky"],[data-theme="peach"]) .hi-name:hover{ background-position:100% 50%; transform:translateY(-3px) }
+  .v2:is([data-theme="aurora"],[data-theme="sky"],[data-theme="peach"]) .hi-ava{ transition:transform .35s cubic-bezier(.2,.8,.25,1.4) }
+  .v2:is([data-theme="aurora"],[data-theme="sky"],[data-theme="peach"]) .hi-ava:hover, .v2:is([data-theme="aurora"],[data-theme="sky"],[data-theme="peach"]) .hi-name:hover + .hi-ava{ transform:scale(1.15) rotate(-6deg) }
+  .v2:is([data-theme="aurora"],[data-theme="sky"],[data-theme="peach"]) .hi-name:hover + .hi-emo, .v2:is([data-theme="aurora"],[data-theme="sky"],[data-theme="peach"]) .hi-emo:hover, .v2:is([data-theme="aurora"],[data-theme="sky"],[data-theme="peach"]) .hi-name:hover ~ .hi-emo{ animation:hi-wiggle .6s ease-in-out }
+  .v2:is([data-theme="aurora"],[data-theme="sky"],[data-theme="peach"]) .ab-claim .hot, .v2:is([data-theme="aurora"],[data-theme="sky"],[data-theme="peach"]) #contact-h > span:not(.hi-name):not(.hi-emo), .v2:is([data-theme="aurora"],[data-theme="sky"],[data-theme="peach"]) .lp-foot h2 em, .v2:is([data-theme="aurora"],[data-theme="sky"],[data-theme="peach"]) .build-hook > span, .v2:is([data-theme="aurora"],[data-theme="sky"],[data-theme="peach"]) .lp-org{ transition:transform .35s cubic-bezier(.2,.8,.25,1.4), box-shadow .35s ease, filter .35s ease }
+  .v2:is([data-theme="aurora"],[data-theme="sky"],[data-theme="peach"]) :is(.ab-claim .hot, #contact-h > span:not(.hi-name):not(.hi-emo), .lp-foot h2 em, .build-hook > span, .lp-org):hover{
+    transform:translateY(-3px) rotate(-1.5deg); box-shadow:0 10px 22px -8px rgba(70,50,110,.28); filter:saturate(1.15) }
+}
+@keyframes hi-wiggle{ 0%,100%{ transform:rotate(0) } 25%{ transform:rotate(-14deg) scale(1.1) } 50%{ transform:rotate(10deg) scale(1.1) } 75%{ transform:rotate(-6deg) } }
+
+/* highlight words v4: thin ink outline pill, transparent inside (reference: "fight").
+   Replaces the gradient words and the colour pills on the landing, About and Contact pages. */
+.v2:is([data-theme="aurora"],[data-theme="sky"],[data-theme="peach"]) .hi-name, .v2:is([data-theme="aurora"],[data-theme="sky"],[data-theme="peach"]) .ab-claim .hot, .v2:is([data-theme="aurora"],[data-theme="sky"],[data-theme="peach"]) #contact-h > span:not(.hi-name):not(.hi-emo), .v2:is([data-theme="aurora"],[data-theme="sky"],[data-theme="peach"]) .build-hook > span{ display:inline-block; color:var(--ink); -webkit-text-fill-color:currentColor; background:transparent; background-image:none;
+  -webkit-background-clip:border-box; background-clip:border-box; border:1.5px solid currentColor; border-radius:999px;
+  padding:0 .36em .03em; line-height:1.14; font-style:normal; box-shadow:none }
+.v2:is([data-theme="aurora"],[data-theme="sky"],[data-theme="peach"]) .lp-sub > .lp-org:nth-child(n), .v2:is([data-theme="aurora"],[data-theme="sky"],[data-theme="peach"]) .lp-org{ background:transparent; border:1px solid var(--ink); border-radius:999px; padding:2px 10px 2px 6px }
+@media (hover:hover) and (prefers-reduced-motion:no-preference){
+  .v2:is([data-theme="aurora"],[data-theme="sky"],[data-theme="peach"]) .hi-name, .v2:is([data-theme="aurora"],[data-theme="sky"],[data-theme="peach"]) .ab-claim .hot, .v2:is([data-theme="aurora"],[data-theme="sky"],[data-theme="peach"]) #contact-h > span:not(.hi-name):not(.hi-emo), .v2:is([data-theme="aurora"],[data-theme="sky"],[data-theme="peach"]) .build-hook > span, .v2:is([data-theme="aurora"],[data-theme="sky"],[data-theme="peach"]) .lp-org{ transition:transform .35s cubic-bezier(.2,.8,.25,1.4), background-color .25s ease, color .25s ease, box-shadow .35s ease }
+  .v2:is([data-theme="aurora"],[data-theme="sky"],[data-theme="peach"]) .hi-name:hover, .v2:is([data-theme="aurora"],[data-theme="sky"],[data-theme="peach"]) .ab-claim .hot:hover, .v2:is([data-theme="aurora"],[data-theme="sky"],[data-theme="peach"]) #contact-h > span:not(.hi-name):not(.hi-emo):hover, .v2:is([data-theme="aurora"],[data-theme="sky"],[data-theme="peach"]) .build-hook > span:hover{ background:var(--ink); color:#fff; -webkit-text-fill-color:#fff; transform:translateY(-3px) rotate(-1.5deg); box-shadow:0 10px 22px -8px rgba(29,29,34,.35) }
+  .v2:is([data-theme="aurora"],[data-theme="sky"],[data-theme="peach"]) .lp-sub > .lp-org:nth-child(n):hover{ background:var(--ink); color:#fff; filter:none }
+}
+
+/* About skill and tool pills: same thin ink outline as the hero highlights */
+.v2:is([data-theme="aurora"],[data-theme="sky"],[data-theme="peach"]) .strips .chip:nth-child(n){ background:transparent; border:1.5px solid var(--ink); border-radius:999px; padding:5px 14px;
+  color:var(--ink); -webkit-mask:none; mask:none; transform:none; box-shadow:none }
+@media (hover:hover) and (prefers-reduced-motion:no-preference){
+  .v2:is([data-theme="aurora"],[data-theme="sky"],[data-theme="peach"]) .strips .chip:nth-child(n){ transition:transform .35s cubic-bezier(.2,.8,.25,1.4), background-color .25s ease, color .25s ease, box-shadow .35s ease }
+  .v2:is([data-theme="aurora"],[data-theme="sky"],[data-theme="peach"]) .strips .chip:nth-child(n):hover{ background:var(--ink); color:#fff; transform:translateY(-2px) rotate(-1.5deg); box-shadow:0 8px 18px -8px rgba(29,29,34,.35) }
+}
+
+/* About and Contact headlines match the landing hero headline size */
+.v2:is([data-theme="aurora"],[data-theme="sky"],[data-theme="peach"]) .ab-claim, .v2:is([data-theme="aurora"],[data-theme="sky"],[data-theme="peach"]) #contact-h{ font-size:clamp(30px, 3.05vw, 46px) }
+
+/* landing AI note: tool pills get the About skill-pill hover (ink fill, white text, lift and tilt) */
+@media (prefers-reduced-motion:no-preference){
+  .v2:is([data-theme="aurora"],[data-theme="sky"],[data-theme="peach"]) .lp-card--note li{ cursor:default;
+    transition:transform .35s cubic-bezier(.2,.8,.25,1.4), background-color .25s ease, color .25s ease, box-shadow .35s ease }
+  .v2:is([data-theme="aurora"],[data-theme="sky"],[data-theme="peach"]) .lp-card--note li:hover{ background:var(--ink); color:#fff;
+    transform:translateY(-2px) rotate(-1.5deg); box-shadow:0 8px 18px -8px rgba(29,29,34,.35) }
+  .v2:is([data-theme="aurora"],[data-theme="sky"],[data-theme="peach"]) .lp-card--note li:nth-child(even):hover{ transform:translateY(-2px) rotate(1.5deg) }
+}
+
+/* top menu band: a progressive blur behind the floating menu, strongest at the top edge and clear by the bottom */
+.v2:is([data-theme="aurora"],[data-theme="sky"],[data-theme="peach"]) .lp-top::before{ content:""; position:absolute; left:0; right:0; top:0; bottom:0; z-index:-1; pointer-events:none;
+  background:linear-gradient(180deg, rgba(255,250,246,.78) 0%, rgba(255,250,246,.42) 45%, rgba(255,250,246,0) 100%);
+  -webkit-backdrop-filter:blur(14px) saturate(1.2); backdrop-filter:blur(14px) saturate(1.2);
+  -webkit-mask-image:linear-gradient(180deg, #000 0%, #000 35%, rgba(0,0,0,.55) 65%, transparent 100%);
+  mask-image:linear-gradient(180deg, #000 0%, #000 35%, rgba(0,0,0,.55) 65%, transparent 100%) }
+.v2:is([data-theme="aurora"],[data-theme="sky"],[data-theme="peach"]) .lp-top{ padding-bottom:36px; margin-bottom:-36px; -webkit-backdrop-filter:none; backdrop-filter:none }
+
+/* grey accent words in section headings (About h2s, the AI note card) become the same outline pills as the hero highlights */
+.v2:is([data-theme="aurora"],[data-theme="sky"],[data-theme="peach"]) :is(.ab-h2 em, .lp-card--note h3 em){ display:inline-block; color:var(--ink); -webkit-text-fill-color:currentColor;
+  background:transparent; border:1.5px solid currentColor; border-radius:999px; padding:0 .36em .03em; line-height:1.14; font-style:normal; box-shadow:none }
+@media (hover:hover) and (prefers-reduced-motion:no-preference){
+  .v2:is([data-theme="aurora"],[data-theme="sky"],[data-theme="peach"]) :is(.ab-h2 em, .lp-card--note h3 em){ transition:transform .35s cubic-bezier(.2,.8,.25,1.4), background-color .25s ease, color .25s ease, box-shadow .35s ease }
+  .v2:is([data-theme="aurora"],[data-theme="sky"],[data-theme="peach"]) :is(.ab-h2 em, .lp-card--note h3 em):hover{ background:var(--ink); color:#fff; -webkit-text-fill-color:#fff; transform:translateY(-3px) rotate(-1.5deg); box-shadow:0 10px 22px -8px rgba(29,29,34,.35) }
+}
+
+/* the photo popup on the home mark is retired on every page */
+.photo-flick{ display:none !important }
+
+/* hero orbit v3: eight record sleeves on the ring; the one at the right-most point grows into its vinyl and label */
+.v2:is([data-theme="aurora"],[data-theme="sky"],[data-theme="peach"]) .ho-card{ display:block; width:clamp(92px,8.2vw,122px); aspect-ratio:1; padding:0; border:0; border-radius:0;
+  background:none; box-shadow:none; cursor:pointer; font:inherit; color:inherit; -webkit-tap-highlight-color:transparent }
+.v2:is([data-theme="aurora"],[data-theme="sky"],[data-theme="peach"]) .ho-card img{ display:block; width:100%; height:100%; object-fit:contain; border-radius:0; background:none; pointer-events:none }
+.v2:is([data-theme="aurora"],[data-theme="sky"],[data-theme="peach"]) .ho-card::before, .v2:is([data-theme="aurora"],[data-theme="sky"],[data-theme="peach"]) .ho-card::after{ content:none }
+.v2:is([data-theme="aurora"],[data-theme="sky"],[data-theme="peach"]) .ho-card:focus-visible{ outline:2px solid var(--ink); outline-offset:4px; border-radius:4px }
+.v2:is([data-theme="aurora"],[data-theme="sky"],[data-theme="peach"]) .ho-vinyl{ position:absolute; left:50%; top:50%; z-index:60; pointer-events:none; opacity:0; will-change:transform, opacity }
+.v2:is([data-theme="aurora"],[data-theme="sky"],[data-theme="peach"]) .ho-vinyl .ho-disc{ display:block; width:100%; height:100%; object-fit:contain; transform-origin:49.39% 50%;
+  filter:drop-shadow(0 22px 34px rgba(60,40,30,.22)) }
+.v2:is([data-theme="aurora"],[data-theme="sky"],[data-theme="peach"]) .ho-vinyl .ho-label{ position:absolute; height:auto; max-width:none }
+.v2:is([data-theme="aurora"],[data-theme="sky"],[data-theme="peach"]) .ho-stage:not(.is-on) .ho-vinyl{ opacity:0 }
+@media (max-width:900px){ .v2:is([data-theme="aurora"],[data-theme="sky"],[data-theme="peach"]) .ho-stage{ height:clamp(340px,88vw,560px) } }
+
+/* hero orbit v4: the full record artwork (disc, label, sleeve) for every item. On the ring only the disc shows;
+   the record at the right-most point grows and reveals its label and sleeve. Sizes and positions come from hero-orbit.js. */
+.v2:is([data-theme="aurora"],[data-theme="sky"],[data-theme="peach"]) .ho-card{ left:50%; top:50%; width:auto; aspect-ratio:auto; transform-origin:34.1% 48.6%; filter:none; pointer-events:none }
+.v2:is([data-theme="aurora"],[data-theme="sky"],[data-theme="peach"]) .ho-card img{ position:absolute; inset:0; width:100%; height:100%; object-fit:contain }
+.v2:is([data-theme="aurora"],[data-theme="sky"],[data-theme="peach"]) .ho-card .hv-disc{ pointer-events:auto; clip-path:ellipse(30% 40% at 34.1% 48.6%);
+  -webkit-mask-image:radial-gradient(30% 40% at 34.1% 48.6%, #000 98.5%, transparent 100%); mask-image:radial-gradient(30% 40% at 34.1% 48.6%, #000 98.5%, transparent 100%);
+}
+.v2:is([data-theme="aurora"],[data-theme="sky"],[data-theme="peach"]) .ho-card .hv-full{ opacity:0; pointer-events:none }
+
+/* phone and tablet: the record shelf sits above the intro text box */
+@media (max-width:900px){ .v2:is([data-theme="aurora"],[data-theme="sky"],[data-theme="peach"]) .lp-hero > .ho{ order:-1; margin-bottom:8px } }

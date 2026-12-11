@@ -1,0 +1,587 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CogniSpeak Visuals case study · Wendy Wong</title>
+<style>html,body{height:100%;margin:0}#dc-root,#dc-root>.sc-host{height:100%}@media print{#dc-root,#dc-root>.sc-host{height:auto}}</style>
+<link rel="stylesheet" href="ds/designsystem_ec8527/styles.css">
+<link rel="stylesheet" href="assets/gx.css">
+<style>
+  /* CogniSpeak product colours, sampled from the app: green #59AE5D, its deep text green, the pale panel ground */
+  .v2{ --accent:#2E7A32; --accent-vivid:#59AE5D; --prod-pale:#F2F8F2; --prod-panel:#E4F1E4; --prod-on-dark:#9FD6A2 }
+  /* CogniSpeak banner, built from the product's own parts: its logo, the
+     shopping grid and ingredient tiles, the cart and its light cone, the
+     command buttons and the listening mic. Product colours are scoped here. */
+  .csb{ --g:#59AE5D; --g-ink:#2E7A32; --g-pale:#C7E4C9; --g-panel:#F2F8F2; --b:#4672B7; --c:clamp(40px, 4.4vw, 54px);
+    position:relative; display:grid; grid-template-columns:minmax(0,1fr) auto; gap:clamp(20px,3vw,40px); align-items:center;
+    aspect-ratio:auto; padding:clamp(24px,3.4vw,44px); background:var(--g-panel); border-radius:var(--lp-card-r); overflow:hidden }
+  .csb-copy img.logo{ display:block; mix-blend-mode:multiply; height:clamp(20px,2.1vw,26px); width:auto }
+  .csb-copy h2{ margin:clamp(16px,2vw,24px) 0 0; font-family:var(--serif); font-weight:500; font-size:clamp(30px,3.2vw,44px); line-height:1.02; letter-spacing:-.012em; color:var(--ink) }
+  .csb-copy h2 em{ font-style:italic; color:var(--g-ink) }
+  .csb-copy p{ margin:12px 0 0; font-size:16px; line-height:1.55; color:var(--ink); max-width:34ch }
+  .csb-time{ display:inline-flex; align-items:center; gap:7px; margin-top:18px; padding:7px 14px; border-radius:999px; background:var(--g-pale); color:var(--g-ink); font-size:14.5px; font-weight:500 }
+  .csb-cmds{ display:flex; flex-wrap:wrap; gap:8px; margin:14px 0 0; padding:0; list-style:none }
+  .csb-cmds li{ display:inline-flex; align-items:center; gap:5px; padding:6px 10px; white-space:nowrap; border:1.5px solid var(--g); border-radius:10px; background:#fff; color:var(--g-ink); font-size:13.5px; font-weight:500 }
+  .csb-scene{ display:flex; gap:clamp(10px,1.4vw,16px); align-items:stretch }
+  .csb-grid{ position:relative; display:grid; grid-template-columns:repeat(6,var(--c)); grid-template-rows:repeat(4,var(--c));
+    background:#F5F5F5; border:2px solid #3A3B3E; border-radius:6px; overflow:hidden;
+    background-image:linear-gradient(#E6E8EB 1px,transparent 1px),linear-gradient(90deg,#E6E8EB 1px,transparent 1px); background-size:var(--c) var(--c) }
+  .csb-grid > img{ width:calc(var(--c) - 4px); height:auto; margin:2px; border-radius:4px; position:relative; z-index:2 }
+  .csb-grid > .cart{ width:calc(var(--c) * .96); margin:0 0 0 2px; align-self:end; z-index:3; border-radius:0 }
+  .csb-path{ position:absolute; inset:0; width:100%; height:100%; z-index:1; pointer-events:none }
+  .csb-path path{ fill:none; stroke:var(--g); stroke-width:2.5; stroke-dasharray:6 6; stroke-linecap:round; animation:csb-walk 1.6s linear infinite }
+  @keyframes csb-walk{ to{ stroke-dashoffset:-24 } }
+  .csb-panel{ width:clamp(118px,12vw,150px); display:flex; flex-direction:column; gap:8px }
+  .csb-ask{ padding:8px 10px; border-radius:999px; background:#fff; text-align:center; font-size:13px; font-weight:600; color:#333; box-shadow:0 0 0 1px #E2EDE2 }
+  .csb-bar{ display:flex; align-items:center; gap:8px; padding:8px 12px; border-radius:8px; background:var(--b); color:#fff; font-size:13px; font-weight:600 }
+  .csb-mic{ flex:1; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:8px; padding:12px 8px; border-radius:12px; background:#fff; box-shadow:0 0 0 1px #E2EDE2 }
+  .csb-mic b{ font-size:13px; font-weight:600; color:var(--g-ink) }
+  .csb-ring{ position:relative; display:grid; place-items:center; width:clamp(64px,7vw,92px); aspect-ratio:1; border-radius:50%; border:clamp(6px,.7vw,9px) solid var(--g-pale); background:#fff }
+  .csb-ring::after{ content:""; position:absolute; inset:-9px; border-radius:50%; border:2px solid var(--g); opacity:0; animation:csb-listen 1.8s var(--ease) infinite }
+  @keyframes csb-listen{ 0%{ opacity:.7; transform:scale(.86) } 100%{ opacity:0; transform:scale(1.18) } }
+  .csb-ring svg{ width:38%; height:auto }
+  @media (max-width:900px){
+    .csb{ grid-template-columns:1fr } .csb-scene{ justify-content:flex-start }
+    .csb{ --c:clamp(34px, 9vw, 52px) }
+  }
+  @media (max-width:520px){ .csb-panel{ display:none } }
+  @media (prefers-reduced-motion:reduce){ .csb-path path, .csb-ring::after{ animation:none } }
+
+  /* NDA gate */
+  .cs-gate{ display:grid; gap:var(--s-4); justify-items:center; text-align:center; padding:var(--s-7) var(--s-5);
+    border:1px solid var(--rule-strong); border-radius:var(--lp-card-r); background:var(--paper-sunk) }
+  .cs-gate h2{ margin:0 }
+  .cs-gate p{ margin:0; max-width:52ch; font-size:17px; line-height:1.65; color:var(--ink-2) }
+  .cs-gate form{ display:flex; gap:var(--s-2); flex-wrap:wrap; justify-content:center; align-items:center }
+  .cs-gate input{ font:inherit; font-size:1rem; padding:11px 16px; min-width:220px; border:1px solid var(--rule-strong);
+    border-radius:var(--radius-pill); background:var(--paper); color:var(--ink) }
+  .cs-gate .err{ margin:0; min-height:1.5em; font-size:15px; color:var(--accent) }
+
+  /* small comparison table (2D vs 3D) */
+  .cs-table{ width:100%; margin-top:var(--s-4); border-collapse:collapse; font-size:16px }
+  .cs-table th, .cs-table td{ padding:12px 10px; border-bottom:1px solid var(--rule); text-align:left; vertical-align:top; line-height:1.5 }
+  .cs-table th{ font-weight:500; font-size:13px; letter-spacing:.12em; text-transform:uppercase; color:var(--ink-3) }
+  .cs-table td:first-child{ color:var(--ink-2) }
+  .cs-table td.win{ color:var(--ink); font-weight:500 }
+
+  /* the UAT board is tall: it scrolls inside its own frame */
+  .cs-scrollbox{ max-height:720px; overflow:auto; border:1px solid var(--rule); border-radius:var(--lp-card-r); background:var(--paper-sunk) }
+  .cs-scrollbox img{ display:block; width:100%; height:auto }
+
+  /* voice rules, mic states and the support ladder */
+  .cs-card{ padding:var(--s-4); border:1px solid var(--rule); border-radius:var(--lp-card-r); background:var(--paper) }
+  .cs-card .cs-label{ margin-bottom:var(--s-2) }
+  .cs-card ul{ margin:0; padding:0; list-style:none; display:grid; gap:10px }
+  .cs-card li{ font-size:16px; line-height:1.55; color:var(--ink-2) }
+  .cs-card li b{ color:var(--ink); font-weight:500 }
+  .cs-quote{ margin:var(--s-3) 0 0; padding:var(--s-3); border-radius:var(--lp-card-r); background:var(--paper-sunk) }
+  .cs-quote q{ display:block; font-size:18px; line-height:1.5; color:var(--ink); quotes:none }
+  .cs-quote span{ display:block; margin-top:6px; font-size:15px; color:var(--ink-3) }
+  .cs-ladder{ display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:var(--lp-gap); margin-top:var(--s-5) }
+  .cs-ladder .n{ font-family:var(--serif); font-style:italic; font-size:34px; line-height:1; color:var(--accent) }
+  .cs-ladder b{ display:block; margin-top:10px; font-weight:500; font-size:17px; color:var(--ink) }
+  .cs-ladder small{ display:block; margin-top:2px; font-size:14px; color:var(--ink-3) }
+  .cs-ladder p{ margin:10px 0 0; font-size:15.5px; line-height:1.6; color:var(--ink-2) }
+  @media (max-width:860px){ .cs-ladder{ grid-template-columns:1fr } }
+  .cs-bullets{ margin:var(--s-3) 0 0; padding:0; list-style:none; display:grid; gap:8px }
+  .cs-bullets li{ position:relative; padding-left:20px; font-size:16px; line-height:1.6; color:var(--ink-2) }
+  .cs-bullets li::before{ content:""; position:absolute; left:2px; top:.72em; width:8px; height:1.5px; background:var(--accent-vivid) }
+  .cs-slot{ position:relative; width:100%; aspect-ratio:4/3; border-radius:var(--lp-card-r); overflow:hidden; background:var(--paper-sunk) }
+  .cs-note{ margin-top:var(--s-5); padding-top:var(--s-3); border-top:1px solid var(--rule); font-size:14px; line-height:1.6; color:var(--ink-3) }
+  .cs-links{ display:flex; flex-wrap:wrap; gap:12px 28px; margin:var(--s-3) 0 0; padding:0; list-style:none }
+  .cs-links a{ display:inline-flex; align-items:center; gap:8px; font-size:17px; text-decoration:none; color:var(--ink) }
+  .cs-links a::before{ content:""; width:16px; height:16px; background:var(--spark) center/contain no-repeat; flex:none }
+  .cs-links a:hover{ color:var(--accent) }
+
+  /* ---------- animated flow charts (image agent workflow) ---------- */
+  .fc{ --fc-ink:#1D1D22; --fc-ink2:#55555E; --fc-line:#A8B3A8;
+    --fc-agent:#2E7A32; --fc-agent-bg:#EEF6EE; --fc-human:#C8641E; --fc-human-bg:#FFF3E8;
+    --fc-code:#3F68A8; --fc-code-bg:#EEF3FA;
+    margin:var(--s-5) 0 0; padding:clamp(14px, 2.4vw, 28px); border-radius:8px; background:var(--prod-pale) }
+  .fc-scroll{ overflow-x:auto; -webkit-overflow-scrolling:touch }
+  .fc svg{ display:block; width:100%; min-width:720px; height:auto; font-family:var(--sans) }
+  .fc figcaption{ margin-top:var(--s-3); font-size:14px; line-height:1.6; color:var(--ink-3); text-align:center }
+  .fc-legend{ display:flex; flex-wrap:wrap; justify-content:center; gap:8px 18px; margin:0 0 var(--s-3); padding:0; list-style:none;
+    font-size:13px; color:var(--ink-2) }
+  .fc-legend li{ display:inline-flex; align-items:center; gap:7px }
+  .fc-legend i{ width:12px; height:12px; border-radius:4px; border:1.5px solid currentColor }
+  .fc-legend .ag{ color:var(--fc-agent) } .fc-legend .ag i{ background:var(--fc-agent-bg) }
+  .fc-legend .hu{ color:var(--fc-human) } .fc-legend .hu i{ background:var(--fc-human-bg) }
+  .fc-legend .co{ color:var(--fc-code) } .fc-legend .co i{ background:var(--fc-code-bg) }
+  .fc .n rect, .fc .n path.box{ fill:#fff; stroke:#D7DDD7; stroke-width:1.5 }
+  .fc .n.ag rect, .fc .n.ag path.box{ fill:var(--fc-agent-bg); stroke:var(--fc-agent) }
+  .fc .n.hu rect{ fill:var(--fc-human-bg); stroke:var(--fc-human) }
+  .fc .n.co rect{ fill:var(--fc-code-bg); stroke:var(--fc-code) }
+  .fc .n .t{ font-size:15px; font-weight:600; fill:var(--fc-ink) }
+  .fc .n .s{ font-size:12.5px; fill:var(--fc-ink2) }
+  .fc .n .num{ font-size:12px; font-weight:700; fill:#fff }
+  .fc .n .badge{ fill:var(--fc-agent) }
+  .fc .n.hu .badge{ fill:var(--fc-human) }
+  .fc .e{ fill:none; stroke:var(--fc-line); stroke-width:2; stroke-linecap:round; stroke-linejoin:round;
+    stroke-dasharray:6 7; animation:fc-flow 1.4s linear infinite }
+  .fc .e.ag{ stroke:var(--fc-agent) } .fc .e.hu{ stroke:var(--fc-human) } .fc .e.co{ stroke:var(--fc-code) }
+  .fc .e.back{ stroke-dasharray:3 6 }
+  .fc .lbl{ font-size:12px; font-weight:600; fill:var(--fc-ink2); paint-order:stroke; stroke:var(--prod-pale); stroke-width:5px }
+  .fc .lbl.ag{ fill:var(--fc-agent) } .fc .lbl.hu{ fill:var(--fc-human) } .fc .lbl.co{ fill:var(--fc-code) }
+  .fc .zone{ font-size:12px; font-weight:700; letter-spacing:.12em; text-transform:uppercase }
+  .fc .dot{ r:6px; stroke:#fff; stroke-width:2.5 }
+  .fc .dot.ag{ fill:var(--fc-agent) } .fc .dot.hu{ fill:var(--fc-human) } .fc .dot.co{ fill:var(--fc-code) }
+  .fc .chip rect{ fill:#fff; stroke:var(--fc-agent); stroke-width:1.5 }
+  .fc .chip text{ font-size:12.5px; font-weight:600; fill:var(--fc-agent); font-family:ui-monospace, SFMono-Regular, Menlo, monospace }
+  .fc .pulse{ animation:fc-pulse 2.4s ease-in-out infinite; transform-box:fill-box; transform-origin:center }
+  @keyframes fc-flow{ to{ stroke-dashoffset:-26 } }
+  @keyframes fc-pulse{ 0%,100%{ opacity:1 } 50%{ opacity:.55 } }
+  @media (max-width:760px){ .fc-hint{ display:block } }
+  .fc-hint{ display:none; margin:0 0 8px; font-size:12.5px; color:var(--ink-3); text-align:right }
+  @media (prefers-reduced-motion:reduce){ .fc .e, .fc .pulse{ animation:none } .fc .dot{ display:none } }
+
+  /* friction image: red pain-point ring */
+  .cv-pinwrap{ position:relative }
+  .cv-pin{ position:absolute; left:var(--x); top:var(--y); width:var(--w); aspect-ratio:1; translate:-50% -50%;
+    border:3px solid #D93A2B; border-radius:50%; box-shadow:0 0 0 4px rgba(217,58,43,.18); pointer-events:none;
+    animation:cv-pin 2.2s ease-in-out infinite }
+  .cv-pin b{ position:absolute; left:50%; top:100%; translate:-50% 8px; white-space:nowrap; padding:4px 9px; border-radius:999px;
+    background:#D93A2B; color:#fff; font:600 12px/1.2 var(--sans) }
+  @keyframes cv-pin{ 0%,100%{ scale:1 } 50%{ scale:1.06 } }
+  @media (prefers-reduced-motion:reduce){ .cv-pin{ animation:none } }
+  .cv-ver{ display:inline-block; margin-right:6px; padding:2px 8px; border-radius:999px; font-size:12px; font-weight:600; background:#fff; box-shadow:0 0 0 1px var(--rule) }
+  .cv-ver.no{ color:#B3261E } .cv-ver.ok{ color:var(--accent) }
+</style>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;500&amp;display=swap">
+<link rel="stylesheet" href="assets/matcha-peek.css">
+<link rel="stylesheet" href="assets/chrome.css">
+<link rel="stylesheet" href="assets/csb.css">
+</head>
+<body>
+<div id="dc-root"><div class="sc-host"><div class="v2" data-gx="cs"><a class="sr-only" href="#context">Skip to the case study</a><header class="lp-top">
+  <div class="lp-wrap lp-top-in">
+    <a class="lp-mark" href="index.html" aria-label="Wendy Wong, home">wendy · wong</a>
+    <nav class="lp-nav" aria-label="Primary">
+      <ul>
+        <li><a href="index.html#work" aria-current="page">work</a></li>
+        <li><a href="About.html">about</a></li>
+        <li class="hide-sm"><a href="https://drive.google.com/file/d/1AveoptPHp1-q52pO3ydA9Q-p1F_3DOo4/view?usp=sharing" target="_blank" rel="noopener">resume <span class="ext" aria-hidden="true">↗</span></a></li>
+        <li><a href="Contact.html">contact</a></li>
+      </ul>
+    </nav>
+  </div></header><nav class="cs-rail" id="cs-rail" aria-label="Case study sections">
+  <ul>
+    <li><a href="#context" data-sec="context">Context</a></li>
+    <li><a href="#friction" data-sec="friction">The friction</a></li>
+    <li><a href="#discovery" data-sec="discovery">The discovery</a></li>
+    <li><a href="#pivot" data-sec="pivot">The pivot</a></li>
+    <li><a href="#impact" data-sec="impact">The impact</a></li>
+    <li><a href="#see-next" data-sec="see-next">See next</a></li>
+  </ul></nav><main class="cs" id="top" data-synced="2026-11-27">
+  <div class="cs-col">
+
+    <div class="sc-host"><div class="" data-gx="cs" style="display: contents;"><div class="" style="display: contents;"><div class="" style="display: contents;">
+    <div class="cs-cover lo-cover gx gx-orbs">
+      <div class="lo-stage lo-stage--wide" aria-hidden="true">
+        <svg class="lo-wires" viewBox="0 0 960 430">
+          <path class="lo-flow" d="M164 215 H194"></path>
+          <path class="lo-flow" d="M356 215 H384 Q392 215 392 207 V135 Q392 127 400 127 H418"></path>
+          <path class="lo-flow" d="M356 215 H384 Q392 215 392 223 V299 Q392 307 400 307 H418"></path>
+          <path class="lo-flow" d="M642 127 H664 Q672 127 672 135 V207 Q672 215 680 215 H698"></path>
+          <path class="lo-flow" d="M642 307 H664 Q672 307 672 299 V223 Q672 215 680 215 H698"></path>
+          <path class="lo-back" d="M810 242 V396 Q810 408 798 408 H106 Q94 408 94 396 V236"></path>
+        </svg>
+        <i class="lo-dot lo-wd lo-wd--1"></i><i class="lo-dot lo-wd lo-wd--2"></i><i class="lo-dot lo-wd lo-wd--2b"></i><i class="lo-dot lo-wd lo-wd--3"></i><i class="lo-dot lo-wd lo-wd--3b"></i><i class="lo-dot lo-wd lo-wd--4"></i><i class="lo-dot lo-wd lo-wd--4b"></i>
+        <span class="lo-chip lo-prompt"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4L19 9l-4-4L4 16v4z"></path></svg><span>Skill</span> <b>.md</b></span>
+        <span class="lo-node lo-agent"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l1.9 6.1L20 10l-6.1 1.9L12 18l-1.9-6.1L4 10l6.1-1.9z"></path><path d="M19 15l.9 2.1L22 18l-2.1.9L19 21l-.9-2.1L16 18l2.1-.9z"></path></svg><span><b>Agent</b><small>self correct</small></span></span>
+        <div class="lo-grid">
+          <span class="lo-tile is-keep"><img src="assets/csv/draft-1.webp" alt=""></span>
+          <span class="lo-tile is-fix"><img src="assets/csv/draft-2.webp" alt=""></span>
+        </div>
+        <span class="lo-node lo-review"><i></i><i></i><i></i><span><b>Human review</b><small>keep · fix · drop</small></span></span>
+        <span class="lo-tag">feedback</span>
+      </div>
+      <div class="lo-stage lo-stage--scenes lo-stage--narrow" aria-hidden="true">
+              <svg class="lo-wires" viewBox="0 0 400 300">
+                <path class="lo-flow" d="M84 60 V110"></path>
+                <path class="lo-flow" d="M148 140 H200"></path>
+                <path class="lo-flow" d="M200 222 H192 V249 H186"></path>
+                <path class="lo-back" d="M24 249 H24 Q12 249 12 237 V55 Q12 43 24 43 H28"></path>
+              </svg>
+              <i class="lo-dot lo-dot--1"></i><i class="lo-dot lo-dot--2"></i><i class="lo-dot lo-dot--3"></i><i class="lo-dot lo-dot--4"></i><i class="lo-dot lo-dot--4b"></i>
+              <span class="lo-chip lo-prompt"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4L19 9l-4-4L4 16v4z"></path></svg><span>Skill</span> <b>.md</b></span>
+              <span class="lo-node lo-agent"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l1.9 6.1L20 10l-6.1 1.9L12 18l-1.9-6.1L4 10l6.1-1.9z"></path><path d="M19 15l.9 2.1L22 18l-2.1.9L19 21l-.9-2.1L16 18l2.1-.9z"></path></svg><span><b>Agent</b><small>self correct</small></span></span>
+              <div class="lo-grid">
+                <span class="lo-tile is-keep"><img src="assets/csv/draft-1.webp" alt=""></span>
+                <span class="lo-tile is-fix"><img src="assets/csv/draft-2.webp" alt=""></span>
+              </div>
+              <span class="lo-node lo-review"><i></i><i></i><i></i><span><b>Human review</b><small>keep · fix · drop</small></span></span>
+              <span class="lo-tag">feedback</span>
+            </div>
+      <span class="sr-only">The image loop: a skill file guides an image agent, the agent drafts illustrated test scenes and corrects itself, a person keeps, fixes or drops each one, and that feedback goes back into the next prompt.</span>
+    </div>
+
+    <div class="cs-head">
+      <div>
+        <p class="cs-flag">CPII · AI COGNISPEAK · TEST PROTOCOL</p>
+        <h1 class="cs-title">Agentic image generation through human feedback for standardised clinical assessment</h1>
+        <dl class="cs-meta">
+          <div><dt>Role</dt><dd>Workflow designer and human reviewer</dd></div>
+          <div><dt>Duration</dt><dd>Nov 2026</dd></div>
+          <div class="wide"><dt>Scope</dt><dd>Image description test protocols for CogniSpeak: the scene, scored keywords, model answer and the guidelines an AI model uses to analyse participant answers</dd></div>
+        </dl>
+      </div>
+      <div>
+        <p class="cs-summary" style="font-weight: 400;">I turned repeated image prompting into an agent that builds complete Hong Kong test protocols, checked against the task's clinical rules, with my feedback becoming a rule for the next run.</p>
+        <ul class="cs-pills" aria-label="Topics">
+          <li>Agentic AI</li><li>Human in the loop</li><li>Test protocol design</li><li>Feedback logic</li>
+        </ul>
+        <a class="cs-skip" href="#discovery"><i aria-hidden="true">↓</i>Skip to solution</a>
+      </div>
+    </div>
+
+    <div class="cs-two" id="context">
+      <div>
+        <h2>The problem</h2>
+        <p style="background-color: transparent; background-image: none;">Every test set meant generating each image myself, writing comments for the AI to review, and repeating until it worked. <span style="color: rgb(46, 122, 50);">A single image took around an hour</span>. And each task is a full protocol, not a picture: the scene, 14 scored keywords, a model answer, label positions and the guidance an AI model uses to analyse participant answers, all matching the same version so scores stay comparable.</p>
+      </div>
+      <div>
+        <h2>What I did</h2>
+        <p>I redesigned the human feedback loop itself. Instead of correcting each image in chat, I worked with Codex to turn my comments into a skill the agent reads every run: review questions, failure examples and validation rules. The agent now plans, generates, checks and revises on its own, and each new comment I give updates the skill so it learns for the next set.</p>
+      </div>
+    </div><div data-dc-group="" style="box-sizing: border-box; display: flex; gap: 40px; align-items: center; justify-content: center;"><div class="cs-two" id="task" style="display: flex; flex-direction: column; position: static; justify-content: flex-start;">
+      <div>
+        <h2>What is the image description task?</h2>
+        <p>A participant looks at one everyday scene and says out loud what is happening. It is a long-standing cognitive screening task, best known from the Cookie Theft picture. In CogniSpeak it runs in Cantonese on an iPad, and an AI model scores the answer against 14 target keywords, detail and order.</p>
+      </div>
+      <div>
+        <h2>Why the image matters</h2>
+        <p>The picture is the test. If an incident is unclear, a keyword is hard to spot or the scene does not fit Hong Kong life, the score measures the image, not the person.</p>
+      </div>
+    </div><figure class="cs-scr" style="margin-top: 0px; padding: 20px 20px 16px;"><img class="mock mock--ipadl" src="assets/mock/idt-01-unaided.webp" alt="The image description test on an iPad: a Hong Kong wet market scene, the agent asking for as much detail as possible, and the microphone recording" loading="lazy" data-zoom=""><figcaption>The test screen in CogniSpeak: the participant describes the scene aloud while the mic records.</figcaption></figure></div>
+    
+
+    
+
+    <section class="cs-sec" id="friction" aria-labelledby="fr-h">
+      <p class="cs-label">The friction</p>
+      <div class="cs-st">
+        <h2 id="fr-h">Every image was a chat thread, and <em>every lesson stayed in it</em></h2>
+        <p style="width: 100%;">The early process was co-creation in chat: generate a prompt and image, add Hong Kong detail, spot an unnatural action or object, edit, then prepare keywords and labels. Single images improved, but decisions stayed buried in the conversation and had to be explained again next run. Edits also broke parts already fixed.</p>
+      </div>
+      <p class="cs-label" style="margin-top: var(--s-6); text-align: center;">Early rounds: comments drawn on the image</p>
+      <div class="cs-scr-row" style="--n: 2;">
+        <figure class="cs-scr" style="padding: 20px 20px 16px;"><img src="assets/csv/early-fishball-marked.webp" alt="An early fishball stall draft with four numbered red marks drawn by the designer on the customer, the fishball tray, the bowl and lid, and the counter base" data-zoom="" loading="lazy"><figcaption>Fishball stall: four numbered problems marked by hand, each sent back as its own fix in chat.</figcaption></figure>
+        <figure class="cs-scr" style="padding: 20px 20px 16px;"><img src="assets/csv/early-chess-marked.webp" alt="An early Chinese chess draft in a park with a red circle on the board where the player's arm and hand meet the pieces" data-zoom="" loading="lazy"><figcaption>Chinese chess: fixing the arm and hand risked breaking the board layout that was already right.</figcaption></figure>
+      </div>
+      
+
+      <p class="cs-label" style="margin-top: var(--s-8);">Why a skill.md</p>
+      <div class="cs-st">
+        <h3>Write the lessons down once, <em>so the agent reads them every run</em></h3>
+        <p>A chat forgets; a skill file does not. Putting my rules, review questions and failure examples in a skill.md lets the agent run the checks itself, so I only give direction and accept or reject.</p>
+      </div>
+    </section><p class="cs-label" style="margin-top: var(--s-8);">Where the quality bar comes from: Cookie Theft</p><div class="cs-side">
+        <figure class="cs-scr" style="margin: 0px; padding: 20px 20px 16px;"><div class="cs-slot" style="background: url(&quot;assets/uploads/db04c80672eb9fdb64b3e57405d66a9a.jpg&quot;) center center / cover no-repeat;"></div>
+          <figcaption>The original Cookie Theft picture</figcaption></figure>
+        <div>
+          <h3>What makes a picture describable</h3>
+          <p>The Cookie Theft has been used for decades because one scene holds a clear main event, identifiable people, objects and actions, a cause and effect, and a reaction that invites a guess at what happens next.</p>
+          <p>I used Cummings' analysis of it as the research checklist, then rebuilt the same qualities for Hong Kong settings, Cantonese speech and 14 scored keywords. Project defaults, such as keyword and incident counts, are kept separate from these research-derived rules.</p>
+        </div>
+      </div></div></div></div></div>
+
+    <div class="sc-host"><div class="" data-gx="cs" style="display: contents;"><div class="" style="display: contents;"><div class="" style="display: contents;">
+    <section class="cs-sec" id="discovery" aria-labelledby="di-h">
+      <p class="cs-label">The discovery</p>
+      <div class="cs-st">
+        <h2 id="di-h">I stopped prompting images and <em>designed the flow the agent runs</em></h2>
+        <p>Instead of steering the image generator one prompt at a time, I wrote the whole job into a Codex skill: five stages, three decision points and a named fix for every kind of failure. My part moved from every step to the edges: setting the rules, giving feedback, and accepting or rejecting.</p>
+      </div>
+
+      <p class="cs-label" style="margin-top: var(--s-7);">How the interaction changed</p>
+      <table class="cs-table">
+        <thead><tr><th></th><th>Before: me and the image generator in chat</th><th>After: Codex runs the skill</th></tr></thead>
+        <tbody>
+          <tr><td style="width: 183px;">Who drives each step</td><td>I prompt every image and every fix</td><td class="win">The agent plans, generates and checks along the flow</td></tr>
+          <tr><td>Who spots problems</td><td>Me, by eye, one image at a time</td><td class="win">The agent inspects the real image first; I add what it misses</td></tr>
+          <tr><td>Who picks the fix</td><td>Me, explained again in chat</td><td class="win">The agent routes it: replan, real edit, or new labels</td></tr>
+          <tr><td>What is remembered</td><td>Only what is still in the chat</td><td class="win">Rules, failure examples and checks in the skill file</td></tr>
+          <tr><td>My time per image</td><td>Around an hour of back-and-forth</td><td class="win">20-30 minutes for the whole set automated</td></tr>
+        </tbody>
+      </table>
+
+      <p class="cs-label" style="margin-top: var(--s-8);">The main flow</p>
+      <figure class="fc" aria-labelledby="fc0-cap" style="margin-top: var(--s-3);">
+        <ul class="fc-legend" aria-hidden="true"><li class="ag"><i></i>Agent</li><li class="hu"><i></i>Me</li><li class="co"><i></i>Rules</li></ul>
+        <div class="fc-scroll">
+        <svg viewBox="0 0 900 700" role="img" aria-label="The main flow. 1 Plan the complete task. If the plan is not feasible, replan. 2 Generate the image. 3 Look at the image and check each rule, using the rules it reads. If the image passes, 4 labels and Cantonese answer, then 5 freeze, translate and deliver. If not, the problem type decides the fix: story goes back to replan, form goes to a real image edit and back to the check, labels go to step 4. My feedback can enter at any time." style="max-width: 820px; margin: 0px auto; min-width: 600px;">
+          <circle class="dot ag" r="6"><animateMotion dur="8s" repeatCount="indefinite" path="M400 96 V676"></animateMotion></circle>
+          <circle class="dot ag" r="6"><animateMotion dur="3.4s" repeatCount="indefinite" begin="1s" path="M444 150 H750 V58 H570"></animateMotion></circle>
+          <circle class="dot ag" r="6"><animateMotion dur="3.8s" repeatCount="indefinite" begin="2.4s" path="M444 436 H700 V346 H570"></animateMotion></circle>
+          <circle class="dot hu" r="6"><animateMotion dur="2.4s" repeatCount="indefinite" begin="0.5s" path="M640 490 V436 H656"></animateMotion></circle>
+          <path class="e ag" d="M400 96 V106"></path>
+          <path class="e back" d="M444 150 H640"></path><text class="lbl" x="540" y="140" text-anchor="middle">no</text>
+          <path class="e back" d="M750 122 V58 H570"></path><text class="lbl" x="660" y="50" text-anchor="middle">replan</text>
+          <path class="e ag" d="M400 194 V228"></path><text class="lbl ag" x="412" y="215">yes</text>
+          <path class="e ag" d="M400 284 V318"></path>
+          <path class="e co" d="M190 346 H230"></path>
+          <path class="e ag" d="M400 374 V392"></path>
+          <path class="e back" d="M444 436 H656"></path><text class="lbl" x="490" y="426">no</text>
+          <path class="e back" d="M700 392 V374"></path><text class="lbl" x="712" y="388">form</text>
+          <path class="e back" d="M640 346 H570"></path><text class="lbl" x="605" y="336" text-anchor="middle">recheck</text>
+          <path class="e back" d="M744 436 H880 V150 H860"></path><text class="lbl" x="872" y="300" text-anchor="end">story</text>
+          <path class="e hu" d="M640 490 V436"></path>
+          <path class="e ag" d="M400 480 V530"></path><text class="lbl ag" x="412" y="508">yes</text>
+          <path class="e back" d="M700 480 V558 H570"></path><text class="lbl" x="712" y="530">labels</text>
+          <path class="e ag" d="M400 586 V620"></path>
+          <g class="n ag"><rect x="230" y="20" width="340" height="76" rx="12"></rect><circle class="badge" cx="256" cy="47" r="12"></circle><text class="num" x="256" y="51" text-anchor="middle">1</text><text class="t" x="278" y="52">Plan the complete task</text><text class="s" x="278" y="76">incidents, characters, 14 keywords</text></g>
+          <g class="n ag"><path class="box" d="M400 106 L444 150 L400 194 L356 150 Z"></path><text class="s" x="400" y="146" text-anchor="middle" style="font-weight: 600; fill: rgb(29, 29, 34);">Plan</text><text class="s" x="400" y="162" text-anchor="middle" style="font-weight: 600; fill: rgb(29, 29, 34);">feasible?</text></g>
+          <g class="n ag"><rect x="640" y="122" width="220" height="56" rx="12"></rect><text class="t" x="750" y="155" text-anchor="middle">Replan</text></g>
+          <g class="n ag"><rect x="230" y="228" width="340" height="56" rx="12"></rect><circle class="badge" cx="256" cy="256" r="12"></circle><text class="num" x="256" y="260" text-anchor="middle">2</text><text class="t" x="278" y="261">Generate the image</text></g>
+          <g class="n co"><rect x="20" y="318" width="170" height="56" rx="12"></rect><text class="t" x="105" y="351" text-anchor="middle">Rules it reads</text></g>
+          <g class="n ag"><rect x="230" y="318" width="340" height="56" rx="12"></rect><circle class="badge" cx="256" cy="346" r="12"></circle><text class="num" x="256" y="350" text-anchor="middle">3</text><text class="t" x="278" y="351">Look at the image, check each rule</text></g>
+          <g class="n ag"><rect x="640" y="318" width="220" height="56" rx="12"></rect><text class="t" x="750" y="351" text-anchor="middle">Real image edit</text></g>
+          <g class="n ag"><path class="box" d="M400 392 L444 436 L400 480 L356 436 Z"></path><text class="s" x="400" y="432" text-anchor="middle" style="font-weight: 600; fill: rgb(29, 29, 34);">Image</text><text class="s" x="400" y="448" text-anchor="middle" style="font-weight: 600; fill: rgb(29, 29, 34);">passes?</text></g>
+          <g class="n ag"><path class="box" d="M700 392 L744 436 L700 480 L656 436 Z"></path><text class="s" x="700" y="432" text-anchor="middle" style="font-weight: 600; fill: rgb(29, 29, 34);">Problem</text><text class="s" x="700" y="448" text-anchor="middle" style="font-weight: 600; fill: rgb(29, 29, 34);">type</text></g>
+          <g class="n hu"><rect class="pulse" x="590" y="490" width="100" height="40" rx="10"></rect><text class="s" x="640" y="515" text-anchor="middle" style="font-weight: 600; fill: rgb(200, 100, 30);">My feedback</text></g>
+          <g class="n ag"><rect x="230" y="530" width="340" height="56" rx="12"></rect><circle class="badge" cx="256" cy="558" r="12"></circle><text class="num" x="256" y="562" text-anchor="middle">4</text><text class="t" x="278" y="563">Labels + Cantonese answer</text></g>
+          <g class="n ag"><rect x="230" y="620" width="340" height="56" rx="12"></rect><circle class="badge" cx="256" cy="648" r="12"></circle><text class="num" x="256" y="652" text-anchor="middle">5</text><text class="t" x="278" y="653">Freeze, translate, deliver</text></g>
+        </svg>
+        </div>
+        
+      </figure>
+      <div class="cs-panel" style="margin-top: var(--s-4);"><div class="cs-cards" style="--n: 3;">
+        <div><p class="k">Stage 1</p><b>Plan before drawing</b><p>One of 20 Hong Kong settings, real references, then 3–4 independent incidents, characters and 14 core keywords, each tied to an incident.</p></div>
+        <div><p class="k">Stages 2–3</p><b>Generate, then look</b><p>The agent first describes what is actually visible in the original and at 360px, then compares it with the plan, so prompt text is never mistaken for the picture.</p></div>
+        <div><p class="k">Problem type</p><b>Route by problem type</b><p>A broken story is replanned, a physics or scale fault is edited in the real image, a clear image with a poor match gets new guidance.</p></div>
+        <div><p class="k">Stages 4–5</p><b>Freeze the protocol</b><p>Labels must sit on their targets at 360, 768 and 1280px and agree with the model answer. Then the design is frozen, the AI matching guidance translated, and the protocol packaged as four files.</p></div>
+        <div><p class="k">Guardrail</p><b>Bounded retries, revisable approval</b><p>Three rounds per issue and six extra edits per task. Unresolved major issues leave the run incomplete, and an AI pass is never my acceptance.</p></div>
+        <div><p class="k">Rationale</p><b>Content first, images second</b><p>Planning keywords before generating stops them being backfilled from whatever the model drew, so every scored word has a reason to be there.</p></div>
+      </div></div>
+
+      
+      
+
+      <p class="cs-label" style="margin-top: var(--s-8);">Turning comments into review questions</p>
+      <div class="cs-st">
+        <h3>Four kinds of feedback, each with its own questions <em>and its own fix</em></h3>
+        <p>Comments like "richer", "more Hong Kong" or "more natural" could not be reused as they were. I turned them into four judgments the agent can make by looking at the image: does the setting naturally support the incident, is the cause visible, are the targets salient, and can people actually use the space. The agent answers each question by inspecting the image; I do not fill in a checklist for it.</p>
+      </div>
+      <figure class="fc" aria-labelledby="fc3-cap">
+        <p class="fc-hint" aria-hidden="true">Scroll sideways to see the full flow →</p>
+        <div class="fc-scroll">
+        <svg viewBox="0 0 1000 440" role="img" aria-label="Problem routing: from inspecting the image, four issue types each have a revision path, and every revision returns to a whole image review, capped at three rounds per issue and six extra edits per task.">
+          <circle class="dot ag" r="6"><animateMotion dur="4.8s" repeatCount="indefinite" begin="0s" path="M190 220 C220 220 220 60 250 60 H630 H800 C830 60 830 220 850 220"></animateMotion></circle>
+          <circle class="dot ag" r="6"><animateMotion dur="4.8s" repeatCount="indefinite" begin="1.2s" path="M190 220 C220 220 220 160 250 160 H630 H800 C830 160 830 220 850 220"></animateMotion></circle>
+          <circle class="dot ag" r="6"><animateMotion dur="4.8s" repeatCount="indefinite" begin="2.4s" path="M190 220 C220 220 220 260 250 260 H630 H800 C830 260 830 220 850 220"></animateMotion></circle>
+          <circle class="dot co" r="6"><animateMotion dur="4.8s" repeatCount="indefinite" begin="3.6s" path="M190 220 C220 220 220 360 250 360 H630 H800 C830 360 830 220 850 220"></animateMotion></circle>
+          <path class="e ag" d="M190 220 C220 220 220 60 250 60"></path>
+          <path class="e ag" d="M190 220 C220 220 220 160 250 160"></path>
+          <path class="e ag" d="M190 220 C220 220 220 260 250 260"></path>
+          <path class="e ag" d="M190 220 C220 220 220 360 250 360"></path>
+          <path class="e" d="M580 60 H630"></path><path class="e" d="M580 160 H630"></path><path class="e" d="M580 260 H630"></path><path class="e" d="M580 360 H630"></path>
+          <path class="e ag" d="M800 60 C830 60 830 220 850 220"></path>
+          <path class="e ag" d="M800 160 C830 160 830 220 850 220"></path>
+          <path class="e ag" d="M800 260 C830 260 830 220 850 220"></path>
+          <path class="e ag" d="M800 360 C830 360 830 220 850 220"></path>
+          <path class="e back" d="M915 262 V425 H105 V262"></path><text class="lbl" x="510" y="420" text-anchor="middle">review again</text>
+          <g class="n ag"><rect x="20" y="178" width="170" height="84" rx="12"></rect><text class="t" x="36" y="225">Inspect</text></g>
+          <g class="n"><rect x="250" y="22" width="330" height="76" rx="12"></rect><circle class="badge" cx="272" cy="48" r="11"></circle><text class="num" x="272" y="52" text-anchor="middle">1</text><text class="t" x="290" y="53">Story, setting, incidents</text><text class="s" x="290" y="77">Would this happen here?</text></g>
+          <g class="n"><rect x="250" y="122" width="330" height="76" rx="12"></rect><circle class="badge" cx="272" cy="148" r="11"></circle><text class="num" x="272" y="152" text-anchor="middle">2</text><text class="t" x="290" y="153">Form, physics, space</text><text class="s" x="290" y="177">Does the scene look natural and make sense?</text></g>
+          <g class="n"><rect x="250" y="222" width="330" height="76" rx="12"></rect><circle class="badge" cx="272" cy="248" r="11"></circle><text class="num" x="272" y="252" text-anchor="middle">3</text><text class="t" x="290" y="253">Keywords, identifiability</text><text class="s" x="290" y="277">Can you spot it without the keyword?</text></g>
+          <g class="n"><rect x="250" y="322" width="330" height="76" rx="12"></rect><circle class="badge" cx="272" cy="348" r="11"></circle><text class="num" x="272" y="352" text-anchor="middle">4</text><text class="t" x="290" y="353">Labels, coordinates, sizes</text><text class="s" x="290" y="377">Is the marker on its target?</text></g>
+          <g class="n ag"><rect x="630" y="30" width="170" height="60" rx="12"></rect><text class="t" x="646" y="65">Replan</text></g>
+          <g class="n ag"><rect x="630" y="130" width="170" height="60" rx="12"></rect><text class="t" x="646" y="165">Edit the image</text></g>
+          <g class="n ag"><rect x="630" y="230" width="170" height="60" rx="12"></rect><text class="t" x="646" y="265">New guidance</text></g>
+          <g class="n co"><rect x="630" y="330" width="170" height="60" rx="12"></rect><text class="t" x="646" y="365">Reposition</text></g>
+          <g class="n ag"><rect class="pulse" x="850" y="178" width="130" height="84" rx="12"></rect><text class="t" x="864" y="216">Whole image</text><text class="t" x="864" y="234">review</text></g>
+        </svg>
+        </div>
+      </figure>
+
+      
+      <div class="cs-st">
+        
+      </div>
+      
+
+      
+      
+
+      <p class="cs-label" style="margin-top: var(--s-8);">The quality bar: image requirements</p>
+      <table class="cs-table">
+        <thead><tr><th>Requirement</th><th>What it means</th></tr></thead>
+        <tbody>
+          <tr><td>Enough to describe</td><td class="win">3–4 visible incidents</td></tr>
+          <tr><td>Every keyword matters</td><td class="win">Each of 14 keywords tied to an incident</td></tr>
+          <tr><td>Environment worth describing</td><td class="win">Supporting details with clear hierarchy</td></tr>
+          <tr><td>Interaction and emotion</td><td class="win">Visible emotions with a clear trigger</td></tr>
+          <tr><td>Real Hong Kong context</td><td class="win">Real settings, references and Cantonese</td></tr>
+          <tr><td>Causal projection</td><td class="win">A plausible "what happens next"</td></tr>
+          <tr><td>Readable when small</td><td class="win">Still clear at small sizes</td></tr>
+          <tr><td>Style and physical logic</td><td class="win">Consistent style, believable physics and scale</td></tr>
+        </tbody>
+      </table>
+
+      
+      
+    </section></div></div></div></div>
+
+    <div class="sc-host"><div class="" data-gx="cs" style="display: contents;"><div class="" style="display: contents;"><div class="" style="display: contents;">
+    <section class="cs-sec" id="pivot" aria-labelledby="pv-h">
+      <p class="cs-label">The pivot</p>
+      <div class="cs-st">
+        <h2 id="pv-h">Each comment now fixes <em>this protocol and the next run</em></h2>
+        <p>Updating only the output leaves the failure free to recur. Updating only the rule leaves the rejected image unresolved. So every substantial comment runs two loops: one repairs the current task, the other changes the skill the next run reads.</p>
+      </div>
+      <p class="cs-label" style="margin-top: var(--s-6);">The two feedback loops</p>
+      <figure class="fc" aria-labelledby="fc2-cap" style="margin-top: var(--s-3);">
+        <ul class="fc-legend" aria-hidden="true"><li class="ag"><i></i>Within-run loop</li><li class="co"><i></i>Across-run loop</li><li class="hu"><i></i>Human</li></ul>
+        <p class="fc-hint" aria-hidden="true">Scroll sideways to see the full flow →</p>
+        <div class="fc-scroll">
+        <svg viewBox="0 0 1000 400" role="img" aria-label="Two feedback loops. A human flags a problem; the agent locates the version and evidence, withdraws affected approvals and classifies it. The within-run loop edits or replans and updates keywords, answer and labels. The across-run loop extracts a rule and counterexample, updates skill prompts, data and validation, and applies them in the next run, which feeds back to the human.">
+          <circle class="dot ag" r="6"><animateMotion dur="6s" repeatCount="indefinite" path="M130 200 H710 C740 186 740 82 760 82 H980 M760 92 H380"></animateMotion></circle>
+          <circle class="dot co" r="6"><animateMotion dur="7s" repeatCount="indefinite" begin="1.5s" path="M130 200 H710 C740 214 740 318 760 318 H380 H140 V242"></animateMotion></circle>
+          <text class="zone" x="975" y="26" text-anchor="end" style="fill: rgb(46, 122, 50);">Within run · repair this protocol</text>
+          <text class="zone" x="975" y="390" text-anchor="end" style="fill: rgb(63, 104, 168);">Across runs · change the next run</text>
+          <path class="e" d="M240 200 H280"></path>
+          <path class="e" d="M470 200 H510"></path>
+          <path class="e ag" d="M710 186 C740 186 740 82 760 82"></path>
+          <path class="e ag" d="M760 92 H720"></path>
+          <path class="e ag" d="M520 92 H480"></path>
+          <path class="e co" d="M710 214 C740 214 740 318 760 318"></path>
+          <path class="e co" d="M760 318 H720"></path>
+          <path class="e co" d="M520 318 H480"></path>
+          <path class="e co back" d="M280 318 H140 V242"></path>
+          <g class="n hu"><rect class="pulse" x="20" y="158" width="220" height="84" rx="12"></rect><text class="t" x="36" y="188" style="fill: rgb(200, 100, 30);">Human flags a problem</text><text class="s" x="36" y="210">"the size and ratio</text><text class="s" x="36" y="228">makes no sense"</text></g>
+          <g class="n ag"><rect x="280" y="158" width="190" height="84" rx="12"></rect><text class="t" x="296" y="188">Locate it</text><text class="s" x="296" y="210">version + visual</text><text class="s" x="296" y="228">evidence</text></g>
+          <g class="n ag"><rect x="510" y="158" width="200" height="84" rx="12"></rect><text class="t" x="526" y="188">Withdraw + classify</text><text class="s" x="526" y="210">affected approvals off,</text><text class="s" x="526" y="228">issue type named</text></g>
+          <g class="n ag"><rect x="760" y="50" width="220" height="84" rx="12"></rect><text class="t" x="776" y="80">Edit or replan</text><text class="s" x="776" y="102">review the whole image</text><text class="s" x="776" y="120">again</text></g>
+          <g class="n ag"><rect x="520" y="50" width="200" height="84" rx="12"></rect><text class="t" x="536" y="80">Update outputs</text><text class="s" x="536" y="102">keywords, answer,</text><text class="s" x="536" y="120">labels, translations</text></g>
+          <g class="n ag"><rect x="280" y="58" width="200" height="68" rx="12"></rect><text class="t" x="296" y="88">This task fixed</text><text class="s" x="296" y="110">4 files re-validated</text></g>
+          <g class="n co"><rect x="760" y="276" width="220" height="84" rx="12"></rect><text class="t" x="776" y="306">Extract a rule</text><text class="s" x="776" y="328">+ a real counterexample</text><text class="s" x="776" y="346">from this run</text></g>
+          <g class="n co"><rect x="520" y="276" width="200" height="84" rx="12"></rect><text class="t" x="536" y="306">Update the skill</text><text class="s" x="536" y="328">prompts, data fields,</text><text class="s" x="536" y="346">validation, tests</text></g>
+          <g class="n co"><rect x="280" y="276" width="200" height="84" rx="12"></rect><text class="t" x="296" y="306">Next run applies it</text><text class="s" x="296" y="328">in planning and review,</text><text class="s" x="296" y="346">keeps new evidence</text></g>
+        </svg>
+        </div>
+        
+      </figure>
+
+      
+      
+
+      <p class="cs-label" style="margin-top: var(--s-8);">Both loops in one run: the snack stall</p>
+      <div class="cs-st">
+        <h3>A clearer story broke the scale, and <em>my comment fixed both</em></h3>
+        <p>One comment on scale ran both loops. Within the run, the image was redrawn in proportion. Across runs, the skill gained a scale rule, so every later image is checked for it.</p>
+      </div>
+      <div class="cs-scr-row" style="--n: 3;">
+        <figure class="cs-scr" style="padding: 20px;"><img src="assets/csv/snack-v1.webp" alt="Snack stall version one: a blue bowl that reads as a normal tilted handover" data-zoom="" loading="lazy"><figcaption><span class="cv-ver no">v1 · agent rejected</span>The collapsing bowl read as a normal handover.</figcaption></figure>
+        <figure class="cs-scr" style="padding: 20px;"><img src="assets/csv/snack-v2.webp" alt="Snack stall version two: a torn paper bowl that is far too large for the people" data-zoom="" loading="lazy"><figcaption><span class="cv-ver no">v2 · I rejected</span>The tear was clear, but the bowl was bucket-sized.</figcaption></figure>
+        <figure class="cs-scr" style="padding: 20px;"><img src="assets/csv/snack-v3.webp" alt="Snack stall version three: a smaller torn bowl in proportion, hands and tray closer together" data-zoom="" loading="lazy"><figcaption><span class="cv-ver ok">v3 · AI-reviewed</span>Plausible portion, same torn-base cause.</figcaption></figure>
+      </div>
+      <ul class="cs-bullets">
+        <li><b>Callout A: one comment became a rule.</b> My note that "the size and ratio makes no sense" went into skill v2.11.4 as a scale plan at planning and scale comparisons against the image: food to container, container to hands, equipment to people at the same depth.</li>
+        <li><b>Callout B: approvals can be taken back.</b> When I reject mid-run, the agent withdraws every dependent approval, coordinate and translation. A new version number alone does not count as a correction.</li>
+        <li><b>Why it matters for a clinical task:</b> making one incident clearer broke another quality. Every local edit now triggers a whole-image review, so a scored scene never trades readability for realism.</li>
+      </ul>
+
+      
+      <div class="cs-st">
+        
+      </div>
+      
+
+      <p class="cs-label" style="margin-top: var(--s-8);">Another example: real references first</p>
+      <div class="cs-st">
+        <h3>"Search for real photos before you plan," <em>every single time</em></h3>
+        <p>The first MTR carriage looked local but did not work like one. I told the agent: "the design of the mtr does not make sense, google search for reference setting photos before generating". It studied a real carriage and redrew the scene.</p>
+      </div>
+      <div class="cs-scr-row" style="--n: 3;">
+        <figure class="cs-scr" style="padding: 20px; height: 100%;"><img src="assets/csv/mtr-v1.webp" alt="MTR version one: one long bench and an oversized window, with no clear doors or handrails" data-zoom="" loading="lazy"><figcaption><span class="cv-ver no">Before</span>One long bench, an oversized window, no clear doors.</figcaption></figure>
+        <figure class="cs-scr" style="padding: 20px; height: 100%;"><img src="assets/csv/mtr-reference.webp" alt="Real MTR M-Train interior: seat bays between doorways, separate windows and aisle poles" data-zoom="" loading="lazy"><figcaption><span class="cv-ver">Reference</span>Seat bays between doors, separate windows, aisle poles. Photo: WiNG, CC BY 3.0.</figcaption></figure>
+        <figure class="cs-scr" style="padding: 20px; height: 100%;"><img src="assets/csv/mtr-v2.webp" alt="MTR version two: doorways, a bounded seat bay and end partitions, but the pole and handgrip still misaligned" data-zoom="" loading="lazy"><figcaption><span class="cv-ver no">After · still rejected</span>Layout fixed; the pole and the boy's reach still fail.</figcaption></figure>
+      </div>
+      <div class="cs-panel"><div class="cs-cards" style="--n: 2;">
+        <div><p class="k">Within the run</p><b>Redraw from the photo</b><p>The carriage layout was rebuilt from the reference, then checked again. It still failed, so the loop stayed open.</p></div>
+        <div><p class="k">Across runs</p><b>A fixed first step in the skill</b><p>Every plan now starts with real photos, their sources and the constraints they set.</p></div>
+      </div></div>
+
+      <p class="cs-label" style="margin-top: var(--s-8);">Making the agent's judgment visible</p>
+      <div class="cs-st">
+        <h3>A second skill documents <em>every run</em></h3>
+        <p>A long chat leaves only the final image visible. A separate documentation skill lays out each run in FigJam: steps, decisions and revision loops on the left; the actual images, review questions and outcomes beside them; timings at the top and full prompts in an appendix. It keeps version snapshots, so anyone can see which comment changed which result, and where I had to step in.</p>
+      </div>
+    </section>
+
+    <section class="cs-sec" id="impact" aria-labelledby="im-h">
+      <p class="cs-label">The impact</p>
+      <div class="cs-impact">
+        <div><b>15 → 4</b><span>files per test protocol: stimulus, labels, a readable task document and the AI analysis data</span></div>
+        <div><b>3m 44s</b><span>image tool time for the snack stall: 3 versions, 2 edits, inside a 38-minute window with feedback and docs</span></div>
+        <div><b>23</b><span>image quality checks, plus 9 planning gates and 6 salience dimensions per keyword</span></div>
+      </div>
+      <table class="cs-table">
+        <thead><tr><th>Deliverable</th><th>What it is for</th></tr></thead>
+        <tbody>
+          <tr><td>image.png</td><td class="win">Clean stimulus for the description task</td></tr>
+          <tr><td>labels.png</td><td class="win">1280px image with labels on targets, for position checks</td></tr>
+          <tr><td>Task document (.md)</td><td class="win">Task question, scored keywords and synonyms, Cantonese model answer, inferences kept separate</td></tr>
+          <tr><td>task.json</td><td class="win">Matching guidance the AI model uses to analyse participant answers, in 3 languages, plus anchors, versions, feedback and the frontend contract</td></tr>
+        </tbody>
+      </table>
+      <ul class="cs-bullets" style="margin-top: var(--s-5);">
+        <li><b>Quantity does not make a scene describable.</b> Independent causes, visible contact points and each target's role matter more than the count.</li>
+        <li><b>References must teach use, not just looks.</b> People have to reach, operate and leave the space.</li>
+        <li><b>Feedback needs a durable form.</b> Counterexamples, review questions and validation fields make it reusable, and each new rule still needs testing.</li>
+      </ul>
+      <p class="cs-note">Status: two skills in use (generation v2.11.4, documentation v1.0.0). Runs are AI-reviewed; human acceptance, success on unseen settings and time saved against manual production are not yet measured. Next: freeze the spec, run unseen tasks with independent Hong Kong reviewers, and test clinical validity in its own study.</p>
+    </section>
+
+    <section class="cs-next" id="see-next" aria-labelledby="sn-h">
+      <p class="cs-label" id="sn-h">See next</p>
+      <div class="cs-fan">
+        <a class="lp-card" tabindex="-1" aria-hidden="true" data-gx="hk" href="HKFYG.html">
+          <div class="lp-media lp-media--photo lp-media--collage" style="aspect-ratio: 4 / 3;">
+            
+            <span class="lp-tags" aria-hidden="true"><span>Service design</span><span>Youth wellness</span><span>20,000 users</span></span>
+          <img src="assets/hkfyg-hex.webp" alt="HKFYG wellness sessions in a honeycomb of photos: group stretching, a mindfulness workshop with signboards, sound bowls, a drum circle and an art-making session" style="width: 100%; height: 152.7%; position: absolute; margin-left: auto; margin-right: auto; object-fit: contain; left: 1.7%; top: -23.8%;"></div>
+          <h3 class="lp-cap">HKFYG: a youth wellness ecosystem of four services that fund each other</h3>
+        </a>
+        <a class="lp-card" data-gx="hs" href="HandSync.html">
+          <div class="lp-media lp-media--photo lp-media--video" style="aspect-ratio: 4 / 3;">
+            <video src="assets/uploads/c469b2a129f8111fd2a059d1b68c8d6d.mp4" poster="assets/uploads/135c642ea2d2a7e18a087df75179a676.jpg" data-autoplay="" autoplay="" playsinline="" preload="auto" aria-label="HandSync demo: from pressing Start game straight into the ten trials, tracking both hands through a webcam"></video>
+            <span class="lp-tags" aria-hidden="true"><span>Computer vision</span><span>Prototyping</span><span>Testing</span></span>
+          </div>
+          <h3 class="lp-cap">HandSync: motor timing as a cognitive signal using the hand pose detection database</h3>
+        </a>
+      </div>
+    </section></div></div></div></div>
+
+  </div></main><footer class="lp-foot">
+  <div class="lp-wrap">
+    <div class="lp-foot-grid">
+      <div>
+        <h2><span class="hi-name">Design</span> is better <br>when it <span class="hi-name">listens</span></h2>
+        <p>Researched in clinics and community centres, prototyped with AI in the loop, and tested with the people it is for.</p>
+        <p class="clock" data-clock="">© Wendy Wong | Hong Kong</p>
+      </div>
+      <div class="lp-foot-cta">
+        <p class="k">Say hi</p>
+        <a class="big" href="mailto:wenwong1124@gmail.com">Let’s talk digital health →</a>
+      </div>
+    </div>
+    <ul class="lp-foot-links">
+      <li class="k">Elsewhere</li>
+      <li><a href="https://www.linkedin.com/in/wendy-wong-512918174/" rel="me noopener" target="_blank">LinkedIn ↗</a></li>
+      <li><a href="https://github.com/wenwong1124-commits" rel="me noopener" target="_blank">GitHub ↗</a></li>
+      <li><a href="https://drive.google.com/file/d/1AveoptPHp1-q52pO3ydA9Q-p1F_3DOo4/view?usp=sharing" target="_blank" rel="noopener">Resume ↗</a></li>
+      <li><a href="mailto:wenwong1124@gmail.com">Email ↗</a></li>
+    </ul>
+    <a class="mt-peek" href="mailto:wenwong1124@gmail.com?subject=Let%E2%80%99s%20matcha" aria-label="Let’s matcha: email me">
+      <span class="mt-note" aria-hidden="true">Let’s matcha!<svg class="mt-arrow" viewBox="0 0 70 64" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6 C 30 2, 52 14, 54 50"></path><path d="M44 42 L54 54 L62 41"></path></svg></span>
+      <img src="assets/matcha-heart.webp" alt="" draggable="false">
+    </a>
+  </div></footer></div></div></div>
+<script src="image-slot.js"></script>
+<script src="assets/site-v2.js"></script>
+<script src="assets/hero-orbit.js"></script>
+</body>
+</html>
