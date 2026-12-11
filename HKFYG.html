@@ -614,9 +614,29 @@
 </style>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;500&amp;display=swap">
 <link rel="stylesheet" href="assets/matcha-peek.css?v=4">
-<link rel="stylesheet" href="assets/chrome.css?v=4">
+<link rel="stylesheet" href="assets/chrome.css?v=5">
 <link rel="stylesheet" href="assets/csb.css?v=4">
-<link rel="stylesheet" href="assets/nda-badge.css?v=1">
+<link rel="stylesheet" href="assets/nda-badge.css?v=2">
+<style data-from="parts">
+main .t-body,:is(main,.cs-main) .t-small,:is(main,.cs-main) .t-h1,:is(main,.cs-main) .t-h2,:is(main,.cs-main) .t-h3,:is(main,.cs-main) .t-display,:is(main,.cs-main) .t-hero,:is(main,.cs-main) p,:is(main,.cs-main) li{max-width:none}
+:is(main,.cs-main) h2[data-in], :is(main,.cs-main) h3[data-in], .bignum[data-in], .statmult[data-in],
+  .carenum[data-in], .quote[data-in]{
+    transition:opacity 420ms var(--ease), transform 420ms var(--ease) }
+:is(main,.cs-main) h2[data-in="0"], :is(main,.cs-main) h3[data-in="0"], .quote[data-in="0"]{ opacity:0; transform:translateY(12px) }
+:is(main,.cs-main) h2[data-in="1"], :is(main,.cs-main) h3[data-in="1"], .bignum[data-in="1"],
+  .statmult[data-in="1"], .carenum[data-in="1"], .quote[data-in="1"]{ opacity:1; transform:none }
+:is(main,.cs-main) h2:hover, :is(main,.cs-main) h3:hover{ color:var(--ink) }
+:is(main,.cs-main) .t-micro{ font-size:.9rem }
+:is(main,.cs-main) .sec-head .kicker{ font-size:1.0625rem }
+:is(main,.cs-main) .t-body, :is(main,.cs-main) .t-h2, :is(main,.cs-main) .t-h3{ max-width:none }
+:is(main,.cs-main) .t-body, :is(main,.cs-main) p.t-body, :is(main,.cs-main) .ovcard p.t-body{ font-size:1.0625rem; line-height:1.65 }
+:is(main,.cs-main) .t-small, :is(main,.cs-main) li.t-small, #log .t-small, #survey .t-small,
+  #approaches figcaption{ font-size:1rem; line-height:1.6 }
+:is(main,.cs-main) .t-micro, :is(main,.cs-main) .fig, :is(main,.cs-main) .uirow i{ font-size:1rem }
+:is(main,.cs-main) .uirow b{ font-size:1.0625rem }
+:is(main,.cs-main) .metrics .metric .t-micro{ font-size:.9375rem; letter-spacing:.06em }
+:is(main,.cs-main) .chip, :is(main,.cs-main) .tag{ font-size:.9375rem }
+</style>
 </head>
 <body>
 <div id="dc-root"><div class="sc-host"><div class="v2" data-gx="hk"><a class="sr-only" href="#context">Skip to the case study</a><header class="lp-top">

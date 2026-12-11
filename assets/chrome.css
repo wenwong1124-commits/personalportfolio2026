@@ -234,3 +234,6 @@ html .v2[data-gx] main :is(.cs-impact > div > b, .metric .t-metric, .stat .statm
   /* see next: the back card peeks less, so nothing hangs off the screen */
   .cs-fan{ width:min(100%, 320px) }
 }
+
+/* wide screens: the section rail sits at the far left, clear of the centred content */
+@media (min-width:1400px){ .cs-rail{ left:clamp(16px, 1.6vw, 32px) } }

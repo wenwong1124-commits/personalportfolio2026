@@ -299,10 +299,30 @@
 </style>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;500&amp;display=swap">
 <link rel="stylesheet" href="assets/matcha-peek.css?v=4">
-<link rel="stylesheet" href="assets/chrome.css?v=4">
+<link rel="stylesheet" href="assets/chrome.css?v=5">
 <link rel="stylesheet" href="assets/nda.css?v=1">
 <link rel="stylesheet" href="assets/csb.css?v=4">
-<link rel="stylesheet" href="assets/nda-badge.css?v=1">
+<link rel="stylesheet" href="assets/nda-badge.css?v=2">
+<style data-from="parts">
+main .t-body,:is(main,.cs-main) .t-small,:is(main,.cs-main) .t-h1,:is(main,.cs-main) .t-h2,:is(main,.cs-main) .t-h3,:is(main,.cs-main) .t-display,:is(main,.cs-main) .t-hero,:is(main,.cs-main) p,:is(main,.cs-main) li{max-width:none}
+:is(main,.cs-main) .t-micro, .t-micro{ font-size:.9rem }
+:is(main,.cs-main) .sec-head .kicker, .sec-head .kicker{ font-size:1.0625rem }
+:is(main,.cs-main) .t-body, :is(main,.cs-main) p.t-body, :is(main,.cs-main) .ovcard p.t-body{ font-size:1.0625rem; line-height:1.65 }
+:is(main,.cs-main) .t-small, :is(main,.cs-main) li.t-small{ font-size:1rem; line-height:1.6 }
+:is(main,.cs-main) .t-micro, :is(main,.cs-main) .fig{ font-size:1rem }
+:is(main,.cs-main) .sec-head .kicker{ font-size:1.0625rem }
+:is(main,.cs-main) .metrics .metric .t-micro{ font-size:.9375rem; letter-spacing:.06em }
+:is(main,.cs-main) .chip, :is(main,.cs-main) .tag{ font-size:.9375rem }
+:is(main,.cs-main) .t-body, :is(main,.cs-main) .t-small, :is(main,.cs-main) .t-micro, :is(main,.cs-main) .t-h1, :is(main,.cs-main) .t-h2, :is(main,.cs-main) .t-h3, :is(main,.cs-main) .t-display{ max-width:none }
+html .v2 img.shot.shot:is([src*="onskin/scan-multi"],[src*="onskin/verdict-skinmatch"],[src*="onskin/screens-stock"],[src*="onskin/usage-when"],[src*="4ae646223463cfbf"],[src*="eb5374bcd9299ebb"],[src*="f7b2922b2aa1537c"]),
+  html .v2 a.plate.zoom:hover img.shot.shot:is([src*="4ae646223463cfbf"],[src*="eb5374bcd9299ebb"],[src*="f7b2922b2aa1537c"]){
+    background:transparent !important; box-shadow:none !important; border-radius:0 !important; border:0 !important }
+html .v2 video.mock.mock{ background:transparent !important }
+html .v2 video.mock.mock:is([src*="mock/report-above"],[src*="mock/report-attention"]){ clip-path:inset(0.9% 1.5% 0.9% 1.3% round 18.4% / 9%) }
+html .v2 video.mock.mock:is([src*="mock/csc-"],[src*="mock/hkllt-res-"]){ clip-path:inset(1% 1% 1.1% 1.2% round 6.8% / 5.2%) }
+html .v2 video.mock.mock[src*="mock/hkllt-overview"]{ clip-path:inset(1% 1.1% 1.1% 1% round 5.4% / 7.1%) }
+html .v2 video.mock.mock[src*="mock/handsync-walkthrough"]{ clip-path:inset(1% 1.1% 1.1% 0.9% round 5.6% / 7.3%) }
+</style>
 </head>
 <body>
 <div id="dc-root"><div class="sc-host"><div class="v2" data-gx="cs"><a class="sr-only" href="#context">Skip to the case study</a><header class="lp-top">
@@ -450,7 +470,7 @@
         <p class="t-small" style="margin: var(--s-3) 0 0; color: var(--ink-2);"><strong style="color: var(--ink); font-weight: 500;">Why:</strong> testers said a failed send gave no prompt at all. Now success is confirmed in the moment and status is visible at a glance.</p>
         <p class="t-small" style="margin: var(--s-3) 0 0; color: var(--ink-3);">Trade-off: staff see a result band, not the clinical detail. Enough to act, not enough to over-interpret.</p>
       </div>
-      <div class="col-5" style="align-self: center;"><div class="plate plate--wide"><div style="display: grid; grid-template-columns: 1fr 1fr; gap: var(--s-3); width: 100%; align-items: start;"><video class="mock mock--ipadp" src="assets/mock/csc-send-links.mp4" poster="assets/mock/csc-send-links-poster.webp" autoplay="" playsinline="" preload="metadata" aria-label="Send test links form, scrolling through the full screen"></video><video class="mock mock--ipadp" src="assets/mock/csc-send-log.mp4" poster="assets/mock/csc-send-log-poster.webp" autoplay="" playsinline="" preload="metadata" aria-label="Sent test records with status and follow-up flags, scrolling through the full screen"></video></div></div><span class="fig">invite, then track</span></div>
+      <div class="col-5" style="align-self: center;"><div class="plate plate--wide"><div style="display: grid; grid-template-columns: 1fr 1fr; gap: var(--s-3); width: 100%; align-items: start;"><video loop muted class="mock mock--ipadp" src="assets/mock/csc-send-links.mp4" poster="assets/mock/csc-send-links-poster.webp" autoplay="" playsinline="" preload="metadata" aria-label="Send test links form, scrolling through the full screen"></video><video loop muted class="mock mock--ipadp" src="assets/mock/csc-send-log.mp4" poster="assets/mock/csc-send-log-poster.webp" autoplay="" playsinline="" preload="metadata" aria-label="Sent test records with status and follow-up flags, scrolling through the full screen"></video></div></div><span class="fig">invite, then track</span></div>
     </div>
     
     <div class="grid" style="row-gap: var(--s-3); padding: var(--s-5) 0; border-top: 1px solid var(--rule);">
@@ -461,7 +481,7 @@
         <p class="t-small" style="margin: var(--s-3) 0 0; color: var(--ink-2);"><strong style="color: var(--ink); font-weight: 500;">Why:</strong> in a noisy hall, bad audio is the root of "analysis failed". Catching it first protects participants from a failure they would blame on themselves.</p>
         <p class="t-small" style="margin: var(--s-3) 0 0; color: var(--ink-3);">Trade-off: about 30 extra seconds, run once per device by staff, not per participant.</p>
       </div>
-      <div class="col-5" style="align-self: center;"><div class="plate plate--wide"><div style="display: grid; grid-template-columns: 1fr 1fr; gap: var(--s-3); width: 100%; align-items: start;"><video class="mock mock--ipadp" src="assets/mock/csc-system-check.mp4" poster="assets/mock/csc-system-check-poster.webp" autoplay="" playsinline="" preload="metadata" aria-label="System setup check, scrolling through the full screen"></video><video class="mock mock--ipadp" src="assets/mock/csc-audio-check.mp4" poster="assets/mock/csc-audio-check-poster.webp" autoplay="" playsinline="" preload="metadata" aria-label="Participant audio check, scrolling through the full screen"></video></div></div><span class="fig">staff system check, then the participant audio check</span></div>
+      <div class="col-5" style="align-self: center;"><div class="plate plate--wide"><div style="display: grid; grid-template-columns: 1fr 1fr; gap: var(--s-3); width: 100%; align-items: start;"><video loop muted class="mock mock--ipadp" src="assets/mock/csc-system-check.mp4" poster="assets/mock/csc-system-check-poster.webp" autoplay="" playsinline="" preload="metadata" aria-label="System setup check, scrolling through the full screen"></video><video loop muted class="mock mock--ipadp" src="assets/mock/csc-audio-check.mp4" poster="assets/mock/csc-audio-check-poster.webp" autoplay="" playsinline="" preload="metadata" aria-label="Participant audio check, scrolling through the full screen"></video></div></div><span class="fig">staff system check, then the participant audio check</span></div>
     </div>
     
     <div class="grid" style="row-gap: var(--s-3); padding: var(--s-5) 0; border-top: 1px solid var(--rule);">
@@ -483,7 +503,7 @@
         <p class="t-small" style="margin: var(--s-3) 0 0; color: var(--ink-2);"><strong style="color: var(--ink); font-weight: 500;">Why:</strong> the kiosk is a queue. Moving reading time off it frees it for the next person, and gives a privacy choice: anonymous QR with a 24-hour link, or a registered profile.</p>
         <p class="t-small" style="margin: var(--s-3) 0 0; color: var(--ink-3);">Trade-off: two devices is more complex than one. Accepted, because throughput and privacy both improved.</p>
       </div>
-      <div class="col-5" style="align-self: center;"><div class="plate plate--wide"><div style="display: grid; grid-template-columns: 1.625fr 1fr; gap: var(--s-3); width: 100%; align-items: start;"><video class="mock mock--ipadp" src="assets/mock/csc-kiosk-summary.mp4" poster="assets/mock/csc-kiosk-summary-poster.webp" autoplay="" playsinline="" preload="metadata" aria-label="Kiosk summary with QR, scrolling through the full screen"></video><img class="mock mock--phone" src="assets/mock/csc-invite-email-r2.webp" alt="Test invitation message" loading="lazy" data-zoom=""></div></div><span class="fig">kiosk summary, and the invitation for remote tests</span></div>
+      <div class="col-5" style="align-self: center;"><div class="plate plate--wide"><div style="display: grid; grid-template-columns: 1.625fr 1fr; gap: var(--s-3); width: 100%; align-items: start;"><video loop muted class="mock mock--ipadp" src="assets/mock/csc-kiosk-summary.mp4" poster="assets/mock/csc-kiosk-summary-poster.webp" autoplay="" playsinline="" preload="metadata" aria-label="Kiosk summary with QR, scrolling through the full screen"></video><img class="mock mock--phone" src="assets/mock/csc-invite-email-r2.webp" alt="Test invitation message" loading="lazy" data-zoom=""></div></div><span class="fig">kiosk summary, and the invitation for remote tests</span></div>
     </div>
   </div>
 
@@ -535,7 +555,7 @@
     </div>
   </div>
   <div class="reveal" style="margin-top: var(--s-5);">
-    <div class="plate plate--wide"><div style="display: grid; grid-template-columns: repeat(2, minmax(0px, 220px)); justify-content: center; gap: var(--s-5); width: 100%;"><video class="mock mock--phone" src="assets/mock/report-above-r2.mp4" poster="assets/mock/report-above-poster-r2.webp" autoplay="" playsinline="" preload="metadata" aria-label="Detailed report, above the age-group average, scrolling through the full screen"></video><video class="mock mock--phone" src="assets/mock/report-attention-r2.mp4" poster="assets/mock/report-attention-poster-r2.webp" autoplay="" playsinline="" preload="metadata" aria-label="Detailed report, needs attention, scrolling through the full screen"></video></div></div>
+    <div class="plate plate--wide"><div style="display: grid; grid-template-columns: repeat(2, minmax(0px, 220px)); justify-content: center; gap: var(--s-5); width: 100%;"><video loop muted class="mock mock--phone" src="assets/mock/report-above-r2.mp4" poster="assets/mock/report-above-poster-r2.webp" autoplay="" playsinline="" preload="metadata" aria-label="Detailed report, above the age-group average, scrolling through the full screen"></video><video loop muted class="mock mock--phone" src="assets/mock/report-attention-r2.mp4" poster="assets/mock/report-attention-poster-r2.webp" autoplay="" playsinline="" preload="metadata" aria-label="Detailed report, needs attention, scrolling through the full screen"></video></div></div>
     <span class="fig">the full result logic is <a href="/CogniSpeakResults">Case 3</a>. The same report, above average and needs attention: named group, your score vs the average marker, one plain reading per task</span>
   </div></section><div><hr class="bleed-rule"></div><section class="wrap band" id="system" aria-labelledby="sys-h" data-screen-label="System" style="padding-top: var(--s-6);">
   <p class="cs-label">the system</p>
@@ -732,5 +752,6 @@
 <script src="assets/hero-orbit.js?v=8"></script>
 <script src="assets/mail.js?v=4"></script>
 <script src="assets/fit-stages.js?v=4"></script>
+<script src="assets/autoplay.js?v=1"></script>
 </body>
 </html>
