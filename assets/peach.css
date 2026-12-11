@@ -282,7 +282,7 @@
   filter:drop-shadow(0 22px 34px rgba(60,40,30,.22)) }
 .v2:is([data-theme="aurora"],[data-theme="sky"],[data-theme="peach"]) .ho-vinyl .ho-label{ position:absolute; height:auto; max-width:none }
 .v2:is([data-theme="aurora"],[data-theme="sky"],[data-theme="peach"]) .ho-stage:not(.is-on) .ho-vinyl{ opacity:0 }
-@media (max-width:900px){ .v2:is([data-theme="aurora"],[data-theme="sky"],[data-theme="peach"]) .ho-stage{ height:clamp(400px,120vw,640px) }
+@media (max-width:900px){ .v2:is([data-theme="aurora"],[data-theme="sky"],[data-theme="peach"]) .ho-stage{ height:clamp(380px,108vw,640px) }
   .v2:is([data-theme="aurora"],[data-theme="sky"],[data-theme="peach"]) .lp-hero > .ho{ overflow-x:clip } }
 
 /* hero orbit v4: the full record artwork (disc, label, sleeve) for every item. On the ring only the disc shows;
@@ -296,3 +296,7 @@
 
 /* phone and tablet: the record shelf sits above the intro text box */
 @media (max-width:900px){ .v2:is([data-theme="aurora"],[data-theme="sky"],[data-theme="peach"]) .lp-hero > .ho{ order:-1; margin-bottom:8px } }
+
+/* phone: the playing record's handwritten label, enlarged beside the disc (set by hero-orbit.js) */
+.ho-note{ position:absolute; left:50%; top:50%; z-index:95; pointer-events:none; opacity:0; background-repeat:no-repeat; background-size:400% auto; background-position:87.33% 34.62% }
+@media (min-width:901px){ .ho-note{ display:none } }

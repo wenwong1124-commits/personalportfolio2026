@@ -12,6 +12,8 @@
   // each record is the full artwork (disc + handwritten label + sleeve), 4:3.
   // the disc sits at 34.1% / 48.6% of the artwork and is 60% of its width.
   var DX = 0.341, DY = 0.486, DW = 0.6, AR = 0.75;
+  // the handwritten label's box in the artwork: x 65.5% to 90.5%, y 27% to 49%
+  var NX0 = 0.655, NX1 = 0.905, NY0 = 0.27, NY1 = 0.49, NAR = (NX1 - NX0) / ((NY1 - NY0) * AR);
 
   function arm(stage) {
     stage.setAttribute('data-ho', '1');
@@ -25,6 +27,7 @@
     var mqWide = window.matchMedia ? matchMedia('(min-width: 901px)') : { matches: true };
     var hero = stage.closest('.lp-hero');
     var fulls = cards.map(function (c) { return c.querySelector('.hv-full'); });
+    var note = stage.querySelector('.ho-note');
 
     function t0() { return mqWide.matches ? 0 : Math.PI / 2; }
     function snap(a) { var base = t0(); return Math.round((a - base) / step) * step + base; }
@@ -42,14 +45,14 @@
         cx = xR - rx;
       } else {
         // narrow: the playing record (full artwork) on top, the others turn on a flat shelf below
-        // the playing record is centred and fills most of the width; its sleeve may run off the right edge
+        // the playing record sits on the left; its handwritten label is shown enlarged beside it (see note)
         Ds = Math.min(140, w * 0.34);
-        Db = Math.max(120, Math.min(w * 0.84, h - Ds * 0.95 - 16));
-        xR = 0; yR = -h / 2 + Db / 2 + 4;
-        cx = 0; cy = h / 2 - Ds * 0.55; rx = Math.max(60, (w - Ds) / 2); ry = Ds * 0.2;
+        Db = Math.max(120, Math.min(w * 0.58, h - Ds * 1.2 - 16));
+        xR = -w / 2 + 6 + Db / 2; yR = -h / 2 + Db / 2 + 4;
+        ry = Ds * 0.2; cx = 0; cy = h / 2 - Ds / 2 - ry - 4; rx = Math.max(60, (w - Ds) / 2);
       }
       var W = Db / DW, H = W * AR;                          // every card is laid out at full-record size, then scaled
-      var base = t0();
+      var base = t0(), bestE = 0, bestI = -1;
       for (var i = 0; i < n; i++) {
         var t = norm(angle + i * step);
         var d = Math.abs(norm(t - base));
@@ -62,9 +65,21 @@
         c.style.width = W.toFixed(1) + 'px'; c.style.height = H.toFixed(1) + 'px';
         c.style.transform = 'translate(' + (x - DX * W).toFixed(1) + 'px,' + (y - DY * H).toFixed(1) + 'px) scale(' + sc.toFixed(4) + ')';
         c.style.zIndex = e > 0.02 ? 80 + Math.round(e * 10) : 10 + Math.round(depth * 40);
-        if (fulls[i]) fulls[i].style.opacity = ease((e - 0.55) / 0.45).toFixed(3);
+        if (fulls[i]) fulls[i].style.opacity = wide ? ease((e - 0.55) / 0.45).toFixed(3) : '0';
+        if (e > bestE) { bestE = e; bestI = i; }
         c.setAttribute('aria-pressed', String(e > 0.5));
         c.tabIndex = 0;
+      }
+      // narrow: the playing record's handwritten label, cut from its artwork and enlarged beside the disc
+      if (!note) { note = document.createElement('div'); note.className = 'ho-note'; note.setAttribute('aria-hidden', 'true'); stage.appendChild(note); }
+      if (wide || bestI < 0) { note.style.opacity = '0'; }
+      else {
+        var nl = xR + Db / 2 + 4, nw = Math.max(60, w / 2 - 6 - nl), nh = nw / NAR;
+        note.style.width = nw.toFixed(1) + 'px'; note.style.height = nh.toFixed(1) + 'px';
+        note.style.transform = 'translate(' + nl.toFixed(1) + 'px,' + (yR - Db * 0.12 - nh / 2).toFixed(1) + 'px)';
+        var src = fulls[bestI] && (fulls[bestI].currentSrc || fulls[bestI].getAttribute('src'));
+        if (src && note.getAttribute('data-src') !== src) { note.setAttribute('data-src', src); note.style.backgroundImage = 'url("' + src + '")'; }
+        note.style.opacity = ease((bestE - 0.55) / 0.45).toFixed(3);
       }
     }
 
